@@ -1,2 +1,3 @@
 requests
 PyYAML
+opencc-python-reimplemented
