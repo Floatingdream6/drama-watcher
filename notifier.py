@@ -15,9 +15,14 @@ def _build_desp(entries: list) -> str:
             lines.append(f"![{e['name']}]({e['poster_url']})")
             lines.append("")
 
-        # 增加国家显示
         lines.append(f"- **出品国家/地区**：{e.get('country', '未知')}")
+        lines.append(f"- **播放平台**：{e.get('providers', '暂无数据')}")
         lines.append(f"- **定档日期**：{e['release_date']}")
+        
+        # 新增追剧日历
+        if e.get("schedule") and e["schedule"] != "暂无日历":
+            lines.append(f"- **追剧日历**：{e['schedule']}")
+            
         if e.get("cast"):
             lines.append(f"- **演员**：{', '.join(e['cast'])}")
         if e.get("summary"):
