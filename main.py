@@ -37,12 +37,25 @@ def main():
     notify_date_change = bool(config.get("notify_date_change", True))
 
     today = date.today()
-    date_from_str = today.isoformat()
+    today_str = today.isoformat()
+    date_from_str = today_str
     date_to_str = (today + timedelta(days=window_days)).isoformat()
 
     state = load_state()
     initialized = state.get("_initialized", False)
     notified = state.get("notified", {})
+    
+    # 🌟 新增：清理已经开播的剧集（首播日期 <= 今天）
+    keys_to_delete = []
+    for key, info in notified.items():
+        f_date = info.get("first_air_date", "")
+        if f_date and f_date <= today_str:
+            keys_to_delete.append(key)
+    
+    for k in keys_to_delete:
+        del notified[k]
+        print(f"  [cleanup] 已开播，从 state 移除: {k}", file=sys.stderr)
+
     new_entries = []
     discover_ok = False
 
@@ -69,7 +82,6 @@ def main():
                 notified[key] = {
                     "name": item.get("name"),
                     "first_air_date": first_air,
-                    "country": detail.get("country", "未知"),
                     "notified_at": datetime.now(timezone.utc).isoformat(),
                 }
                 continue
