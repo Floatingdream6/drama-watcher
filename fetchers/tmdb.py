@@ -101,8 +101,6 @@ def fetch_details(tv_id: int) -> dict:
     raw_name = data.get("name") or data.get("original_name") or ""
     final_name = _get_cn_name(raw_name, data.get("alternative_titles") or {})
 
-    country_str = " / ".join([COUNTRY_MAP.get(c, c) for c in (data.get("origin_country") or [])]) or "未知"
-
     providers = []
     watch_data = data.get("watch/providers", {}).get("results", {}).get("CN", {})
     for category in ["flatrate", "free", "ads"]:
@@ -148,6 +146,17 @@ def fetch_details(tv_id: int) -> dict:
     schedule_text = " | ".join(schedule_lines) if schedule_lines else "暂无日历"
     # ======================================================
 
+
+        # --- 提取播放平台 ---
+    networks = data.get("networks", [])
+    # 如果有平台，取第一个平台的名字；如果没有，则显示“暂无数据”
+    platform = networks[0].get("name", "暂无数据") if networks else "暂无数据"
+
+    # --- 提取出品国家/地区 ---
+    origin_country = data.get("origin_country", [])
+    # 将 ['CN'] 映射为 '中国大陆'，如果是其他的就保留原名
+    country = "中国大陆" if "CN" in origin_country else ("中国台湾" if "TW" in origin_country else ("中国香港" if "HK" in origin_country else ("韩国" if "KR" in origin_country else ", ".join(origin_country))))
+    
     return {
         "tmdb_id": tv_id,
         "name": final_name,
@@ -156,7 +165,8 @@ def fetch_details(tv_id: int) -> dict:
         "summary": (data.get("overview") or "")[:400],
         "poster_url": poster_url,
         "source_url": f"https://www.themoviedb.org/tv/{tv_id}",
-        "country": country_str,
+        "platform": platform,
+        "country": country,
         "providers": " / ".join(providers) if providers else "暂无数据",
         "schedule": schedule_text  # 把这个传出去
     }
