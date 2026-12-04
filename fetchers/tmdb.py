@@ -58,12 +58,22 @@ def fetch_details(tv_id: int) -> dict:
             cast.append(name)
 
     poster_path = data.get("poster_path")
+    
+    # 加上图片代理，解决微信内 TMDB 图片无法加载的问题
+    poster_url = ""
+    if poster_path:
+        raw_url = f"{IMG_BASE}{poster_path}"
+        # 提取原网址的域名和路径，套用 wsrv.nl 代理
+        clean_url = raw_url.split("://")[-1]
+        poster_url = f"https://images.weserv.nl/?url={clean_url}"
+
     return {
         "tmdb_id": tv_id,
         "name": data.get("name") or data.get("original_name") or "",
         "release_date": (data.get("first_air_date") or "")[:10],
         "cast": list(dict.fromkeys(cast))[:12],
         "summary": (data.get("overview") or "")[:400],
-        "poster_url": f"{IMG_BASE}{poster_path}" if poster_path else "",
+        "poster_url": poster_url,  # 这里用处理后的网址
         "source_url": f"https://www.themoviedb.org/tv/{tv_id}",
+    }
     }
