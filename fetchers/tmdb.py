@@ -73,33 +73,77 @@ def _get_cn_name(name: str, alt_titles: dict) -> str:
 
 
 def fetch_details(tv_id: int) -> dict:
-    # 增加 append_to_response 拉取别名库
-    data = _get(f"/tv/{tv_id}", {"append_to_response": "aggregate_credits,alternative_titles"})
+    # 拉取剧集详情、演职员、别名、平台
+    data = _get(
+        f"/tv/{tv_id}", 
+        {"append_to_response": "aggregate_credits,alternative_titles,watch/providers", "watch_region": "CN"}
+    )
+
+    # ...（这里保留你原有的 演员、海报、中文名、国家、平台 的提取逻辑）...
+    # 假设你前面已经定义好了 cast, poster_url, final_name, country_str, providers
+    # 为了代码完整，这里我把前面的也一并写全：
 
     cast = []
     agg = data.get("aggregate_credits") or {}
     for member in agg.get("cast", []):
-        name = member.get("name")
-        if name:
-            cast.append(name)
+        if member.get("name"):
+            cast.append(member["name"])
 
     poster_path = data.get("poster_path")
     poster_url = ""
     if poster_path:
         raw_url = f"{IMG_BASE}{poster_path}"
-        clean_url = raw_url.split("://")[-1]
-        poster_url = f"https://images.weserv.nl/?url={clean_url}"
+        poster_url = f"https://images.weserv.nl/?url={raw_url.split('://')[-1]}"
 
-    # 处理中文剧名
     raw_name = data.get("name") or data.get("original_name") or ""
-    alt_titles = data.get("alternative_titles") or {}
-    final_name = _get_cn_name(raw_name, alt_titles)
+    final_name = _get_cn_name(raw_name, data.get("alternative_titles") or {})
 
-    # 处理国家
-    origin_countries = data.get("origin_country") or []
-    country_str = " / ".join([COUNTRY_MAP.get(c, c) for c in origin_countries])
-    if not country_str:
-        country_str = "未知"
+    country_str = " / ".join([COUNTRY_MAP.get(c, c) for c in (data.get("origin_country") or [])]) or "未知"
+
+    providers = []
+    watch_data = data.get("watch/providers", {}).get("results", {}).get("CN", {})
+    for category in ["flatrate", "free", "ads"]:
+        for p in watch_data.get(category, []):
+            if p.get("provider_name") and p["provider_name"] not in providers:
+                providers.append(p["provider_name"])
+                
+    # ================= 新增：生成追剧日历 =================
+    schedule_lines = []
+    # 找到下一集所在的季，如果没有，就取第一季
+    target_season = None
+    if data.get("next_episode_to_air"):
+        target_season = data["next_episode_to_air"].get("season_number")
+    elif data.get("seasons"):
+        target_season = data["seasons"][0].get("season_number")
+
+    if target_season is not None:
+        try:
+            # 请求该季的所有分集信息
+            season_data = _get(f"/tv/{tv_id}/season/{target_season}")
+            episodes = season_data.get("episodes", [])
+            
+            # 按日期分组（例如：把同一天播的 第1集、第2集 合并）
+            date_map = {}
+            for ep in episodes:
+                air_date = ep.get("air_date")
+                if air_date:
+                    date_map.setdefault(air_date, []).append(ep.get("episode_number"))
+            
+            # 排序并生成文字
+            for d in sorted(date_map.keys()):
+                eps = date_map[d]
+                if len(eps) > 1:
+                    schedule_lines.append(f"{d} 更新第{eps[0]}-{eps[-1]}集")
+                else:
+                    schedule_lines.append(f"{d} 更新第{eps[0]}集")
+                
+                if len(schedule_lines) >= 5:  # 只展示前5次更新，防止太长
+                    schedule_lines.append("...")
+                    break
+        except Exception:
+            pass
+    schedule_text = " | ".join(schedule_lines) if schedule_lines else "暂无日历"
+    # ======================================================
 
     return {
         "tmdb_id": tv_id,
@@ -109,5 +153,7 @@ def fetch_details(tv_id: int) -> dict:
         "summary": (data.get("overview") or "")[:400],
         "poster_url": poster_url,
         "source_url": f"https://www.themoviedb.org/tv/{tv_id}",
-        "country": country_str
+        "country": country_str,
+        "providers": " / ".join(providers) if providers else "暂无数据",
+        "schedule": schedule_text  # 把这个传出去
     }
