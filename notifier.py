@@ -9,15 +9,20 @@ def _build_desp(entries: list) -> str:
     blocks = []
     for e in entries:
         kind_label = "韩剧" if e.get("kind") == "kr" else "国产剧"
-        lines = [f"## {e['name']}（{kind_label}）", ""]
-
+        lines = [f"## {e['name']}（{'韩剧' if e.get('kind') == 'kr' else '国产剧'}）", ""]
+        
         if e.get("poster_url"):
-            lines.append(f"![{e['name']}]({e['poster_url']})")
+            # 顺便在这里限制一下图片宽度，避免海报占满全屏
+            lines.append(f"<img src='{e['poster_url']}' width='300' />")
             lines.append("")
-
-        lines.append(f"- **出品国家/地区**：{e.get('country', '未知')}")
-        lines.append(f"- **播放平台**：{e.get('providers', '暂无数据')}")
+            
+        if e.get("country"):
+            lines.append(f"- **出品国家/地区**：{e['country']}")
+        if e.get("platform"):
+            lines.append(f"- **播放平台**：{e['platform']}")
+            
         lines.append(f"- **定档日期**：{e['release_date']}")
+        # ... 下面继续保留你的演员、简介等 ...
         
         # 新增追剧日历
         if e.get("schedule") and e["schedule"] != "暂无日历":
