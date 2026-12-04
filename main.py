@@ -69,6 +69,7 @@ def main():
                 notified[key] = {
                     "name": item.get("name"),
                     "first_air_date": first_air,
+                    "country": detail.get("country", "未知"),
                     "notified_at": datetime.now(timezone.utc).isoformat(),
                 }
                 continue
