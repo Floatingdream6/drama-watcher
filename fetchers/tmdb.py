@@ -90,10 +90,13 @@ def fetch_details(tv_id: int) -> dict:
             cast.append(member["name"])
 
     poster_path = data.get("poster_path")
+    
     poster_url = ""
     if poster_path:
-        raw_url = f"{IMG_BASE}{poster_path}"
-        poster_url = f"https://images.weserv.nl/?url={raw_url.split('://')[-1]}"
+        # 1. 使用 TMDB 原图
+        raw_url = f"https://image.tmdb.org/t/p/w500{poster_path}"
+        # 2. 使用 wsrv.nl 代理，必须保留完整的 https://
+        poster_url = f"https://wsrv.nl/?url={raw_url}"
 
     raw_name = data.get("name") or data.get("original_name") or ""
     final_name = _get_cn_name(raw_name, data.get("alternative_titles") or {})
