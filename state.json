@@ -71,82 +71,6 @@
       "first_air_date": "2026-12-30",
       "notified_at": "2026-12-04T08:30:32.163937+00:00"
     },
-    "tmdb:344556": {
-      "first_air_date": "2026-12-05",
-      "detail": {
-        "tmdb_id": 344556,
-        "name": "스파크업: 모두의 에너지",
-        "release_date": "2026-12-05",
-        "cast": [
-          "Jeon Hyun-moo",
-          "Mimiminu",
-          "Kim Sang-wook",
-          "김세연"
-        ],
-        "summary": "",
-        "poster_url": "https://wsrv.nl/?url=https://image.tmdb.org/t/p/w500/eN5O1M1TKhbgkvEHXYnEbMA2yD9.jpg",
-        "source_url": "https://www.themoviedb.org/tv/344556?language=zh-CN",
-        "platform": "SBS",
-        "country": "韩国",
-        "kind": "kr"
-      },
-      "notified_at": "2026-12-05T03:49:27.554751+00:00"
-    },
-    "tmdb:302987": {
-      "first_air_date": "2026-12-05",
-      "detail": {
-        "tmdb_id": 302987,
-        "name": "天赋",
-        "release_date": "2026-12-05",
-        "cast": [
-          "金宇彬",
-          "徐恩秀",
-          "车滨",
-          "韩时贤",
-          "徐现宇",
-          "金元海",
-          "杨贤民",
-          "玄奉植",
-          "李凤辇",
-          "朴晟贤",
-          "朴珍雅",
-          "韩泰河"
-        ],
-        "summary": "陷入低潮的教练意外获得特殊能力，能够精准预测棒球天赋，于是他接下重任，要率领一支战绩惨淡的高中球队逆袭夺胜。",
-        "poster_url": "https://wsrv.nl/?url=https://image.tmdb.org/t/p/w500/mLt9ra3NoSgF1zEwEbsQa7m2eGa.jpg",
-        "source_url": "https://www.themoviedb.org/tv/302987?language=zh-CN",
-        "platform": "tvN",
-        "country": "韩国",
-        "kind": "kr"
-      },
-      "notified_at": "2026-12-05T03:49:27.674545+00:00"
-    },
-    "tmdb:258862": {
-      "first_air_date": "2026-12-05",
-      "detail": {
-        "tmdb_id": 258862,
-        "name": "神之珠",
-        "release_date": "2026-12-05",
-        "cast": [
-          "安普贤",
-          "李星民",
-          "金秀贤",
-          "河允京",
-          "尹钧相",
-          "裴正南",
-          "孙宇贤",
-          "姜末今",
-          "郑镇荣"
-        ],
-        "summary": "本剧以1258年的高丽王朝为背景，在与蒙古长达30年的惨烈战争中，高丽气数将尽，国家命运危在旦夕。故事围绕着传说中的护国圣物——“神之珠”观音宝珠展开。为了寻找并守护这颗关乎国家存亡的宝珠，一支护送队毅然踏入硝烟弥漫的战场；与此同时，一位高丽皇女也挺身而出，踏上了营救护送队的艰难险阻之路。在战火纷飞的绝境中，两股力量交织，谱写出一场关乎信仰与拯救的史诗壮举。",
-        "poster_url": "https://wsrv.nl/?url=https://image.tmdb.org/t/p/w500/tBuaSpNvlRcHXbL5GonERovEFxR.jpg",
-        "source_url": "https://www.themoviedb.org/tv/258862?language=zh-CN",
-        "platform": "JTBC",
-        "country": "韩国",
-        "kind": "kr"
-      },
-      "notified_at": "2026-12-05T03:49:27.835494+00:00"
-    },
     "tmdb:322884": {
       "first_air_date": "2026-12-12",
       "detail": {
@@ -190,6 +114,82 @@
       },
       "notified_at": "2026-12-05T03:49:28.076131+00:00"
     },
+    "tmdb:344556": {
+      "first_air_date": "2026-12-05",
+      "detail": {
+        "tmdb_id": 344556,
+        "name": "스파크업: 모두의 에너지",
+        "release_date": "2026-12-05",
+        "cast": [
+          "Jeon Hyun-moo",
+          "Mimiminu",
+          "Kim Sang-wook",
+          "김세연"
+        ],
+        "summary": "",
+        "poster_url": "https://wsrv.nl/?url=https://image.tmdb.org/t/p/w500/eN5O1M1TKhbgkvEHXYnEbMA2yD9.jpg&w=300",
+        "source_url": "https://www.themoviedb.org/tv/344556?language=zh-CN",
+        "platform": "SBS",
+        "country": "韩国",
+        "kind": "kr"
+      },
+      "notified_at": "2026-12-05T04:00:50.459466+00:00"
+    },
+    "tmdb:302987": {
+      "first_air_date": "2026-12-05",
+      "detail": {
+        "tmdb_id": 302987,
+        "name": "天赋",
+        "release_date": "2026-12-05",
+        "cast": [
+          "金宇彬",
+          "徐恩秀",
+          "车滨",
+          "韩时贤",
+          "徐现宇",
+          "金元海",
+          "杨贤民",
+          "玄奉植",
+          "李凤辇",
+          "朴晟贤",
+          "朴珍雅",
+          "韩泰河"
+        ],
+        "summary": "陷入低潮的教练意外获得特殊能力，能够精准预测棒球天赋，于是他接下重任，要率领一支战绩惨淡的高中球队逆袭夺胜。",
+        "poster_url": "https://wsrv.nl/?url=https://image.tmdb.org/t/p/w500/mLt9ra3NoSgF1zEwEbsQa7m2eGa.jpg&w=300",
+        "source_url": "https://www.themoviedb.org/tv/302987?language=zh-CN",
+        "platform": "tvN",
+        "country": "韩国",
+        "kind": "kr"
+      },
+      "notified_at": "2026-12-05T04:00:50.554583+00:00"
+    },
+    "tmdb:258862": {
+      "first_air_date": "2026-12-05",
+      "detail": {
+        "tmdb_id": 258862,
+        "name": "神之珠",
+        "release_date": "2026-12-05",
+        "cast": [
+          "安普贤",
+          "李星民",
+          "金秀贤",
+          "河允京",
+          "尹钧相",
+          "裴正南",
+          "孙宇贤",
+          "姜末今",
+          "郑镇荣"
+        ],
+        "summary": "本剧以1258年的高丽王朝为背景，在与蒙古长达30年的惨烈战争中，高丽气数将尽，国家命运危在旦夕。故事围绕着传说中的护国圣物——“神之珠”观音宝珠展开。为了寻找并守护这颗关乎国家存亡的宝珠，一支护送队毅然踏入硝烟弥漫的战场；与此同时，一位高丽皇女也挺身而出，踏上了营救护送队的艰难险阻之路。在战火纷飞的绝境中，两股力量交织，谱写出一场关乎信仰与拯救的史诗壮举。",
+        "poster_url": "https://wsrv.nl/?url=https://image.tmdb.org/t/p/w500/tBuaSpNvlRcHXbL5GonERovEFxR.jpg&w=300",
+        "source_url": "https://www.themoviedb.org/tv/258862?language=zh-CN",
+        "platform": "JTBC",
+        "country": "韩国",
+        "kind": "kr"
+      },
+      "notified_at": "2026-12-05T04:00:50.650847+00:00"
+    },
     "tmdb:344704": {
       "first_air_date": "2026-12-05",
       "detail": {
@@ -204,7 +204,7 @@
         "country": "US",
         "kind": "cn"
       },
-      "notified_at": "2026-12-05T03:49:28.452966+00:00"
+      "notified_at": "2026-12-05T04:00:50.932870+00:00"
     },
     "tmdb:340658": {
       "first_air_date": "2026-12-05",
@@ -217,13 +217,13 @@
           "王翊辰"
         ],
         "summary": "冷酷寡言的天之骄子梁阁，第一次见到阴郁倔强的祝余，就彻底动了心。一场《梁祝》话剧让两人逐渐靠近，梁阁直球追爱，祝余却因家庭因素，始终不敢交出真心。就在暧昧逐渐变成恋爱，祝余意外发现父亲秘密的真相。为了不把梁阁卷入危机，他狠心提出分手，独自踏上复仇之路。从青涩初恋到心碎分离，他们将穿过现实风暴，再次握紧彼此的手。",
-        "poster_url": "https://wsrv.nl/?url=https://image.tmdb.org/t/p/w500/zcXrijPMr6XqAv5Aj0vPmtNK2SU.jpg",
+        "poster_url": "https://wsrv.nl/?url=https://image.tmdb.org/t/p/w500/zcXrijPMr6XqAv5Aj0vPmtNK2SU.jpg&w=300",
         "source_url": "https://www.themoviedb.org/tv/340658?language=zh-CN",
         "platform": "Viki",
         "country": "中国大陆",
         "kind": "cn"
       },
-      "notified_at": "2026-12-05T03:49:28.574563+00:00"
+      "notified_at": "2026-12-05T04:00:51.030889+00:00"
     },
     "tmdb:261305": {
       "first_air_date": "2026-12-05",
@@ -233,13 +233,13 @@
         "release_date": "2026-12-05",
         "cast": [],
         "summary": "改编自另类修仙小说《道诡异仙》。诡异的天道，异常的仙佛，是真？是假？ 陷入迷惘的李火旺无法分辨。",
-        "poster_url": "https://wsrv.nl/?url=https://image.tmdb.org/t/p/w500/nJoxuaBdTtEdCRW5nYt7065jeZd.jpg",
+        "poster_url": "https://wsrv.nl/?url=https://image.tmdb.org/t/p/w500/nJoxuaBdTtEdCRW5nYt7065jeZd.jpg&w=300",
         "source_url": "https://www.themoviedb.org/tv/261305?language=zh-CN",
         "platform": "Tencent Video",
         "country": "中国大陆",
         "kind": "cn"
       },
-      "notified_at": "2026-12-05T03:49:28.692911+00:00"
+      "notified_at": "2026-12-05T04:00:51.135750+00:00"
     }
   }
 }
