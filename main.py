@@ -9,7 +9,7 @@ from fetchers.tmdb import discover, fetch_details
 from notifier import send_notification
 
 STATE_FILE = "state.json"
-
+ICS_FILE = "dramas.ics"
 
 def load_state() -> dict:
     if os.path.exists(STATE_FILE):
@@ -20,11 +20,49 @@ def load_state() -> dict:
             pass
     return {}
 
-
 def save_state(state: dict):
     with open(STATE_FILE, "w", encoding="utf-8") as f:
         json.dump(state, f, ensure_ascii=False, indent=2)
 
+def generate_ics(notified: dict):
+    """生成 iCalendar 格式文件，用于 iPhone 日历订阅"""
+    lines = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Drama Watcher//CN",
+        "CALSCALE:GREGORIAN",
+        "METHOD:PUBLISH",
+        "X-WR-CALNAME:新剧定档追踪",
+        "X-WR-TIMEZONE:Asia/Shanghai"
+    ]
+    
+    for key, data in notified.items():
+        detail = data.get("detail")
+        if not detail or not detail.get("release_date"):
+            continue
+            
+        # 将日期 2026-12-04 转为 20261204
+        dt_str = detail["release_date"].replace("-", "")
+        
+        # 构造日历事件的描述信息
+        desc = f"播放平台：{detail.get('platform', '未知')}\\n"
+        desc += f"演员：{', '.join(detail.get('cast', []))}\\n"
+        desc += f"简介：{detail.get('summary', '')}"
+        
+        lines.extend([
+            "BEGIN:VEVENT",
+            f"UID:{key}@drama-watcher",
+            f"DTSTAMP:{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}",
+            f"DTSTART;VALUE=DATE:{dt_str}",
+            f"SUMMARY:{detail['name']} 首播",
+            f"DESCRIPTION:{desc}",
+            "END:VEVENT"
+        ])
+        
+    lines.append("END:VCALENDAR")
+    
+    with open(ICS_FILE, "w", encoding="utf-8") as f:
+        f.write("\n".join(lines))
 
 def main():
     with open("config.yaml", "r", encoding="utf-8") as f:
@@ -45,7 +83,7 @@ def main():
     initialized = state.get("_initialized", False)
     notified = state.get("notified", {})
     
-    # 🌟 清理已经开播的剧集（首播日期 <= 今天）
+    # 清理已经开播的剧集
     keys_to_delete = []
     for key, info in notified.items():
         f_date = info.get("first_air_date", "")
@@ -79,11 +117,17 @@ def main():
             prev = notified.get(key)
 
             if not initialized:
-                notified[key] = {
-                    "name": item.get("name"),
-                    "first_air_date": first_air,
-                    "notified_at": datetime.now(timezone.utc).isoformat(),
-                }
+                # 初始化时，顺便把详情也拉下来存着（用于生成日历）
+                try:
+                    detail = fetch_details(tv_id)
+                    detail["kind"] = "kr" if lang == "ko" else "cn"
+                    notified[key] = {
+                        "first_air_date": first_air,
+                        "detail": detail,
+                        "notified_at": datetime.now(timezone.utc).isoformat(),
+                    }
+                except Exception:
+                    pass
                 continue
 
             should_notify = prev is None or (
@@ -101,11 +145,14 @@ def main():
             detail["kind"] = "kr" if lang == "ko" else "cn"
             new_entries.append(detail)
             notified[key] = {
-                "name": detail["name"],
                 "first_air_date": first_air,
+                "detail": detail, # 存下完整信息给日历用
                 "notified_at": datetime.now(timezone.utc).isoformat(),
             }
             print(f"  + {detail['name']} ({first_air})", file=sys.stderr)
+
+    # 无论有没有新剧，都重新生成一次 ics 日历文件
+    generate_ics(notified)
 
     if not initialized:
         if not discover_ok:
@@ -121,7 +168,6 @@ def main():
 
     state["notified"] = notified
     save_state(state)
-
 
 if __name__ == "__main__":
     main()
