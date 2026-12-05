@@ -10,7 +10,7 @@ def _build_desp(entries: list) -> str:
         kind_label = "韩剧" if e.get("kind") == "kr" else "国产剧"
         lines = [f"## {e['name']}（{kind_label}）", ""]
 
-        # 使用 HTML 标签控制图片大小
+        # 使用 HTML 标签控制图片大小，防止撑爆屏幕
         if e.get("poster_url"):
             lines.append(f"<img src='{e['poster_url']}' width='300' />")
             lines.append("")
