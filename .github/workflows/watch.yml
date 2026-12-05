@@ -24,7 +24,7 @@ jobs:
       - name: Run watcher
         env:
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
-          BARK_URL: ${{ secrets.BARK_URL }}
+          SERVERCHAN_SENDKEY: ${{ secrets.SERVERCHAN_SENDKEY }}
         run: python main.py
 
       - name: Commit state and calendar
