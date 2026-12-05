@@ -8,29 +8,45 @@ def _build_desp(entries: list) -> str:
     blocks = []
     for e in entries:
         kind_label = "韩剧" if e.get("kind") == "kr" else "国产剧"
-        lines = [f"## {e['name']}（{kind_label}）", ""]
+        
+        # 1. 标题加大，名称加上《》，类型单独一行加粗
+        lines = [f"## 《{e['name']}》", f"**{kind_label}**", ""]
 
-        # 🌟 改回标准的 Markdown 图片语法
+        # 2. 海报：图片上下留空
         if e.get("poster_url"):
             lines.append(f"![{e['name']}]({e['poster_url']})")
             lines.append("")
 
+        # 3. 基础信息区：分行展示
+        info_lines = []
         if e.get("country"):
-            lines.append(f"- **出品国家/地区**：{e['country']}")
+            info_lines.append(f"📍 **出品地区**：{e['country']}")
         if e.get("platform"):
-            lines.append(f"- **播放平台**：{e['platform']}")
-            
-        lines.append(f"- **首播定档日期**：{e['release_date']}")
+            info_lines.append(f"📺 **播放平台**：{e['platform']}")
+        info_lines.append(f"⏰ **首播日期**：{e['release_date']}")
         
+        # 拼接并用双空格换行，最后加一个空行隔开
+        lines.append("  \n".join(info_lines))
+        lines.append("")
+
+        # 4. 演员区
         if e.get("cast"):
-            lines.append(f"- **演员**：{', '.join(e['cast'])}")
+            cast_str = ", ".join(e["cast"])
+            lines.append(f"🎭 **演员阵容**：\n{cast_str}")
+            lines.append("")
+
+        # 5. 简介区
         if e.get("summary"):
-            lines.append(f"- **简介**：{e['summary']}")
+            lines.append(f"📝 **剧情简介**：\n{e['summary']}")
+            lines.append("")
+
+        # 6. 链接区
         if e.get("source_url"):
-            lines.append(f"- **来源**：[查看详情]({e['source_url']})")
+            lines.append(f"🔗 [查看详情]({e['source_url']})")
 
         blocks.append("\n".join(lines))
 
+    # 多部剧之间用分割线隔开
     return "\n\n---\n\n".join(blocks)
 
 
