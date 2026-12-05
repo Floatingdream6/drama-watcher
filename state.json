@@ -1,26 +1,6 @@
 {
   "_initialized": true,
   "notified": {
-    "tmdb:344617": {
-      "name": "런 투게더",
-      "first_air_date": "2026-12-04",
-      "notified_at": "2026-12-04T08:30:32.072711+00:00"
-    },
-    "tmdb:344556": {
-      "name": "스파크업: 모두의 에너지",
-      "first_air_date": "2026-12-05",
-      "notified_at": "2026-12-04T08:30:32.072728+00:00"
-    },
-    "tmdb:302987": {
-      "name": "天赋",
-      "first_air_date": "2026-12-05",
-      "notified_at": "2026-12-04T08:30:32.072730+00:00"
-    },
-    "tmdb:258862": {
-      "name": "神之珠",
-      "first_air_date": "2026-12-05",
-      "notified_at": "2026-12-04T08:30:32.072732+00:00"
-    },
     "tmdb:342191": {
       "name": "密室",
       "first_air_date": "2026-12-06",
@@ -66,46 +46,6 @@
       "first_air_date": "2026-12-31",
       "notified_at": "2026-12-04T08:30:32.072748+00:00"
     },
-    "tmdb:344425": {
-      "name": "诸神黄昏",
-      "first_air_date": "2026-12-04",
-      "notified_at": "2026-12-04T08:30:32.163905+00:00"
-    },
-    "tmdb:344323": {
-      "name": "先出发再说",
-      "first_air_date": "2026-12-04",
-      "notified_at": "2026-12-04T08:30:32.163918+00:00"
-    },
-    "tmdb:343851": {
-      "name": "考试游戏",
-      "first_air_date": "2026-12-04",
-      "notified_at": "2026-12-04T08:30:32.163921+00:00"
-    },
-    "tmdb:342678": {
-      "name": "偶然回来的一天",
-      "first_air_date": "2026-12-04",
-      "notified_at": "2026-12-04T08:49:42.982582+00:00"
-    },
-    "tmdb:307879": {
-      "name": "長壽街的猴囡仔",
-      "first_air_date": "2026-12-04",
-      "notified_at": "2026-12-04T08:30:32.163924+00:00"
-    },
-    "tmdb:300451": {
-      "name": "疾风劲草",
-      "first_air_date": "2026-12-04",
-      "notified_at": "2026-12-04T08:30:32.163926+00:00"
-    },
-    "tmdb:340658": {
-      "name": "櫻笋",
-      "first_air_date": "2026-12-05",
-      "notified_at": "2026-12-04T08:30:32.163927+00:00"
-    },
-    "tmdb:261305": {
-      "name": "火旺",
-      "first_air_date": "2026-12-05",
-      "notified_at": "2026-12-04T08:30:32.163929+00:00"
-    },
     "tmdb:290789": {
       "name": "微醺大飯店1980s",
       "first_air_date": "2026-12-06",
@@ -130,6 +70,176 @@
       "name": "闽都侠仙传之靖姑",
       "first_air_date": "2026-12-30",
       "notified_at": "2026-12-04T08:30:32.163937+00:00"
+    },
+    "tmdb:344556": {
+      "first_air_date": "2026-12-05",
+      "detail": {
+        "tmdb_id": 344556,
+        "name": "스파크업: 모두의 에너지",
+        "release_date": "2026-12-05",
+        "cast": [
+          "Jeon Hyun-moo",
+          "Mimiminu",
+          "Kim Sang-wook",
+          "김세연"
+        ],
+        "summary": "",
+        "poster_url": "https://wsrv.nl/?url=https://image.tmdb.org/t/p/w500/eN5O1M1TKhbgkvEHXYnEbMA2yD9.jpg",
+        "source_url": "https://www.themoviedb.org/tv/344556?language=zh-CN",
+        "platform": "SBS",
+        "country": "韩国",
+        "kind": "kr"
+      },
+      "notified_at": "2026-12-05T03:49:27.554751+00:00"
+    },
+    "tmdb:302987": {
+      "first_air_date": "2026-12-05",
+      "detail": {
+        "tmdb_id": 302987,
+        "name": "天赋",
+        "release_date": "2026-12-05",
+        "cast": [
+          "金宇彬",
+          "徐恩秀",
+          "车滨",
+          "韩时贤",
+          "徐现宇",
+          "金元海",
+          "杨贤民",
+          "玄奉植",
+          "李凤辇",
+          "朴晟贤",
+          "朴珍雅",
+          "韩泰河"
+        ],
+        "summary": "陷入低潮的教练意外获得特殊能力，能够精准预测棒球天赋，于是他接下重任，要率领一支战绩惨淡的高中球队逆袭夺胜。",
+        "poster_url": "https://wsrv.nl/?url=https://image.tmdb.org/t/p/w500/mLt9ra3NoSgF1zEwEbsQa7m2eGa.jpg",
+        "source_url": "https://www.themoviedb.org/tv/302987?language=zh-CN",
+        "platform": "tvN",
+        "country": "韩国",
+        "kind": "kr"
+      },
+      "notified_at": "2026-12-05T03:49:27.674545+00:00"
+    },
+    "tmdb:258862": {
+      "first_air_date": "2026-12-05",
+      "detail": {
+        "tmdb_id": 258862,
+        "name": "神之珠",
+        "release_date": "2026-12-05",
+        "cast": [
+          "安普贤",
+          "李星民",
+          "金秀贤",
+          "河允京",
+          "尹钧相",
+          "裴正南",
+          "孙宇贤",
+          "姜末今",
+          "郑镇荣"
+        ],
+        "summary": "本剧以1258年的高丽王朝为背景，在与蒙古长达30年的惨烈战争中，高丽气数将尽，国家命运危在旦夕。故事围绕着传说中的护国圣物——“神之珠”观音宝珠展开。为了寻找并守护这颗关乎国家存亡的宝珠，一支护送队毅然踏入硝烟弥漫的战场；与此同时，一位高丽皇女也挺身而出，踏上了营救护送队的艰难险阻之路。在战火纷飞的绝境中，两股力量交织，谱写出一场关乎信仰与拯救的史诗壮举。",
+        "poster_url": "https://wsrv.nl/?url=https://image.tmdb.org/t/p/w500/tBuaSpNvlRcHXbL5GonERovEFxR.jpg",
+        "source_url": "https://www.themoviedb.org/tv/258862?language=zh-CN",
+        "platform": "JTBC",
+        "country": "韩国",
+        "kind": "kr"
+      },
+      "notified_at": "2026-12-05T03:49:27.835494+00:00"
+    },
+    "tmdb:322884": {
+      "first_air_date": "2026-12-12",
+      "detail": {
+        "tmdb_id": 322884,
+        "name": "总裁，禁止办公室恋爱",
+        "release_date": "",
+        "cast": [
+          "尹智贤",
+          "池允宰",
+          "郭建熙",
+          "林政奎"
+        ],
+        "summary": "各自经营着自己事业的四位老板聚集在了一间共享办公室里，要想在一起工作，他们必须遵守一条规则。这四位老板的工作方式和表达情感的方式都截然不同，他们究竟能否将“禁止办公室恋情”这一规则坚守到最后呢？",
+        "poster_url": "https://wsrv.nl/?url=https://image.tmdb.org/t/p/w500/9X09NhiEDfVnfNUuuavUMGSfaaV.jpg",
+        "source_url": "https://www.themoviedb.org/tv/322884?language=zh-CN",
+        "platform": "暂无数据",
+        "country": "韩国",
+        "kind": "kr"
+      },
+      "notified_at": "2026-12-05T03:49:27.956025+00:00"
+    },
+    "tmdb:314941": {
+      "first_air_date": "2027-01-04",
+      "detail": {
+        "tmdb_id": 314941,
+        "name": "退休要员管理组",
+        "release_date": "2027-01-04",
+        "cast": [
+          "车胜元",
+          "金度勋",
+          "全昭映",
+          "白利温",
+          "조아"
+        ],
+        "summary": "本剧是一部讲述X世代退休特工和Z世代超级王牌联手追捕一名潜伏在犯罪组织幕后超过25年的内线的欢喜冤家剧。",
+        "poster_url": "https://wsrv.nl/?url=https://image.tmdb.org/t/p/w500/35Z5juExxGCC3Bi2dPDOmyAGgsr.jpg",
+        "source_url": "https://www.themoviedb.org/tv/314941?language=zh-CN",
+        "platform": "tvN",
+        "country": "韩国",
+        "kind": "kr"
+      },
+      "notified_at": "2026-12-05T03:49:28.076131+00:00"
+    },
+    "tmdb:344704": {
+      "first_air_date": "2026-12-05",
+      "detail": {
+        "tmdb_id": 344704,
+        "name": "天命在我手",
+        "release_date": "",
+        "cast": [],
+        "summary": "",
+        "poster_url": "",
+        "source_url": "https://www.themoviedb.org/tv/344704?language=zh-CN",
+        "platform": "暂无数据",
+        "country": "US",
+        "kind": "cn"
+      },
+      "notified_at": "2026-12-05T03:49:28.452966+00:00"
+    },
+    "tmdb:340658": {
+      "first_air_date": "2026-12-05",
+      "detail": {
+        "tmdb_id": 340658,
+        "name": "樱笋",
+        "release_date": "2026-12-05",
+        "cast": [
+          "王泽阳",
+          "王翊辰"
+        ],
+        "summary": "冷酷寡言的天之骄子梁阁，第一次见到阴郁倔强的祝余，就彻底动了心。一场《梁祝》话剧让两人逐渐靠近，梁阁直球追爱，祝余却因家庭因素，始终不敢交出真心。就在暧昧逐渐变成恋爱，祝余意外发现父亲秘密的真相。为了不把梁阁卷入危机，他狠心提出分手，独自踏上复仇之路。从青涩初恋到心碎分离，他们将穿过现实风暴，再次握紧彼此的手。",
+        "poster_url": "https://wsrv.nl/?url=https://image.tmdb.org/t/p/w500/zcXrijPMr6XqAv5Aj0vPmtNK2SU.jpg",
+        "source_url": "https://www.themoviedb.org/tv/340658?language=zh-CN",
+        "platform": "Viki",
+        "country": "中国大陆",
+        "kind": "cn"
+      },
+      "notified_at": "2026-12-05T03:49:28.574563+00:00"
+    },
+    "tmdb:261305": {
+      "first_air_date": "2026-12-05",
+      "detail": {
+        "tmdb_id": 261305,
+        "name": "火旺",
+        "release_date": "2026-12-05",
+        "cast": [],
+        "summary": "改编自另类修仙小说《道诡异仙》。诡异的天道，异常的仙佛，是真？是假？ 陷入迷惘的李火旺无法分辨。",
+        "poster_url": "https://wsrv.nl/?url=https://image.tmdb.org/t/p/w500/nJoxuaBdTtEdCRW5nYt7065jeZd.jpg",
+        "source_url": "https://www.themoviedb.org/tv/261305?language=zh-CN",
+        "platform": "Tencent Video",
+        "country": "中国大陆",
+        "kind": "cn"
+      },
+      "notified_at": "2026-12-05T03:49:28.692911+00:00"
     }
   }
 }
