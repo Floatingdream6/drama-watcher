@@ -2,7 +2,6 @@ name: Drama Premiere Watcher
 
 on:
   schedule:
-    # UTC 2:10 = 北京时间 10:10
     - cron: "10 2 * * *"
   workflow_dispatch:
 
@@ -28,11 +27,11 @@ jobs:
           SERVERCHAN_SENDKEY: ${{ secrets.SERVERCHAN_SENDKEY }}
         run: python main.py
 
-      - name: Commit state
+      - name: Commit state and calendar
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add state.json
-          git diff --cached --quiet && echo "no state change" || \
-            git commit -m "chore: update state [skip ci]"
+          git add state.json dramas.ics
+          git diff --cached --quiet && echo "no change" || \
+            git commit -m "chore: update state and calendar [skip ci]"
           git push
