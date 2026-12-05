@@ -64,15 +64,14 @@ def fold_line(line: str) -> str:
 
 
 def generate_ics(notified: dict):
-    """生成严格符合 iOS 规范的 iCalendar 文件"""
+    """极简版生成器：去掉复杂描述，只留剧名和日期，排查 400 错误"""
     lines = [
         "BEGIN:VCALENDAR",
         "VERSION:2.0",
         "PRODID:-//Drama Watcher//CN",
         "CALSCALE:GREGORIAN",
         "METHOD:PUBLISH",
-        "X-WR-CALNAME:新剧定档追踪",
-        "X-WR-TIMEZONE:Asia/Shanghai"
+        "X-WR-CALNAME:新剧定档追踪"
     ]
     
     for key, data in notified.items():
@@ -82,28 +81,18 @@ def generate_ics(notified: dict):
             
         dt_str = detail["release_date"].replace("-", "")
         
-        # 构造描述信息，并强制转义
-        desc = f"播放平台：{detail.get('platform', '未知')}\\n"
-        desc += f"演员：{', '.join(detail.get('cast', []))}\\n"
-        desc += f"简介：{detail.get('summary', '')}"
-        
-        safe_summary = escape_ical_text(f"{detail['name']} 首播")
-        safe_desc = escape_ical_text(desc)
-        
-        event_lines = [
+        # 彻底去掉复杂的 DESCRIPTION，只留 SUMMARY
+        lines.extend([
             "BEGIN:VEVENT",
-            f"UID:{key}@drama-watcher",
+            f"UID:{key}@drama",
             f"DTSTAMP:{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}",
             f"DTSTART;VALUE=DATE:{dt_str}",
-            fold_line(f"SUMMARY:{safe_summary}"),
-            fold_line(f"DESCRIPTION:{safe_desc}"),
+            f"SUMMARY:{detail['name']} 首播",
             "END:VEVENT"
-        ]
-        lines.extend(event_lines)
+        ])
         
     lines.append("END:VCALENDAR")
     
-    # 必须使用 \r\n 换行
     with open(ICS_FILE, "w", encoding="utf-8", newline='') as f:
         f.write("\r\n".join(lines))
 
