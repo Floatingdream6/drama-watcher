@@ -1,70 +1,60 @@
 import os
 import requests
-
-SERVERCHAN_API = "https://sctapi.ftqq.com/{sendkey}.send"
-
-
-def _build_desp(entries: list) -> str:
-    blocks = []
-    for e in entries:
-        kind_label = "韩剧" if e.get("kind") == "kr" else "国产剧"
-        
-        # 1. 标题加大，名称加上《》，类型单独一行加粗
-        lines = [f"## 《{e['name']}》", f"**{kind_label}**", ""]
-
-        # 2. 海报：图片上下留空
-        if e.get("poster_url"):
-            lines.append(f"![{e['name']}]({e['poster_url']})")
-            lines.append("")
-
-        # 3. 基础信息区：分行展示
-        info_lines = []
-        if e.get("country"):
-            info_lines.append(f"📍 **出品地区**：{e['country']}")
-        if e.get("platform"):
-            info_lines.append(f"📺 **播放平台**：{e['platform']}")
-        info_lines.append(f"⏰ **首播日期**：{e['release_date']}")
-        
-        # 拼接并用双空格换行，最后加一个空行隔开
-        lines.append("  \n".join(info_lines))
-        lines.append("")
-
-        # 4. 演员区
-        if e.get("cast"):
-            cast_str = ", ".join(e["cast"])
-            lines.append(f"🎭 **演员阵容**：\n{cast_str}")
-            lines.append("")
-
-        # 5. 简介区
-        if e.get("summary"):
-            lines.append(f"📝 **剧情简介**：\n{e['summary']}")
-            lines.append("")
-
-        # 6. 链接区
-        if e.get("source_url"):
-            lines.append(f"🔗 [查看详情]({e['source_url']})")
-
-        blocks.append("\n".join(lines))
-
-    # 多部剧之间用分割线隔开
-    return "\n\n---\n\n".join(blocks)
-
+import json
 
 def send_notification(entries: list):
-    sendkey = os.environ.get("SERVERCHAN_SENDKEY", "").strip()
-    if not sendkey:
-        raise RuntimeError("SERVERCHAN_SENDKEY is not set")
+    bark_url = os.environ.get("BARK_URL", "").strip()
+    if not bark_url:
+        raise RuntimeError("BARK_URL is not set")
     if not entries:
         return
+    
+    # 确保 URL 结尾有斜杠
+    if not bark_url.endswith("/"):
+        bark_url += "/"
 
+    # 如果只有一部剧，直接推，带上海报图标
     if len(entries) == 1:
-        title = f"🎬 新剧定档：{entries[0]['name']}"
+        e = entries[0]
+        kind_label = "韩剧" if e.get("kind") == "kr" else "国产剧"
+        title = f"《{e['name']}》定档：{e['release_date']}"
+        body = (
+            f"【{kind_label}】{e.get('platform', '未知平台')}\n"
+            f"演员：{', '.join(e.get('cast', []))[:30]}...\n"
+            f"简介：{e.get('summary', '')[:50]}..."
+        )
+        
+        # 构造 Bark 参数
+        payload = {
+            "title": title,
+            "body": body,
+            "url": e.get("source_url", ""), # 点击通知跳转到 TMDB
+            "group": "新剧定档"
+        }
+        # 如果有海报，作为通知的图标
+        if e.get("poster_url"):
+            payload["icon"] = e["poster_url"]
+
+        resp = requests.post(bark_url, json=payload, timeout=15)
+        resp.raise_for_status()
+        print(f"[notify] Bark 成功推送 1 部剧", file=sys.stderr)
+        
+    # 如果有多部剧，合并成一条发送（纯文本展示）
     else:
         title = f"🎬 新剧定档提醒（{len(entries)} 部）"
-
-    resp = requests.post(
-        SERVERCHAN_API.format(sendkey=sendkey),
-        data={"title": title, "desp": _build_desp(entries)},
-        timeout=20,
-    )
-    resp.raise_for_status()
+        body_lines = []
+        for e in entries:
+            kind_label = "韩" if e.get("kind") == "kr" else "中"
+            body_lines.append(f"[{kind_label}] 《{e['name']}》 {e['release_date']}")
+            body_lines.append(f"平台：{e.get('platform', '未知')}")
+            body_lines.append(f"演员：{', '.join(e.get('cast', []))[:3]}...\n")
+            
+        payload = {
+            "title": title,
+            "body": "\n".join(body_lines),
+            "group": "新剧定档"
+        }
+        
+        resp = requests.post(bark_url, json=payload, timeout=15)
+        resp.raise_for_status()
+        print(f"[notify] Bark 成功推送 {len(entries)} 部剧汇总", file=sys.stderr)
