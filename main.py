@@ -11,6 +11,7 @@ from notifier import send_notification
 STATE_FILE = "state.json"
 ICS_FILE = "dramas.ics"
 
+
 def load_state() -> dict:
     if os.path.exists(STATE_FILE):
         try:
@@ -20,12 +21,50 @@ def load_state() -> dict:
             pass
     return {}
 
+
 def save_state(state: dict):
     with open(STATE_FILE, "w", encoding="utf-8") as f:
         json.dump(state, f, ensure_ascii=False, indent=2)
 
+
+def escape_ical_text(text: str) -> str:
+    """转义 iCalendar 中的特殊字符，防止 iOS 解析报错"""
+    if not text:
+        return ""
+    text = text.replace("\\", "\\\\")
+    text = text.replace(";", "\\;")
+    text = text.replace(",", "\\,")
+    text = text.replace("\n", "\\n")
+    return text
+
+
+def fold_line(line: str) -> str:
+    """iCalendar 规范要求每行不超过 75 字节，超出需要折行"""
+    encoded = line.encode("utf-8")
+    if len(encoded) <= 75:
+        return line
+    
+    result = []
+    current_line = ""
+    current_bytes = 0
+    
+    for char in line:
+        char_bytes = len(char.encode("utf-8"))
+        if current_bytes + char_bytes > 74: # 留点余量给折行空格
+            result.append(current_line)
+            current_line = " " + char # 折行后行首需要加一个空格
+            current_bytes = 1 + char_bytes
+        else:
+            current_line += char
+            current_bytes += char_bytes
+            
+    if current_line:
+        result.append(current_line)
+    return "\r\n".join(result)
+
+
 def generate_ics(notified: dict):
-    """生成 iCalendar 格式文件，用于 iPhone 日历订阅"""
+    """生成严格符合 iOS 规范的 iCalendar 文件"""
     lines = [
         "BEGIN:VCALENDAR",
         "VERSION:2.0",
@@ -43,25 +82,31 @@ def generate_ics(notified: dict):
             
         dt_str = detail["release_date"].replace("-", "")
         
+        # 构造描述信息，并强制转义
         desc = f"播放平台：{detail.get('platform', '未知')}\\n"
         desc += f"演员：{', '.join(detail.get('cast', []))}\\n"
         desc += f"简介：{detail.get('summary', '')}"
         
-        lines.extend([
+        safe_summary = escape_ical_text(f"{detail['name']} 首播")
+        safe_desc = escape_ical_text(desc)
+        
+        event_lines = [
             "BEGIN:VEVENT",
             f"UID:{key}@drama-watcher",
             f"DTSTAMP:{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}",
             f"DTSTART;VALUE=DATE:{dt_str}",
-            f"SUMMARY:{detail['name']} 首播",
-            f"DESCRIPTION:{desc}",
+            fold_line(f"SUMMARY:{safe_summary}"),
+            fold_line(f"DESCRIPTION:{safe_desc}"),
             "END:VEVENT"
-        ])
+        ]
+        lines.extend(event_lines)
         
     lines.append("END:VCALENDAR")
     
-    # 🌟 重点修复：iCalendar 规范要求必须使用 \r\n 换行
+    # 必须使用 \r\n 换行
     with open(ICS_FILE, "w", encoding="utf-8", newline='') as f:
         f.write("\r\n".join(lines))
+
 
 def main():
     with open("config.yaml", "r", encoding="utf-8") as f:
