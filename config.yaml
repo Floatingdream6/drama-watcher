@@ -3,8 +3,5 @@ discovery:
   languages:
     - ko                     # 韩剧
     - zh                     # 华语剧
-  # 可选：只保留大陆剧
-  # origin_country:
-  #   - CN
 
 notify_date_change: true     # 改档时也通知
