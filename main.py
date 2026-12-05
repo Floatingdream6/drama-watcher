@@ -41,10 +41,8 @@ def generate_ics(notified: dict):
         if not detail or not detail.get("release_date"):
             continue
             
-        # 将日期 2026-12-04 转为 20261204
         dt_str = detail["release_date"].replace("-", "")
         
-        # 构造日历事件的描述信息
         desc = f"播放平台：{detail.get('platform', '未知')}\\n"
         desc += f"演员：{', '.join(detail.get('cast', []))}\\n"
         desc += f"简介：{detail.get('summary', '')}"
@@ -61,8 +59,9 @@ def generate_ics(notified: dict):
         
     lines.append("END:VCALENDAR")
     
-    with open(ICS_FILE, "w", encoding="utf-8") as f:
-        f.write("\n".join(lines))
+    # 🌟 重点修复：iCalendar 规范要求必须使用 \r\n 换行
+    with open(ICS_FILE, "w", encoding="utf-8", newline='') as f:
+        f.write("\r\n".join(lines))
 
 def main():
     with open("config.yaml", "r", encoding="utf-8") as f:
@@ -83,7 +82,6 @@ def main():
     initialized = state.get("_initialized", False)
     notified = state.get("notified", {})
     
-    # 清理已经开播的剧集
     keys_to_delete = []
     for key, info in notified.items():
         f_date = info.get("first_air_date", "")
@@ -117,7 +115,6 @@ def main():
             prev = notified.get(key)
 
             if not initialized:
-                # 初始化时，顺便把详情也拉下来存着（用于生成日历）
                 try:
                     detail = fetch_details(tv_id)
                     detail["kind"] = "kr" if lang == "ko" else "cn"
@@ -146,12 +143,11 @@ def main():
             new_entries.append(detail)
             notified[key] = {
                 "first_air_date": first_air,
-                "detail": detail, # 存下完整信息给日历用
+                "detail": detail,
                 "notified_at": datetime.now(timezone.utc).isoformat(),
             }
             print(f"  + {detail['name']} ({first_air})", file=sys.stderr)
 
-    # 无论有没有新剧，都重新生成一次 ics 日历文件
     generate_ics(notified)
 
     if not initialized:
