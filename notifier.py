@@ -1,5 +1,4 @@
 import os
-
 import requests
 
 SERVERCHAN_API = "https://sctapi.ftqq.com/{sendkey}.send"
@@ -9,25 +8,20 @@ def _build_desp(entries: list) -> str:
     blocks = []
     for e in entries:
         kind_label = "韩剧" if e.get("kind") == "kr" else "国产剧"
-        lines = [f"## {e['name']}（{'韩剧' if e.get('kind') == 'kr' else '国产剧'}）", ""]
-        
+        lines = [f"## {e['name']}（{kind_label}）", ""]
+
+        # 使用 HTML 标签控制图片大小
         if e.get("poster_url"):
-            # 顺便在这里限制一下图片宽度，避免海报占满全屏
             lines.append(f"<img src='{e['poster_url']}' width='300' />")
             lines.append("")
-            
+
         if e.get("country"):
             lines.append(f"- **出品国家/地区**：{e['country']}")
         if e.get("platform"):
             lines.append(f"- **播放平台**：{e['platform']}")
             
-        lines.append(f"- **定档日期**：{e['release_date']}")
-        # ... 下面继续保留你的演员、简介等 ...
+        lines.append(f"- **首播定档日期**：{e['release_date']}")
         
-        # 新增追剧日历
-        if e.get("schedule") and e["schedule"] != "暂无日历":
-            lines.append(f"- **追剧日历**：{e['schedule']}")
-            
         if e.get("cast"):
             lines.append(f"- **演员**：{', '.join(e['cast'])}")
         if e.get("summary"):
