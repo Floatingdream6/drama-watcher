@@ -4,40 +4,249 @@ PRODID:-//Drama Watcher//CN
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
 X-WR-CALNAME:新剧定档追踪
+X-WR-TIMEZONE:Asia/Shanghai
 BEGIN:VEVENT
-UID:tmdb:314941@drama
-DTSTAMP:20261205T072405Z
-DTSTART;VALUE=DATE:20270104
-SUMMARY:退休要员管理组 首播
-END:VEVENT
-BEGIN:VEVENT
-UID:tmdb:344556@drama
-DTSTAMP:20261205T072405Z
+UID:tmdb:344556@drama-watcher
+DTSTAMP:20261205T074628Z
 DTSTART;VALUE=DATE:20261205
 SUMMARY:스파크업: 모두의 에너지 首播
+DESCRIPTION:播放平台：SBS\\n演员：Jeon Hyun-moo\, Mimiminu\, Kim S
+ ang-wook\, 김세연\\n简介：
 END:VEVENT
 BEGIN:VEVENT
-UID:tmdb:302987@drama
-DTSTAMP:20261205T072405Z
+UID:tmdb:302987@drama-watcher
+DTSTAMP:20261205T074628Z
 DTSTART;VALUE=DATE:20261205
 SUMMARY:天赋 首播
+DESCRIPTION:播放平台：tvN\\n演员：金宇彬\, 徐恩秀\, 车滨\,
+  韩时贤\, 徐现宇\, 金元海\, 杨贤民\, 玄奉植\, 李凤辇\, 
+ 朴晟贤\, 朴珍雅\, 韩泰河\\n简介：陷入低潮的教练意外
+ 获得特殊能力，能够精准预测棒球天赋，于是他接下重
+ 任，要率领一支战绩惨淡的高中球队逆袭夺胜。
 END:VEVENT
 BEGIN:VEVENT
-UID:tmdb:258862@drama
-DTSTAMP:20261205T072405Z
+UID:tmdb:258862@drama-watcher
+DTSTAMP:20261205T074628Z
 DTSTART;VALUE=DATE:20261205
 SUMMARY:神之珠 首播
+DESCRIPTION:播放平台：JTBC\\n演员：安普贤\, 李星民\, 金秀
+ 贤\, 河允京\, 尹钧相\, 裴正南\, 孙宇贤\, 姜末今\, 郑镇
+ 荣\\n简介：本剧以1258年的高丽王朝为背景，在与蒙古长
+ 达30年的惨烈战争中，高丽气数将尽，国家命运危在旦
+ 夕。故事围绕着传说中的护国圣物——“神之珠”观音
+ 宝珠展开。为了寻找并守护这颗关乎国家存亡的宝珠，
+ 一支护送队毅然踏入硝烟弥漫的战场；与此同时，一位
+ 高丽皇女也挺身而出，踏上了营救护送队的艰难险阻之
+ 路。在战火纷飞的绝境中，两股力量交织，谱写出一场
+ 关乎信仰与拯救的史诗壮举。
 END:VEVENT
 BEGIN:VEVENT
-UID:tmdb:340658@drama
-DTSTAMP:20261205T072405Z
+UID:tmdb:342191@drama-watcher
+DTSTAMP:20261205T074628Z
+DTSTART;VALUE=DATE:20261206
+SUMMARY:密室 首播
+DESCRIPTION:播放平台：LIKEY\\n演员：南奎\, 贤成\\n简介：本
+ 剧是一部同性剧集。在这部作品中，YouTuber南奎和现实
+ 中的恋人将一同出演。 由于两人长期在拍摄现场互相支
+ 持、累积了扎实的默契，预计将诞生一部比以往任何时
+ 候都更具沉浸感、值得期待的作品。
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb:340019@drama-watcher
+DTSTAMP:20261205T074628Z
+DTSTART;VALUE=DATE:20261210
+SUMMARY:沉睡的公主和做梦的恶魔 首播
+DESCRIPTION:播放平台：Lezhin Snack\\n演员：姜珉熙\, 赵允\\n
+ 简介：讲述了照顾着陷入昏迷的女友并以此度日的宇敏
+ ，在看到夜空中划过的彗星后许下了“想要重新去爱”
+ 的愿望，随后与宣称能帮他实现愿望而现身的恶魔哈娜
+ 相遇后展开的故事。
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb:256726@drama-watcher
+DTSTAMP:20261205T074628Z
+DTSTART;VALUE=DATE:20261211
+SUMMARY:梦响年代 首播
+DESCRIPTION:播放平台：Netflix\\n演员：宋慧乔\, 孔刘\, 金雪
+ 炫\, 车胜元\, 李荷妮\, 罗文姬\, 김정우\\n简介：《梦响
+ 年代》以 20 世纪 60 至 80 年代那个肆无忌惮又冷酷无情
+ 的韩国娱乐圈为背景，刻画了一群几乎一无所有的人如
+ 何孤注一掷，为实现功成名就的梦想而不懈追逐。
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb:341962@drama-watcher
+DTSTAMP:20261205T074628Z
+DTSTART;VALUE=DATE:20261217
+SUMMARY:驯服我，让我做你唯一的女主角 首播
+DESCRIPTION:播放平台：Vigloo\\n演员：安正勋\, 徐妍雨\\n简
+ 介：国文系教授兼畅销书作家郑烈，创作小说的铁则是
+ 将基于真实经历获得的真实感融入小说之中。为了撰写
+ 这次的新作《坏恋爱的法则》，他正在等待能够成为自
+ 己小说女主角的人。国文系学生雅莉正为偿还母亲欠下
+ 的高利贷而苦苦挣扎。一直只寻找高薪兼职的她，偶然
+ 间获得了一个赚取巨额报酬的机会。那就是成为教授隐
+ 秘的缪斯，共同完成这本小说。以契约关系开始的两人
+ 之间的角色扮演，不知不觉间渗透了感情并萌生了欲望
+ ，最终朝着危险的禁忌之恋疾驰而去。
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb:338742@drama-watcher
+DTSTAMP:20261205T074628Z
+DTSTART;VALUE=DATE:20261217
+SUMMARY:边缘人变成万人迷 首播
+DESCRIPTION:播放平台：Lezhin Snack\\n演员：李泰彬\, 李佳恩\,
+  殷善宇\, 咸宰铉\, 金润荷\\n简介：黑暗化作利刃，将现
+ 实撕裂。而这场恶梦，唯独被一个少年所见。高二学生
+ 李勋身陷这一绝境。他住在半地下室，家境贫寒，每晚
+ 都被母亲死去的恶梦所折磨。然而，问题在于这并不仅
+ 仅是梦。教室、洗手间、走廊——即便在清醒的现实中
+ ，“黑暗的化身”也会显现，并在他的身上留下伤口。
+ 可没有一个人相信他。在学校，他遭受着不良学生的暴
+ 力；在家里，他面对着催缴欠款的逼迫。世界早已将他
+ 推向悬崖边缘。就在这时，三个人闯入了他的生活。与
+ 他住在同一栋楼的拳击特长生郑夏琳。性格刚强、只会
+ 直面一往无前的她，第一次遇到了“想要去守护的男人
+ ”。看似吊儿郎当却是全校第一的郑秀林。这个表里不
+ 一的少年将勋的半地下室当作了自己的“秘密基地”，
+ 自然而然地守护在勋的身旁。还有全国名列前茅的模范
+ 生金在勋。他虽然计较且冷酷，却在不知不觉间无法再
+ 对勋视而不见。但是，黑暗正变得越来越清晰，勋的伤
+ 口也变得越来越深。这绝不是一个单纯的校园暴力故事
+ 。这是一个关于
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb:344555@drama-watcher
+DTSTAMP:20261205T074628Z
+DTSTART;VALUE=DATE:20261218
+SUMMARY:Who Knew a Card Could Do This? 首播
+DESCRIPTION:播放平台：ENA\\n演员：\\n简介：An unpredictable boa
+ rd game real variety show featuring the instinct-driven Pani Bottle and t
+ he logic-driven Gwedo with new guests every episode!
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb:302986@drama-watcher
+DTSTAMP:20261205T074628Z
+DTSTART;VALUE=DATE:20261225
+SUMMARY:On Your Ground 首播
+DESCRIPTION:播放平台：MBC\\n演员：Han Hyo-joo\, Gong Myoung\, Kim 
+ Shin-rock\, Sung Joon\, Yoo Ji-hoon\, Jeon So-young\, Cheon Ju-an\, Jung 
+ Soon-won\, Cho Han-chul\, Hong Woo-jin\, Lee Je-yeon\, Oh Kyung-joo\\n简
+ 介：A once-promising pitcher stuck in rehab finds a chance to return to
+  the game when he meets a sharp\, free-spirited agent who used to be a la
+ wyer\, and their unlikely partnership slowly sparks both healing and roma
+ nce.
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb:344317@drama-watcher
+DTSTAMP:20261205T074628Z
+DTSTART;VALUE=DATE:20261229
+SUMMARY:High Korea: Under the Influence 首播
+DESCRIPTION:播放平台：Netflix\\n演员：\\n简介：Drugs delivered 
+ on demand — and in just 30 minutes. Discover the stark reality behind S
+ outh Korea's alarming drug crisis in this chilling docuseries.
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb:338603@drama-watcher
+DTSTAMP:20261205T074628Z
+DTSTART;VALUE=DATE:20261231
+SUMMARY:Muhan Company: HAWASOO Never Die 首播
+DESCRIPTION:播放平台：wavve\\n演员：Park Myung-soo\, Jeong Jun-ha\
+ , Yoon Doo-joon\, Bae Yoon-kyung\\n简介：
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb:314941@drama-watcher
+DTSTAMP:20261205T074628Z
+DTSTART;VALUE=DATE:20270104
+SUMMARY:退休要员管理组 首播
+DESCRIPTION:播放平台：tvN\\n演员：车胜元\, 金度勋\, 全昭
+ 映\, 白利温\, 조아\\n简介：本剧是一部讲述X世代退休特
+ 工和Z世代超级王牌联手追捕一名潜伏在犯罪组织幕后超
+ 过25年的内线的欢喜冤家剧。
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb:340658@drama-watcher
+DTSTAMP:20261205T074628Z
 DTSTART;VALUE=DATE:20261205
 SUMMARY:樱笋 首播
+DESCRIPTION:播放平台：Viki\\n演员：王泽阳\, 王翊辰\\n简介
+ ：冷酷寡言的天之骄子梁阁，第一次见到阴郁倔强的祝
+ 余，就彻底动了心。一场《梁祝》话剧让两人逐渐靠近
+ ，梁阁直球追爱，祝余却因家庭因素，始终不敢交出真
+ 心。就在暧昧逐渐变成恋爱，祝余意外发现父亲秘密的
+ 真相。为了不把梁阁卷入危机，他狠心提出分手，独自
+ 踏上复仇之路。从青涩初恋到心碎分离，他们将穿过现
+ 实风暴，再次握紧彼此的手。
 END:VEVENT
 BEGIN:VEVENT
-UID:tmdb:261305@drama
-DTSTAMP:20261205T072405Z
+UID:tmdb:261305@drama-watcher
+DTSTAMP:20261205T074628Z
 DTSTART;VALUE=DATE:20261205
 SUMMARY:火旺 首播
+DESCRIPTION:播放平台：Tencent Video\\n演员：\\n简介：改编自
+ 另类修仙小说《道诡异仙》。诡异的天道，异常的仙佛
+ ，是真？是假？ 陷入迷惘的李火旺无法分辨。
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb:290789@drama-watcher
+DTSTAMP:20261205T074628Z
+DTSTART;VALUE=DATE:20261206
+SUMMARY:The Great Tipsy 1980s 首播
+DESCRIPTION:播放平台：MyVideo\\n演员：Lego Lee\, Ivy Shao\, Patric
+ k Shih\, Cecilia Choi\, Joanne Missingham\, Moon Lee\, Hank Wang\\n简介
+ ：After traveling back to 1986\, a young woman meets her grandfather in 
+ his youth and becomes entangled in the relationships and power struggles 
+ surrounding a glamorous hotel.
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb:343233@drama-watcher
+DTSTAMP:20261205T074628Z
+DTSTART;VALUE=DATE:20261207
+SUMMARY:拔刺 首播
+DESCRIPTION:播放平台：iQiyi\\n演员：林柏叡\, 晏紫东\\n简介
+ ：李彻与谢寒自幼相识，因不法分子东哥等人的迫害而
+ 家破人亡。两人原本约定一同成为警察，却因种种变故
+ 走上截然不同的道路。
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb:310818@drama-watcher
+DTSTAMP:20261205T074628Z
+DTSTART;VALUE=DATE:20261209
+SUMMARY:云初令 首播
+DESCRIPTION:播放平台：iQiyi\\n演员：虞书欣\, 张云龙\, 张天
+ 阳\, Li Kang\\n简介：前世，勋贵之女云初下嫁寒门，为夫
+ 君筹谋、为夫家遮风挡雨，却换来背叛毒杀与满门血祭
+ 。她发誓，若有来生，必让背叛者尝尽百倍之苦。她拼
+ 尽全力挣脱无限命运循环，重生归来，以温婉为刃、冷
+ 意为盾，步步为营，暗中搅动朝局风云。她要让欺她之
+ 人血债血偿，也要在这乱世之中，为自己而活。
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb:316616@drama-watcher
+DTSTAMP:20261205T074628Z
+DTSTART;VALUE=DATE:20261220
+SUMMARY:小孩才做选择 首播
+DESCRIPTION:播放平台：PTS Taigi\\n演员：李国毅\, 禾浩辰\, 
+ 夏于乔\, 珏君\, 余杰恩\, 牧森\, 林美照\, 许莉廷\, 黄嘉
+ 千\\n简介：高三这一年，别人忙着选学校、选科系，林
+ 昭敏却有一道更难的题目：替肚子里的baby选父母...... 
+ ，意外怀孕，让她的人生进度突然大跳级。但昭敏不打
+ 算就此放弃自己的未来，决定主动替孩子寻找合适的家
+ 。没想到，一对同志伴侣和一名未婚社工加入这场小孩
+ 争夺战，几个人的生活从此大风吹。这个故事是一个“
+ 小孩”怀了一个baby ，竟脑洞大开地想替这个baby选择父
+ 母！谁最适合？什么样的家才是家、才算幸福？看这群
+ 人怎么应征“父母”这个身份。
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb:336620@drama-watcher
+DTSTAMP:20261205T074628Z
+DTSTART;VALUE=DATE:20261230
+SUMMARY:闽都侠仙传之靖姑 首播
+DESCRIPTION:播放平台：bilibili\\n演员：季冠霖\\n简介：古代
+ 闽地妖邪横行，百姓饱受疾苦。女侠陈靖姑师从正一道
+ 许真君，收灵虎江峦儿为义妹，破解蜘蛛精的“缠丝登
+ 仙阵”；助石夹二妖摆脱雷击之苦，通过“捉迷藏”游
+ 戏化解角山霸的执念。陈靖姑“持大道济苍生”，为追
+ 求正道奉献了自己的一生。
 END:VEVENT
 END:VCALENDAR
