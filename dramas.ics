@@ -4,73 +4,40 @@ PRODID:-//Drama Watcher//CN
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
 X-WR-CALNAME:新剧定档追踪
-X-WR-TIMEZONE:Asia/Shanghai
 BEGIN:VEVENT
-UID:tmdb:314941@drama-watcher
-DTSTAMP:20261205T040757Z
+UID:tmdb:314941@drama
+DTSTAMP:20261205T041319Z
 DTSTART;VALUE=DATE:20270104
 SUMMARY:退休要员管理组 首播
-DESCRIPTION:播放平台：tvN\\n演员：车胜元\, 金度勋\, 全昭
- 映\, 白利温\, 조아\\n简介：本剧是一部讲述X世代退休特
- 工和Z世代超级王牌联手追捕一名潜伏在犯罪组织幕后超
- 过25年的内线的欢喜冤家剧。
 END:VEVENT
 BEGIN:VEVENT
-UID:tmdb:344556@drama-watcher
-DTSTAMP:20261205T040757Z
+UID:tmdb:344556@drama
+DTSTAMP:20261205T041319Z
 DTSTART;VALUE=DATE:20261205
 SUMMARY:스파크업: 모두의 에너지 首播
-DESCRIPTION:播放平台：SBS\\n演员：Jeon Hyun-moo\, Mimiminu\, Kim S
- ang-wook\, 김세연\\n简介：
 END:VEVENT
 BEGIN:VEVENT
-UID:tmdb:302987@drama-watcher
-DTSTAMP:20261205T040757Z
+UID:tmdb:302987@drama
+DTSTAMP:20261205T041319Z
 DTSTART;VALUE=DATE:20261205
 SUMMARY:天赋 首播
-DESCRIPTION:播放平台：tvN\\n演员：金宇彬\, 徐恩秀\, 车滨\,
-  韩时贤\, 徐现宇\, 金元海\, 杨贤民\, 玄奉植\, 李凤辇\, 
- 朴晟贤\, 朴珍雅\, 韩泰河\\n简介：陷入低潮的教练意外
- 获得特殊能力，能够精准预测棒球天赋，于是他接下重
- 任，要率领一支战绩惨淡的高中球队逆袭夺胜。
 END:VEVENT
 BEGIN:VEVENT
-UID:tmdb:258862@drama-watcher
-DTSTAMP:20261205T040757Z
+UID:tmdb:258862@drama
+DTSTAMP:20261205T041319Z
 DTSTART;VALUE=DATE:20261205
 SUMMARY:神之珠 首播
-DESCRIPTION:播放平台：JTBC\\n演员：安普贤\, 李星民\, 金秀
- 贤\, 河允京\, 尹钧相\, 裴正南\, 孙宇贤\, 姜末今\, 郑镇
- 荣\\n简介：本剧以1258年的高丽王朝为背景，在与蒙古长
- 达30年的惨烈战争中，高丽气数将尽，国家命运危在旦
- 夕。故事围绕着传说中的护国圣物——“神之珠”观音
- 宝珠展开。为了寻找并守护这颗关乎国家存亡的宝珠，
- 一支护送队毅然踏入硝烟弥漫的战场；与此同时，一位
- 高丽皇女也挺身而出，踏上了营救护送队的艰难险阻之
- 路。在战火纷飞的绝境中，两股力量交织，谱写出一场
- 关乎信仰与拯救的史诗壮举。
 END:VEVENT
 BEGIN:VEVENT
-UID:tmdb:340658@drama-watcher
-DTSTAMP:20261205T040757Z
+UID:tmdb:340658@drama
+DTSTAMP:20261205T041319Z
 DTSTART;VALUE=DATE:20261205
 SUMMARY:樱笋 首播
-DESCRIPTION:播放平台：Viki\\n演员：王泽阳\, 王翊辰\\n简介
- ：冷酷寡言的天之骄子梁阁，第一次见到阴郁倔强的祝
- 余，就彻底动了心。一场《梁祝》话剧让两人逐渐靠近
- ，梁阁直球追爱，祝余却因家庭因素，始终不敢交出真
- 心。就在暧昧逐渐变成恋爱，祝余意外发现父亲秘密的
- 真相。为了不把梁阁卷入危机，他狠心提出分手，独自
- 踏上复仇之路。从青涩初恋到心碎分离，他们将穿过现
- 实风暴，再次握紧彼此的手。
 END:VEVENT
 BEGIN:VEVENT
-UID:tmdb:261305@drama-watcher
-DTSTAMP:20261205T040757Z
+UID:tmdb:261305@drama
+DTSTAMP:20261205T041319Z
 DTSTART;VALUE=DATE:20261205
 SUMMARY:火旺 首播
-DESCRIPTION:播放平台：Tencent Video\\n演员：\\n简介：改编自
- 另类修仙小说《道诡异仙》。诡异的天道，异常的仙佛
- ，是真？是假？ 陷入迷惘的李火旺无法分辨。
 END:VEVENT
 END:VCALENDAR
