@@ -45,7 +45,7 @@ def main():
     initialized = state.get("_initialized", False)
     notified = state.get("notified", {})
     
-    # 🌟 新增：清理已经开播的剧集（首播日期 <= 今天）
+    # 🌟 清理已经开播的剧集（首播日期 <= 今天）
     keys_to_delete = []
     for key, info in notified.items():
         f_date = info.get("first_air_date", "")
