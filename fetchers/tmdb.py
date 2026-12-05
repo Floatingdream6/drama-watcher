@@ -27,11 +27,12 @@ def discover(language: str, date_from: str, date_to: str,
              origin_country: list[str] | None = None) -> list[dict]:
     results = []
     page = 1
-    while page <= 5:
+    while page <= 10: # 把页数上限拉到 10 页（200条），确保不漏剧
         params = {
             "with_original_language": language,
             "first_air_date.gte": date_from,
             "first_air_date.lte": date_to,
+            "with_status": "0|1|2", # 🌟 关键：0=回归, 1=计划中, 2=制作中。强制拉取未播出的剧
             "sort_by": "first_air_date.asc",
             "page": page,
         }
@@ -56,14 +57,12 @@ def fetch_details(tv_id: int) -> dict:
     for member in agg.get("cast", []):
         name = member.get("name")
         if name:
-            # 如果是繁体，转成简体。英文或韩文原样保留
             cast.append(zhconv.convert(name, 'zh-cn'))
 
     poster_url = ""
     poster_path = data.get("poster_path")
     if poster_path:
         raw_url = f"https://image.tmdb.org/t/p/w500{poster_path}"
-        # 🌟 核心修复：利用 wsrv.nl 直接在服务端裁切宽度为 300 像素
         poster_url = f"https://wsrv.nl/?url={raw_url}&w=300"
 
     networks = data.get("networks", [])
