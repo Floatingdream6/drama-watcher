@@ -7,7 +7,7 @@ X-WR-CALNAME:新剧定档追踪
 X-WR-TIMEZONE:Asia/Shanghai
 BEGIN:VEVENT
 UID:tmdb:344556@drama-watcher
-DTSTAMP:20261205T075506Z
+DTSTAMP:20261205T103931Z
 DTSTART;VALUE=DATE:20261205
 SUMMARY:스파크업: 모두의 에너지 首播
 DESCRIPTION:播放平台：SBS\\n演员：Jeon Hyun-moo\, Mimiminu\, Kim S
@@ -15,7 +15,7 @@ DESCRIPTION:播放平台：SBS\\n演员：Jeon Hyun-moo\, Mimiminu\, Kim S
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:302987@drama-watcher
-DTSTAMP:20261205T075506Z
+DTSTAMP:20261205T103931Z
 DTSTART;VALUE=DATE:20261205
 SUMMARY:天赋 首播
 DESCRIPTION:播放平台：tvN\\n演员：金宇彬\, 徐恩秀\, 车滨\,
@@ -26,7 +26,7 @@ DESCRIPTION:播放平台：tvN\\n演员：金宇彬\, 徐恩秀\, 车滨\,
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:258862@drama-watcher
-DTSTAMP:20261205T075506Z
+DTSTAMP:20261205T103931Z
 DTSTART;VALUE=DATE:20261205
 SUMMARY:神之珠 首播
 DESCRIPTION:播放平台：JTBC\\n演员：安普贤\, 李星民\, 金秀
@@ -42,7 +42,7 @@ DESCRIPTION:播放平台：JTBC\\n演员：安普贤\, 李星民\, 金秀
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:342191@drama-watcher
-DTSTAMP:20261205T075506Z
+DTSTAMP:20261205T103931Z
 DTSTART;VALUE=DATE:20261206
 SUMMARY:密室 首播
 DESCRIPTION:播放平台：LIKEY\\n演员：南奎\, 贤成\\n简介：本
@@ -53,7 +53,7 @@ DESCRIPTION:播放平台：LIKEY\\n演员：南奎\, 贤成\\n简介：本
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:340019@drama-watcher
-DTSTAMP:20261205T075506Z
+DTSTAMP:20261205T103931Z
 DTSTART;VALUE=DATE:20261210
 SUMMARY:沉睡的公主和做梦的恶魔 首播
 DESCRIPTION:播放平台：Lezhin Snack\\n演员：姜珉熙\, 赵允\\n
@@ -64,7 +64,7 @@ DESCRIPTION:播放平台：Lezhin Snack\\n演员：姜珉熙\, 赵允\\n
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:256726@drama-watcher
-DTSTAMP:20261205T075506Z
+DTSTAMP:20261205T103931Z
 DTSTART;VALUE=DATE:20261211
 SUMMARY:梦响年代 首播
 DESCRIPTION:播放平台：Netflix\\n演员：宋慧乔\, 孔刘\, 金雪
@@ -74,8 +74,20 @@ DESCRIPTION:播放平台：Netflix\\n演员：宋慧乔\, 孔刘\, 金雪
  何孤注一掷，为实现功成名就的梦想而不懈追逐。
 END:VEVENT
 BEGIN:VEVENT
+UID:tmdb:322884@drama-watcher
+DTSTAMP:20261205T103931Z
+DTSTART;VALUE=DATE:20261212
+SUMMARY:老板，禁止办公室恋爱 首播
+DESCRIPTION:播放平台：暂无数据\\n演员：尹智贤\, 池允宰\,
+  郭建熙\, 林政奎\\n简介：各自经营着自己事业的四位老
+ 板聚集在了一间共享办公室里，要想在一起工作，他们
+ 必须遵守一条规则。这四位老板的工作方式和表达情感
+ 的方式都截然不同，他们究竟能否将“禁止办公室恋情
+ ”这一规则坚守到最后呢？
+END:VEVENT
+BEGIN:VEVENT
 UID:tmdb:341962@drama-watcher
-DTSTAMP:20261205T075506Z
+DTSTAMP:20261205T103931Z
 DTSTART;VALUE=DATE:20261217
 SUMMARY:驯服我，让我做你唯一的女主角 首播
 DESCRIPTION:播放平台：Vigloo\\n演员：安正勋\, 徐妍雨\\n简
@@ -91,7 +103,7 @@ DESCRIPTION:播放平台：Vigloo\\n演员：安正勋\, 徐妍雨\\n简
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:338742@drama-watcher
-DTSTAMP:20261205T075506Z
+DTSTAMP:20261205T103931Z
 DTSTART;VALUE=DATE:20261217
 SUMMARY:边缘人变成万人迷 首播
 DESCRIPTION:播放平台：Lezhin Snack\\n演员：李泰彬\, 李佳恩\,
@@ -116,7 +128,7 @@ DESCRIPTION:播放平台：Lezhin Snack\\n演员：李泰彬\, 李佳恩\,
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:344555@drama-watcher
-DTSTAMP:20261205T075506Z
+DTSTAMP:20261205T103931Z
 DTSTART;VALUE=DATE:20261218
 SUMMARY:Who Knew a Card Could Do This? 首播
 DESCRIPTION:播放平台：ENA\\n演员：\\n简介：An unpredictable boa
@@ -125,7 +137,7 @@ DESCRIPTION:播放平台：ENA\\n演员：\\n简介：An unpredictable boa
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:302986@drama-watcher
-DTSTAMP:20261205T075506Z
+DTSTAMP:20261205T103931Z
 DTSTART;VALUE=DATE:20261225
 SUMMARY:On Your Ground 首播
 DESCRIPTION:播放平台：MBC\\n演员：Han Hyo-joo\, Gong Myoung\, Kim 
@@ -138,7 +150,7 @@ DESCRIPTION:播放平台：MBC\\n演员：Han Hyo-joo\, Gong Myoung\, Kim
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:344317@drama-watcher
-DTSTAMP:20261205T075506Z
+DTSTAMP:20261205T103931Z
 DTSTART;VALUE=DATE:20261229
 SUMMARY:High Korea: Under the Influence 首播
 DESCRIPTION:播放平台：Netflix\\n演员：\\n简介：Drugs delivered 
@@ -147,7 +159,7 @@ DESCRIPTION:播放平台：Netflix\\n演员：\\n简介：Drugs delivered
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:338603@drama-watcher
-DTSTAMP:20261205T075506Z
+DTSTAMP:20261205T103931Z
 DTSTART;VALUE=DATE:20261231
 SUMMARY:Muhan Company: HAWASOO Never Die 首播
 DESCRIPTION:播放平台：wavve\\n演员：Park Myung-soo\, Jeong Jun-ha\
@@ -155,7 +167,7 @@ DESCRIPTION:播放平台：wavve\\n演员：Park Myung-soo\, Jeong Jun-ha\
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:314941@drama-watcher
-DTSTAMP:20261205T075506Z
+DTSTAMP:20261205T103931Z
 DTSTART;VALUE=DATE:20270104
 SUMMARY:退休要员管理组 首播
 DESCRIPTION:播放平台：tvN\\n演员：车胜元\, 金度勋\, 全昭
@@ -164,8 +176,18 @@ DESCRIPTION:播放平台：tvN\\n演员：车胜元\, 金度勋\, 全昭
  过25年的内线的欢喜冤家剧。
 END:VEVENT
 BEGIN:VEVENT
+UID:tmdb:344704@drama-watcher
+DTSTAMP:20261205T103931Z
+DTSTART;VALUE=DATE:20261205
+SUMMARY:天命在我手 首播
+DESCRIPTION:播放平台：Tencent Video\\n演员：耿业庭\, 范梦\, 
+ 牟凤彬\, 胡婧囡\, Zhang Yike\\n简介：镇魔天尊陈长生，为
+ 了却三桩婚约，入凡历练，却发现隐藏的巨大危机。他
+ 隐匿身份入赘林家，并凭借通天修为化解危局。
+END:VEVENT
+BEGIN:VEVENT
 UID:tmdb:340658@drama-watcher
-DTSTAMP:20261205T075506Z
+DTSTAMP:20261205T103931Z
 DTSTART;VALUE=DATE:20261205
 SUMMARY:樱笋 首播
 DESCRIPTION:播放平台：Viki\\n演员：王泽阳\, 王翊辰\\n简介
@@ -179,7 +201,7 @@ DESCRIPTION:播放平台：Viki\\n演员：王泽阳\, 王翊辰\\n简介
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:261305@drama-watcher
-DTSTAMP:20261205T075506Z
+DTSTAMP:20261205T103931Z
 DTSTART;VALUE=DATE:20261205
 SUMMARY:火旺 首播
 DESCRIPTION:播放平台：Tencent Video\\n演员：\\n简介：改编自
@@ -188,7 +210,7 @@ DESCRIPTION:播放平台：Tencent Video\\n演员：\\n简介：改编自
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:290789@drama-watcher
-DTSTAMP:20261205T075506Z
+DTSTAMP:20261205T103931Z
 DTSTART;VALUE=DATE:20261206
 SUMMARY:The Great Tipsy 1980s 首播
 DESCRIPTION:播放平台：MyVideo\\n演员：Lego Lee\, Ivy Shao\, Patric
@@ -199,7 +221,7 @@ DESCRIPTION:播放平台：MyVideo\\n演员：Lego Lee\, Ivy Shao\, Patric
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:343233@drama-watcher
-DTSTAMP:20261205T075506Z
+DTSTAMP:20261205T103931Z
 DTSTART;VALUE=DATE:20261207
 SUMMARY:拔刺 首播
 DESCRIPTION:播放平台：iQiyi\\n演员：林柏叡\, 晏紫东\\n简介
@@ -209,7 +231,7 @@ DESCRIPTION:播放平台：iQiyi\\n演员：林柏叡\, 晏紫东\\n简介
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:310818@drama-watcher
-DTSTAMP:20261205T075506Z
+DTSTAMP:20261205T103931Z
 DTSTART;VALUE=DATE:20261209
 SUMMARY:云初令 首播
 DESCRIPTION:播放平台：iQiyi\\n演员：虞书欣\, 张云龙\, 张天
@@ -222,7 +244,7 @@ DESCRIPTION:播放平台：iQiyi\\n演员：虞书欣\, 张云龙\, 张天
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:316616@drama-watcher
-DTSTAMP:20261205T075506Z
+DTSTAMP:20261205T103931Z
 DTSTART;VALUE=DATE:20261220
 SUMMARY:小孩才做选择 首播
 DESCRIPTION:播放平台：PTS Taigi\\n演员：李国毅\, 禾浩辰\, 
@@ -239,7 +261,7 @@ DESCRIPTION:播放平台：PTS Taigi\\n演员：李国毅\, 禾浩辰\,
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:336620@drama-watcher
-DTSTAMP:20261205T075506Z
+DTSTAMP:20261205T103931Z
 DTSTART;VALUE=DATE:20261230
 SUMMARY:闽都侠仙传之靖姑 首播
 DESCRIPTION:播放平台：bilibili\\n演员：季冠霖\\n简介：古代

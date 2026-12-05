@@ -137,8 +137,8 @@
       "first_air_date": "2026-12-12",
       "detail": {
         "tmdb_id": 322884,
-        "name": "总裁，禁止办公室恋爱",
-        "release_date": "",
+        "name": "老板，禁止办公室恋爱",
+        "release_date": "2026-12-12",
         "cast": [
           "尹智贤",
           "池允宰",
@@ -296,13 +296,19 @@
       "detail": {
         "tmdb_id": 344704,
         "name": "天命在我手",
-        "release_date": "",
-        "cast": [],
-        "summary": "",
-        "poster_url": "",
+        "release_date": "2026-12-05",
+        "cast": [
+          "耿业庭",
+          "范梦",
+          "牟凤彬",
+          "胡婧囡",
+          "Zhang Yike"
+        ],
+        "summary": "镇魔天尊陈长生，为了却三桩婚约，入凡历练，却发现隐藏的巨大危机。他隐匿身份入赘林家，并凭借通天修为化解危局。",
+        "poster_url": "https://wsrv.nl/?url=https://image.tmdb.org/t/p/w500/lafKTK60uJyYMSrar21tY0feB6w.jpg&w=300",
         "source_url": "https://www.themoviedb.org/tv/344704?language=zh-CN",
-        "platform": "暂无数据",
-        "country": "US",
+        "platform": "Tencent Video",
+        "country": "中国大陆",
         "kind": "cn"
       }
     },
