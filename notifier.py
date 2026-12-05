@@ -1,44 +1,68 @@
 import os
 import requests
-import sys # 🌟 修复了 NameError: 补充引入 sys
+import sys
 
-def send_notification(entries: list):
-    bark_url = os.environ.get("BARK_URL", "").strip()
-    if not bark_url:
-        raise RuntimeError("BARK_URL is not set")
-    if not entries:
-        return
-    
-    if not bark_url.endswith("/"):
-        bark_url += "/"
+SERVERCHAN_API = "https://sctapi.ftqq.com/{sendkey}.send"
 
-    # 循环遍历，有多少部剧就发多少条独立的精美推送！
+def _build_desp(entries: list) -> str:
+    blocks = []
     for e in entries:
         kind_label = "韩剧" if e.get("kind") == "kr" else "国产剧"
-        title = f"《{e['name']}》定档：{e['release_date']}"
-        
-        # 构造精美的 Markdown 正文（Bark 在长按通知或点进 App 时能渲染）
-        body = (
-            f"**{kind_label}** | **{e.get('platform', '未知平台')}**\n\n"
-            f"🎭 **演员**：{', '.join(e.get('cast', []))}\n\n"
-            f"📝 **简介**：{e.get('summary', '暂无简介')}"
-        )
-        
-        payload = {
-            "title": title,
-            "body": body,
-            "url": e.get("source_url", ""), # 点击通知直接跳转详情页
-            "group": "新剧定档追踪" # 统一分组，在 iOS 通知中心会折叠在一起
-        }
-        
-        # 🌟 核心：Bark 的 icon 显示在左侧，image 长按可看大图
-        if e.get("poster_url"):
-            payload["icon"] = e["poster_url"]
-            payload["image"] = e["poster_url"]
+        lines = [f"## 《{e['name']}》", f"**{kind_label}**", ""]
 
-        try:
-            resp = requests.post(bark_url, json=payload, timeout=15)
-            resp.raise_for_status()
-            print(f"[notify] Bark 成功推送《{e['name']}》", file=sys.stderr)
-        except Exception as err:
-            print(f"[notify error] 推送《{e['name']}》失败: {err}", file=sys.stderr)
+        if e.get("poster_url"):
+            lines.append(f"![{e['name']}]({e['poster_url']})")
+            lines.append("")
+
+        info_lines = []
+        if e.get("country"):
+            info_lines.append(f"📍 **出品地区**：{e['country']}")
+        if e.get("platform"):
+            info_lines.append(f"📺 **播放平台**：{e['platform']}")
+        info_lines.append(f"⏰ **首播日期**：{e['release_date']}")
+        lines.append("  \n".join(info_lines))
+        lines.append("")
+
+        if e.get("cast"):
+            lines.append(f"🎭 **演员阵容**：\n{', '.join(e['cast'])}")
+            lines.append("")
+        if e.get("summary"):
+            lines.append(f"📝 **剧情简介**：\n{e['summary']}")
+            lines.append("")
+        if e.get("source_url"):
+            lines.append(f"🔗 [查看详情]({e['source_url']})")
+
+        blocks.append("\n".join(lines))
+
+    return "\n\n---\n\n".join(blocks)
+
+
+def send_notification(entries: list):
+    sendkey = os.environ.get("SERVERCHAN_SENDKEY", "").strip()
+    if not sendkey:
+        raise RuntimeError("SERVERCHAN_SENDKEY is not set")
+    if not entries:
+        return
+
+    # 如果剧集太多，为了防止被 Server酱 截断，截取前 10 部
+    display_entries = entries[:10]
+    
+    if len(display_entries) == 1:
+        title = f"🎬 待播新剧：{display_entries[0]['name']}"
+    else:
+        extra_msg = "等" if len(entries) > 10 else ""
+        title = f"🎬 待播新剧清单（{len(display_entries)} 部{extra_msg}）"
+
+    desp = _build_desp(display_entries)
+    url = SERVERCHAN_API.format(sendkey=sendkey)
+
+    # 🌟 关键：使用 json=payload 提交，避免 400 和编码错误
+    payload = {"title": title, "desp": desp}
+    
+    try:
+        resp = requests.post(url, json=payload, timeout=20)
+        resp.raise_for_status()
+        print(f"[notify] Server酱 成功推送 {len(display_entries)} 部剧", file=sys.stderr)
+    except requests.exceptions.HTTPError as e:
+        print(f"[notify error] 推送失败 HTTP {resp.status_code}: {resp.text}", file=sys.stderr)
+        raise e
