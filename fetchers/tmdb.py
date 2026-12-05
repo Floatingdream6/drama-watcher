@@ -46,40 +46,35 @@ def discover(language: str, date_from: str, date_to: str,
 
 
 def fetch_details(tv_id: int) -> dict:
-    # 1. 先用 zh-CN 请求中文数据
     data = _get(f"/tv/{tv_id}", {"append_to_response": "aggregate_credits"})
 
-    # 2. 如果简介为空，说明 TMDB 没有中文简介，回退请求英文
     if not data.get("overview"):
         data = _get(f"/tv/{tv_id}", {"append_to_response": "aggregate_credits", "language": "en-US"})
 
-    # 提取演员（强制繁转简）
     cast = []
     agg = data.get("aggregate_credits") or {}
     for member in agg.get("cast", []):
         name = member.get("name")
         if name:
+            # 如果是繁体，转成简体。英文或韩文原样保留
             cast.append(zhconv.convert(name, 'zh-cn'))
 
-    # 提取海报（加入 wsrv.nl 代理以突破微信限制）
     poster_url = ""
     poster_path = data.get("poster_path")
     if poster_path:
         raw_url = f"https://image.tmdb.org/t/p/w500{poster_path}"
-        poster_url = f"https://wsrv.nl/?url={raw_url}"
+        # 🌟 核心修复：利用 wsrv.nl 直接在服务端裁切宽度为 300 像素
+        poster_url = f"https://wsrv.nl/?url={raw_url}&w=300"
 
-    # 提取播放平台（繁转简）
     networks = data.get("networks", [])
     platform = networks[0].get("name", "暂无数据") if networks else "暂无数据"
     platform = zhconv.convert(platform, 'zh-cn')
 
-    # 提取出品国家
     origin_countries = data.get("origin_country", [])
     country_map = {"CN": "中国大陆", "TW": "中国台湾", "HK": "中国香港", "KR": "韩国"}
     countries_zh = [country_map.get(c, c) for c in origin_countries]
     country = ", ".join(countries_zh) if countries_zh else "未知"
 
-    # 处理剧名和简介（繁转简）
     show_name = data.get("name") or data.get("original_name") or ""
     show_name = zhconv.convert(show_name, 'zh-cn')
     
