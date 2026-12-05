@@ -24,7 +24,7 @@ jobs:
       - name: Run watcher
         env:
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
-          SERVERCHAN_SENDKEY: ${{ secrets.SERVERCHAN_SENDKEY }}
+          WECOM_WEBHOOK: ${{ secrets.WECOM_WEBHOOK }}
         run: python main.py
 
       - name: Commit state and calendar
