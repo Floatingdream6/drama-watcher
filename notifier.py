@@ -6,42 +6,43 @@ def _build_markdown(entries: list) -> str:
     blocks = []
     for e in entries:
         kind_label = "韩剧" if e.get("kind") == "kr" else "国产剧"
-        
-        # 🆕 如果是今天新定档的，加个高亮 Tag
         new_tag = " 🔥 **[今日新定档]**" if e.get("is_new") else ""
         
-        # 1. 标题 & 居中海报（尝试利用 HTML 居中，如果不支持也没关系，留空 alt 以免下方出现小字）
-        block = f"## 《{e['name']}》{new_tag}\n\n"
+        # 1. 标题 + 居中且变小的海报
+        block = f"### 🎬 《{e['name']}》{new_tag}\n\n"
         
         if e.get("poster_url"):
-            # 使用 p 标签尝试居中，并去掉图片下方的默认文字
-            block += f"<p align=\"center\"><img src=\"{e['poster_url']}\" width=\"300\"></p>\n\n"
+            # 缩小到 220，并加上轻微圆角
+            block += f"<p align=\"center\"><img src=\"{e['poster_url']}\" width=\"220\" style=\"border-radius: 6px;\" /></p>\n\n"
 
-        # 2. 基础信息区（使用双空格强制换行，保持紧凑但不拥挤）
+        # 2. 基础信息（使用引用块 > 制造卡片感）
         info_lines = []
         if e.get("country"):
-            info_lines.append(f"📍 **出品地区**：{e['country']}")
+            info_lines.append(f"📍 **地区**：{e['country']}")
         if e.get("platform"):
-            info_lines.append(f"📺 **播放平台**：{e['platform']}")
-        info_lines.append(f"⏰ **首播日期**：{e['release_date']}")
+            info_lines.append(f"📺 **平台**：{e['platform']}")
+        info_lines.append(f"⏰ **首播**：{e['release_date']}")
         
-        block += "  \n".join(info_lines) + "\n\n"
+        # 每一行前面加 > 形成引用块
+        block += "> " + "  \n> ".join(info_lines) + "\n\n"
 
-        # 3. 演员与简介（增加空行，让简介分割更明显）
+        # 3. 演员（只取前 8 个，用顿号连接）
         if e.get("cast"):
-            block += f"🎭 **演员阵容**：\n{', '.join(e['cast'])}\n\n"
+            cast_str = "、".join(e['cast'][:8])
+            block += f"🎭 **主演**：{cast_str}\n\n"
             
+        # 4. 简介
         if e.get("summary"):
-            # 简介前加一个显眼的 Emoji 和空行
-            block += f"📝 **剧情简介**：\n\n{e['summary']}\n\n"
+            block += f"📝 **简介**：\n{e['summary']}\n\n"
             
+        # 5. 链接
         if e.get("source_url"):
-            block += f"🔗 [👉 点击查看详情]({e['source_url']})\n\n"
+            block += f"[👉 查看详情]({e['source_url']})\n\n"
 
         blocks.append(block)
 
-    # 4. 剧与剧之间使用极其明显的粗分割线 + 大量空行
-    separator = "\n\n<br/>\n\n⸻⸻⸻⸻⸻⸻⸻⸻⸻⸻\n\n<br/>\n\n"
+    # 6. 优雅的细分割线（居中）
+    separator = "\n\n<div style=\"text-align:center; color:#ccc;\">──────── ✦ ────────</div>\n\n"
     return separator.join(blocks)
 
 
@@ -53,10 +54,8 @@ def _send_batch(entries: list, group_name: str):
         return
 
     total_count = len(entries)
-    # 计算今日新增数量
     new_count = sum(1 for e in entries if e.get("is_new"))
     
-    # 5. 精确统计标题
     if new_count > 0:
         title = f"🎬 {group_name}（共{total_count}部，今日新增{new_count}部）"
     else:
@@ -82,11 +81,9 @@ def _send_batch(entries: list, group_name: str):
 
 
 def send_notification(entries: list):
-    # 将韩剧和国产剧分开
     kr_entries = [e for e in entries if e.get("kind") == "kr"]
     cn_entries = [e for e in entries if e.get("kind") == "cn"]
     
-    # 分开发送两条推送
     if kr_entries:
         _send_batch(kr_entries, "韩剧定档")
     if cn_entries:
