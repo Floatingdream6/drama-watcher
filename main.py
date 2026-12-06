@@ -128,9 +128,10 @@ def main():
                 detail["kind"] = "kr" if lang == "ko" else "cn"
                 key = f"tmdb:{tv_id}"
                 
-                # 🌟 2. 对比新旧数据，判断是否是新定档
+                # 🌟 2. 对比新旧数据
                 old_detail = old_notified.get(key)
                 is_new = False
+                # 如果旧记录里没有这部剧，或者播出日期变了，就是新增/改档
                 if not old_detail or old_detail.get("first_air_date") != first_air:
                     is_new = True
                 detail["is_new"] = is_new
@@ -139,7 +140,7 @@ def main():
                     "first_air_date": first_air,
                     "detail": detail,
                 }
-                print(f"  + {detail['name']} ({first_air}) {'[新增/改档]' if is_new else ''}", file=sys.stderr)
+                print(f"  + {detail['name']} ({first_air}) {'[新增]' if is_new else ''}", file=sys.stderr)
             except Exception as e:
                 print(f"  detail error {tv_id}: {e}", file=sys.stderr)
 
