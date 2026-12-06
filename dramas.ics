@@ -6,8 +6,17 @@ METHOD:PUBLISH
 X-WR-CALNAME:新剧定档追踪
 X-WR-TIMEZONE:Asia/Shanghai
 BEGIN:VEVENT
+UID:tmdb:344838@drama-watcher
+DTSTAMP:20261206T211143Z
+DTSTART;VALUE=DATE:20261206
+SUMMARY:복면가왕: 황금마스크 首播
+DESCRIPTION:📺 平台：MBC\n🎭 演员：Kim Gu-ra\, Lee Yoon-suk\, Ki
+ m Bum-soo\, Kim Hyun-chul\, Lee Ji-hye\, Kang Seung-yoon\, Yerin\, Patric
+ ia Thona Yiombi\n📝 简介：
+END:VEVENT
+BEGIN:VEVENT
 UID:tmdb:342191@drama-watcher
-DTSTAMP:20261206T101811Z
+DTSTAMP:20261206T211143Z
 DTSTART;VALUE=DATE:20261206
 SUMMARY:密室 首播
 DESCRIPTION:📺 平台：LIKEY\n🎭 演员：南奎\, 贤成\n📝 简
@@ -18,15 +27,24 @@ DESCRIPTION:📺 平台：LIKEY\n🎭 演员：南奎\, 贤成\n📝 简
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:344812@drama-watcher
-DTSTAMP:20261206T101811Z
+DTSTAMP:20261206T211143Z
 DTSTART;VALUE=DATE:20261208
-SUMMARY:Our Little Secret 首播
-DESCRIPTION:📺 平台：暂无数据\n🎭 演员：권서준\, 김미
- 카엘\n📝 简介：
+SUMMARY:我们的小秘密 首播
+DESCRIPTION:📺 平台：暂无数据\n🎭 演员：权书俊\, 김미
+ 카엘\, 韩江宇\n📝 简介：在职场上，他们是完美的上司
+ 与得力的下属；但下班后，两人却是比任何人都亲密的
+ 恋人。冷静且讲究原则的组长道允，与开朗又有些油滑
+ 的组员俊瑞，正在公司里谈着一场无人知晓的秘密恋爱
+ 。在公司里必须假装互不熟识，可看到对方与其他同事
+ 有说有笑的样子，心里又会莫名在意。越是努力想隐藏
+ ，破绽和笨拙的举动就越多，微小的误会与嫉妒也随之
+ 越积越深。从恋爱初期的心动、吃醋，到因熟悉而产生
+ 的委屈。这是一个发生在小公司里，两个男人之间既甜
+ 蜜又轻松愉快的秘密恋爱故事。
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:341962@drama-watcher
-DTSTAMP:20261206T101811Z
+DTSTAMP:20261206T211143Z
 DTSTART;VALUE=DATE:20261208
 SUMMARY:驯服我，让我做你唯一的女主角 首播
 DESCRIPTION:📺 平台：Vigloo\n🎭 演员：安正勋\, 徐妍雨\n
@@ -42,7 +60,7 @@ DESCRIPTION:📺 平台：Vigloo\n🎭 演员：安正勋\, 徐妍雨\n
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:340019@drama-watcher
-DTSTAMP:20261206T101811Z
+DTSTAMP:20261206T211143Z
 DTSTART;VALUE=DATE:20261210
 SUMMARY:沉睡的公主和做梦的恶魔 首播
 DESCRIPTION:📺 平台：Lezhin Snack\n🎭 演员：姜珉熙\, 赵允\n
@@ -53,7 +71,7 @@ DESCRIPTION:📺 平台：Lezhin Snack\n🎭 演员：姜珉熙\, 赵允\n
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:256726@drama-watcher
-DTSTAMP:20261206T101811Z
+DTSTAMP:20261206T211143Z
 DTSTART;VALUE=DATE:20261211
 SUMMARY:梦响年代 首播
 DESCRIPTION:📺 平台：Netflix\n🎭 演员：宋慧乔\, 孔刘\, 金
@@ -64,7 +82,7 @@ DESCRIPTION:📺 平台：Netflix\n🎭 演员：宋慧乔\, 孔刘\, 金
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:322884@drama-watcher
-DTSTAMP:20261206T101811Z
+DTSTAMP:20261206T211143Z
 DTSTART;VALUE=DATE:20261212
 SUMMARY:老板，禁止办公室恋爱 首播
 DESCRIPTION:📺 平台：暂无数据\n🎭 演员：尹智贤\, 池允
@@ -76,7 +94,7 @@ DESCRIPTION:📺 平台：暂无数据\n🎭 演员：尹智贤\, 池允
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:338742@drama-watcher
-DTSTAMP:20261206T101811Z
+DTSTAMP:20261206T211143Z
 DTSTART;VALUE=DATE:20261217
 SUMMARY:边缘人变成万人迷 首播
 DESCRIPTION:📺 平台：Lezhin Snack\n🎭 演员：李泰彬\, 李佳
@@ -101,7 +119,7 @@ DESCRIPTION:📺 平台：Lezhin Snack\n🎭 演员：李泰彬\, 李佳
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:344555@drama-watcher
-DTSTAMP:20261206T101811Z
+DTSTAMP:20261206T211143Z
 DTSTART;VALUE=DATE:20261218
 SUMMARY:Who Knew a Card Could Do This? 首播
 DESCRIPTION:📺 平台：ENA\n🎭 演员：\n📝 简介：An unpredicta
@@ -110,7 +128,7 @@ DESCRIPTION:📺 平台：ENA\n🎭 演员：\n📝 简介：An unpredicta
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:302986@drama-watcher
-DTSTAMP:20261206T101811Z
+DTSTAMP:20261206T211143Z
 DTSTART;VALUE=DATE:20261225
 SUMMARY:On Your Ground 首播
 DESCRIPTION:📺 平台：MBC\n🎭 演员：Han Hyo-joo\, Gong Myoung\, K
@@ -123,7 +141,7 @@ DESCRIPTION:📺 平台：MBC\n🎭 演员：Han Hyo-joo\, Gong Myoung\, K
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:344317@drama-watcher
-DTSTAMP:20261206T101811Z
+DTSTAMP:20261206T211143Z
 DTSTART;VALUE=DATE:20261229
 SUMMARY:High Korea: Under the Influence 首播
 DESCRIPTION:📺 平台：Netflix\n🎭 演员：\n📝 简介：Drugs del
@@ -132,7 +150,7 @@ DESCRIPTION:📺 平台：Netflix\n🎭 演员：\n📝 简介：Drugs del
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:338603@drama-watcher
-DTSTAMP:20261206T101811Z
+DTSTAMP:20261206T211143Z
 DTSTART;VALUE=DATE:20261231
 SUMMARY:Muhan Company: HAWASOO Never Die 首播
 DESCRIPTION:📺 平台：wavve\n🎭 演员：Park Myung-soo\, Jeong Jun-
@@ -140,7 +158,7 @@ DESCRIPTION:📺 平台：wavve\n🎭 演员：Park Myung-soo\, Jeong Jun-
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:314941@drama-watcher
-DTSTAMP:20261206T101811Z
+DTSTAMP:20261206T211143Z
 DTSTART;VALUE=DATE:20270104
 SUMMARY:退休要员管理组 首播
 DESCRIPTION:📺 平台：tvN\n🎭 演员：车胜元\, 金度勋\, 全
@@ -149,8 +167,36 @@ DESCRIPTION:📺 平台：tvN\n🎭 演员：车胜元\, 金度勋\, 全
  幕后超过25年的内线的欢喜冤家剧。
 END:VEVENT
 BEGIN:VEVENT
+UID:tmdb:344830@drama-watcher
+DTSTAMP:20261206T211143Z
+DTSTART;VALUE=DATE:20261206
+SUMMARY:折金枝 首播
+DESCRIPTION:📺 平台：暂无数据\n🎭 演员：\n📝 简介：苏
+ 晚乔是王妃阮希音的陪嫁丫鬟。新婚夜，阮希音为掩盖
+ 自己并非处子，逼她替自己与成王谢言彧圆房。苏晚乔
+ 生下孩子后，阮希音诬陷她与人私通，摔死她的孩儿，
+ 又假传王爷之令，将她沉入明月湖。再睁眼，苏晚乔竟
+ 回到替睡那一夜。她借谢言彧的宠爱揭穿阮希音的谎言
+ ，让她失去王妃之位，锒铛入狱。谢言彧许她正妻之位
+ ，苏晚乔也最终决定与谢言彧携手余生，共同守护孩子
+ 平安长大。孩子降生后，阮希音从狱中跑出刺杀二人，
+ 谢言彧舍命护住了苏晚乔。直到他临终，苏晚乔才知道
+ ，他早已记起前世，也知她是为复仇而来。她更没想到
+ ，前世她沉湖后，那个她以为始终没有来的人，也曾跳
+ 进冰冷的湖水，拼命救她。
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb:344809@drama-watcher
+DTSTAMP:20261206T211143Z
+DTSTART;VALUE=DATE:20261206
+SUMMARY:哈哈哈哈哈·特别篇 首播
+DESCRIPTION:📺 平台：暂无数据\n🎭 演员：邓超\, 陈赫\, 
+ 鹿晗\, 范志毅\, 董宝石\, 王勉\n📝 简介：和五哈团重返
+ 五哈宇宙，一起期待崭新的旅程！
+END:VEVENT
+BEGIN:VEVENT
 UID:tmdb:343233@drama-watcher
-DTSTAMP:20261206T101811Z
+DTSTAMP:20261206T211143Z
 DTSTART;VALUE=DATE:20261207
 SUMMARY:拔刺 首播
 DESCRIPTION:📺 平台：爱奇艺\n🎭 演员：林柏叡\, 晏紫东\n
@@ -160,7 +206,7 @@ DESCRIPTION:📺 平台：爱奇艺\n🎭 演员：林柏叡\, 晏紫东\n
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:310818@drama-watcher
-DTSTAMP:20261206T101811Z
+DTSTAMP:20261206T211143Z
 DTSTART;VALUE=DATE:20261209
 SUMMARY:云初令 首播
 DESCRIPTION:📺 平台：爱奇艺\n🎭 演员：虞书欣\, 张云龙\,
@@ -174,7 +220,7 @@ DESCRIPTION:📺 平台：爱奇艺\n🎭 演员：虞书欣\, 张云龙\,
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:336620@drama-watcher
-DTSTAMP:20261206T101811Z
+DTSTAMP:20261206T211143Z
 DTSTART;VALUE=DATE:20261230
 SUMMARY:闽都侠仙传之靖姑 首播
 DESCRIPTION:📺 平台：bilibili\n🎭 演员：季冠霖\n📝 简介

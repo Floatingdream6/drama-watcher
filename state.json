@@ -1,6 +1,31 @@
 {
   "_initialized": true,
   "notified": {
+    "tmdb:344838": {
+      "first_air_date": "2026-12-06",
+      "detail": {
+        "tmdb_id": 344838,
+        "name": "복면가왕: 황금마스크",
+        "release_date": "2026-12-06",
+        "cast": [
+          "Kim Gu-ra",
+          "Lee Yoon-suk",
+          "Kim Bum-soo",
+          "Kim Hyun-chul",
+          "Lee Ji-hye",
+          "Kang Seung-yoon",
+          "Yerin",
+          "Patricia Thona Yiombi"
+        ],
+        "summary": "",
+        "poster_url": "https://wsrv.nl/?url=https://image.tmdb.org/t/p/w500/nK5OKebAThsw9MGwKyYEf6wydUB.jpg&w=300",
+        "source_url": "https://www.themoviedb.org/tv/344838?language=zh-CN",
+        "platform": "MBC",
+        "country": "韩国",
+        "kind": "kr",
+        "is_new": true
+      }
+    },
     "tmdb:342191": {
       "first_air_date": "2026-12-06",
       "detail": {
@@ -24,17 +49,18 @@
       "first_air_date": "2026-12-08",
       "detail": {
         "tmdb_id": 344812,
-        "name": "Our Little Secret",
+        "name": "我们的小秘密",
         "release_date": "2026-12-08",
         "cast": [
-          "권서준",
-          "김미카엘"
+          "权书俊",
+          "김미카엘",
+          "韩江宇"
         ],
-        "summary": "",
-        "poster_url": "",
+        "summary": "在职场上，他们是完美的上司与得力的下属；但下班后，两人却是比任何人都亲密的恋人。冷静且讲究原则的组长道允，与开朗又有些油滑的组员俊瑞，正在公司里谈着一场无人知晓的秘密恋爱。在公司里必须假装互不熟识，可看到对方与其他同事有说有笑的样子，心里又会莫名在意。越是努力想隐藏，破绽和笨拙的举动就越多，微小的误会与嫉妒也随之越积越深。从恋爱初期的心动、吃醋，到因熟悉而产生的委屈。这是一个发生在小公司里，两个男人之间既甜蜜又轻松愉快的秘密恋爱故事。",
+        "poster_url": "https://wsrv.nl/?url=https://image.tmdb.org/t/p/w500/hkyF6OjBCQ0utWTTENyXCV5KiI2.jpg&w=300",
         "source_url": "https://www.themoviedb.org/tv/344812?language=zh-CN",
         "platform": "暂无数据",
-        "country": "中国大陆",
+        "country": "韩国",
         "kind": "kr",
         "is_new": false
       }
@@ -249,15 +275,38 @@
         "is_new": false
       }
     },
+    "tmdb:344830": {
+      "first_air_date": "2026-12-06",
+      "detail": {
+        "tmdb_id": 344830,
+        "name": "折金枝",
+        "release_date": "2026-12-06",
+        "cast": [],
+        "summary": "苏晚乔是王妃阮希音的陪嫁丫鬟。新婚夜，阮希音为掩盖自己并非处子，逼她替自己与成王谢言彧圆房。苏晚乔生下孩子后，阮希音诬陷她与人私通，摔死她的孩儿，又假传王爷之令，将她沉入明月湖。再睁眼，苏晚乔竟回到替睡那一夜。她借谢言彧的宠爱揭穿阮希音的谎言，让她失去王妃之位，锒铛入狱。谢言彧许她正妻之位，苏晚乔也最终决定与谢言彧携手余生，共同守护孩子平安长大。孩子降生后，阮希音从狱中跑出刺杀二人，谢言彧舍命护住了苏晚乔。直到他临终，苏晚乔才知道，他早已记起前世，也知她是为复仇而来。她更没想到，前世她沉湖后，那个她以为始终没有来的人，也曾跳进冰冷的湖水，拼命救她。",
+        "poster_url": "https://wsrv.nl/?url=https://image.tmdb.org/t/p/w500/4uw9OMX8IZDli1Y112AR21NyXQ4.jpg&w=300",
+        "source_url": "https://www.themoviedb.org/tv/344830?language=zh-CN",
+        "platform": "暂无数据",
+        "country": "未知",
+        "kind": "cn",
+        "is_new": true
+      }
+    },
     "tmdb:344809": {
       "first_air_date": "2026-12-06",
       "detail": {
         "tmdb_id": 344809,
         "name": "哈哈哈哈哈·特别篇",
-        "release_date": "",
-        "cast": [],
-        "summary": "",
-        "poster_url": "",
+        "release_date": "2026-12-06",
+        "cast": [
+          "邓超",
+          "陈赫",
+          "鹿晗",
+          "范志毅",
+          "董宝石",
+          "王勉"
+        ],
+        "summary": "和五哈团重返五哈宇宙，一起期待崭新的旅程！",
+        "poster_url": "https://wsrv.nl/?url=https://image.tmdb.org/t/p/w500/kRn7Q49SIAmPxmcbfiDSHTD4dPh.jpg&w=300",
         "source_url": "https://www.themoviedb.org/tv/344809?language=zh-CN",
         "platform": "暂无数据",
         "country": "中国大陆",
