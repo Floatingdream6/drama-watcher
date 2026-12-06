@@ -170,7 +170,8 @@
           "Cho Han-chul",
           "Hong Woo-jin",
           "Lee Je-yeon",
-          "Oh Kyung-joo"
+          "Oh Kyung-joo",
+          "Oh Yu-jin"
         ],
         "summary": "A once-promising pitcher stuck in rehab finds a chance to return to the game when he meets a sharp, free-spirited agent who used to be a lawyer, and their unlikely partnership slowly sparks both healing and romance.",
         "poster_url": "https://wsrv.nl/?url=https://image.tmdb.org/t/p/w500/r3zgcTfRAzCehzx9wjp0k835bbW.jpg&w=300",
@@ -251,29 +252,6 @@
         "kind": "cn"
       }
     },
-    "tmdb:290789": {
-      "first_air_date": "2026-12-06",
-      "detail": {
-        "tmdb_id": 290789,
-        "name": "The Great Tipsy 1980s",
-        "release_date": "2026-12-06",
-        "cast": [
-          "Lego Lee",
-          "Ivy Shao",
-          "Patrick Shih",
-          "Cecilia Choi",
-          "Joanne Missingham",
-          "Moon Lee",
-          "Hank Wang"
-        ],
-        "summary": "After traveling back to 1986, a young woman meets her grandfather in his youth and becomes entangled in the relationships and power struggles surrounding a glamorous hotel.",
-        "poster_url": "https://wsrv.nl/?url=https://image.tmdb.org/t/p/w500/deRImnzHBXZCYHmIKDox4mNUW91.jpg&w=300",
-        "source_url": "https://www.themoviedb.org/tv/290789?language=zh-CN",
-        "platform": "MyVideo",
-        "country": "中国台湾",
-        "kind": "cn"
-      }
-    },
     "tmdb:343233": {
       "first_air_date": "2026-12-07",
       "detail": {
@@ -309,31 +287,6 @@
         "source_url": "https://www.themoviedb.org/tv/310818?language=zh-CN",
         "platform": "爱奇艺",
         "country": "中国大陆",
-        "kind": "cn"
-      }
-    },
-    "tmdb:316616": {
-      "first_air_date": "2026-12-20",
-      "detail": {
-        "tmdb_id": 316616,
-        "name": "小孩才做选择",
-        "release_date": "2026-12-20",
-        "cast": [
-          "李国毅",
-          "禾浩辰",
-          "夏于乔",
-          "珏君",
-          "余杰恩",
-          "牧森",
-          "林美照",
-          "许莉廷",
-          "黄嘉千"
-        ],
-        "summary": "高三这一年，别人忙着选学校、选科系，林昭敏却有一道更难的题目：替肚子里的baby选父母...... ，意外怀孕，让她的人生进度突然大跳级。但昭敏不打算就此放弃自己的未来，决定主动替孩子寻找合适的家。没想到，一对同志伴侣和一名未婚社工加入这场小孩争夺战，几个人的生活从此大风吹。这个故事是一个“小孩”怀了一个baby ，竟脑洞大开地想替这个baby选择父母！谁最适合？什么样的家才是家、才算幸福？看这群人怎么应征“父母”这个身份。",
-        "poster_url": "https://wsrv.nl/?url=https://image.tmdb.org/t/p/w500/j6trSLdBF1jVZu1gbvuINgHFd0O.jpg&w=300",
-        "source_url": "https://www.themoviedb.org/tv/316616?language=zh-CN",
-        "platform": "PTS Taigi",
-        "country": "中国台湾",
         "kind": "cn"
       }
     },
