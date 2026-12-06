@@ -7,13 +7,11 @@ def _build_markdown(entries: list) -> str:
     for e in entries:
         new_tag = " 🔥 **[今日新定档]**" if e.get("is_new") else ""
         
-        # 1. 标题 + 居中且变小的海报
         block = f"### 🎬 《{e['name']}》{new_tag}\n\n"
         
         if e.get("poster_url"):
             block += f"<p align=\"center\"><img src=\"{e['poster_url']}\" width=\"220\" style=\"border-radius: 6px;\" /></p>\n\n"
 
-        # 2. 基础信息（引用块）
         info_lines = []
         if e.get("country"):
             info_lines.append(f"📍 **地区**：{e['country']}")
@@ -22,22 +20,18 @@ def _build_markdown(entries: list) -> str:
         info_lines.append(f"⏰ **首播**：{e['release_date']}")
         block += "> " + "  \n> ".join(info_lines) + "\n\n"
 
-        # 3. 演员
         if e.get("cast"):
             cast_str = "、".join(e['cast'][:8])
             block += f"🎭 **主演**：{cast_str}\n\n"
             
-        # 4. 简介
         if e.get("summary"):
             block += f"📝 **简介**：\n{e['summary']}\n\n"
             
-        # 5. 链接
         if e.get("source_url"):
             block += f"[👉 查看详情]({e['source_url']})\n\n"
 
         blocks.append(block)
 
-    # 6. 优雅分割线
     separator = "\n\n<div style=\"text-align:center; color:#ccc;\">──────── ✦ ────────</div>\n\n"
     return separator.join(blocks)
 
@@ -50,7 +44,6 @@ def _send_batch(entries: list, group_name: str):
         return
 
     total_count = len(entries)
-    # 🌟 计算今日新增数量
     new_count = sum(1 for e in entries if e.get("is_new"))
     
     if new_count > 0:
@@ -81,7 +74,9 @@ def send_notification(entries: list):
     kr_entries = [e for e in entries if e.get("kind") == "kr"]
     cn_entries = [e for e in entries if e.get("kind") == "cn"]
     
-    if kr_entries:
-        _send_batch(kr_entries, "韩剧定档")
+    # 🌟 核心修改：先发国产剧，再发韩剧
     if cn_entries:
         _send_batch(cn_entries, "国产剧定档")
+        
+    if kr_entries:
+        _send_batch(kr_entries, "韩剧定档")
