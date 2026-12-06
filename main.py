@@ -27,7 +27,6 @@ def save_state(state: dict):
 def escape_ical_text(text: str) -> str:
     if not text:
         return ""
-    # 这一步会将 Python 中的真实换行符 \n 替换为 iCal 规范的换行 \n (反斜杠+n)
     text = text.replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,").replace("\n", "\\n")
     return text
 
@@ -68,7 +67,6 @@ def generate_ics(notified: dict):
             continue
         dt_str = detail["release_date"].replace("-", "")
         
-        # 🌟 核心修复：这里必须用真实的换行符 \n (而不是 \\n)
         desc = f"📺 平台：{detail.get('platform', '未知')}\n🎭 演员：{', '.join(detail.get('cast', []))}\n📝 简介：{detail.get('summary', '')}"
         
         lines.extend([
@@ -117,6 +115,13 @@ def main():
 
             try:
                 detail = fetch_details(tv_id)
+                
+                # 🌟 剔除港台剧，只保留大陆和韩国
+                country_str = detail.get("country", "")
+                if "台湾" in country_str or "香港" in country_str:
+                    print(f"  [skip] 剔除港台剧: {detail['name']} ({country_str})", file=sys.stderr)
+                    continue
+
                 detail["kind"] = "kr" if lang == "ko" else "cn"
                 key = f"tmdb:{tv_id}"
                 current_entries[key] = {
@@ -134,7 +139,7 @@ def main():
         entries_list = [v["detail"] for k, v in current_entries.items()]
         entries_list.sort(key=lambda x: x["release_date"])
         send_notification(entries_list)
-        print(f"[notify] 成功推送全量清单（{len(entries_list)} 部）", file=sys.stderr)
+        print(f"[notify] 触发推送", file=sys.stderr)
     else:
         print("[done] 窗口期内没有待播剧", file=sys.stderr)
 
