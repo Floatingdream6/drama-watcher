@@ -1,79 +1,6 @@
 {
   "_initialized": true,
   "notified": {
-    "tmdb:344556": {
-      "first_air_date": "2026-12-05",
-      "detail": {
-        "tmdb_id": 344556,
-        "name": "스파크업: 모두의 에너지",
-        "release_date": "2026-12-05",
-        "cast": [
-          "Jeon Hyun-moo",
-          "Mimiminu",
-          "Kim Sang-wook",
-          "김세연"
-        ],
-        "summary": "",
-        "poster_url": "https://wsrv.nl/?url=https://image.tmdb.org/t/p/w500/eN5O1M1TKhbgkvEHXYnEbMA2yD9.jpg&w=300",
-        "source_url": "https://www.themoviedb.org/tv/344556?language=zh-CN",
-        "platform": "SBS",
-        "country": "韩国",
-        "kind": "kr"
-      }
-    },
-    "tmdb:302987": {
-      "first_air_date": "2026-12-05",
-      "detail": {
-        "tmdb_id": 302987,
-        "name": "天赋",
-        "release_date": "2026-12-05",
-        "cast": [
-          "金宇彬",
-          "徐恩秀",
-          "车滨",
-          "韩时贤",
-          "徐现宇",
-          "金元海",
-          "杨贤民",
-          "玄奉植",
-          "李凤辇",
-          "朴晟贤",
-          "朴珍雅",
-          "韩泰河"
-        ],
-        "summary": "陷入低潮的教练意外获得特殊能力，能够精准预测棒球天赋，于是他接下重任，要率领一支战绩惨淡的高中球队逆袭夺胜。",
-        "poster_url": "https://wsrv.nl/?url=https://image.tmdb.org/t/p/w500/mLt9ra3NoSgF1zEwEbsQa7m2eGa.jpg&w=300",
-        "source_url": "https://www.themoviedb.org/tv/302987?language=zh-CN",
-        "platform": "tvN",
-        "country": "韩国",
-        "kind": "kr"
-      }
-    },
-    "tmdb:258862": {
-      "first_air_date": "2026-12-05",
-      "detail": {
-        "tmdb_id": 258862,
-        "name": "神之珠",
-        "release_date": "2026-12-05",
-        "cast": [
-          "安普贤",
-          "李星民",
-          "金秀贤",
-          "河允京",
-          "尹钧相",
-          "裴正南",
-          "孙宇贤",
-          "姜末今",
-          "郑镇荣"
-        ],
-        "summary": "本剧以1258年的高丽王朝为背景，在与蒙古长达30年的惨烈战争中，高丽气数将尽，国家命运危在旦夕。故事围绕着传说中的护国圣物——“神之珠”观音宝珠展开。为了寻找并守护这颗关乎国家存亡的宝珠，一支护送队毅然踏入硝烟弥漫的战场；与此同时，一位高丽皇女也挺身而出，踏上了营救护送队的艰难险阻之路。在战火纷飞的绝境中，两股力量交织，谱写出一场关乎信仰与拯救的史诗壮举。",
-        "poster_url": "https://wsrv.nl/?url=https://image.tmdb.org/t/p/w500/tBuaSpNvlRcHXbL5GonERovEFxR.jpg&w=300",
-        "source_url": "https://www.themoviedb.org/tv/258862?language=zh-CN",
-        "platform": "JTBC",
-        "country": "韩国",
-        "kind": "kr"
-      }
-    },
     "tmdb:342191": {
       "first_air_date": "2026-12-06",
       "detail": {
@@ -88,6 +15,42 @@
         "poster_url": "https://wsrv.nl/?url=https://image.tmdb.org/t/p/w500/3HUCuiG1dmXY2whLrKWRUWKawJy.jpg&w=300",
         "source_url": "https://www.themoviedb.org/tv/342191?language=zh-CN",
         "platform": "LIKEY",
+        "country": "韩国",
+        "kind": "kr"
+      }
+    },
+    "tmdb:344812": {
+      "first_air_date": "2026-12-08",
+      "detail": {
+        "tmdb_id": 344812,
+        "name": "Our Little Secret",
+        "release_date": "2026-12-08",
+        "cast": [
+          "권서준",
+          "김미카엘"
+        ],
+        "summary": "",
+        "poster_url": "",
+        "source_url": "https://www.themoviedb.org/tv/344812?language=zh-CN",
+        "platform": "暂无数据",
+        "country": "中国大陆",
+        "kind": "kr"
+      }
+    },
+    "tmdb:341962": {
+      "first_air_date": "2026-12-08",
+      "detail": {
+        "tmdb_id": 341962,
+        "name": "驯服我，让我做你唯一的女主角",
+        "release_date": "2026-12-08",
+        "cast": [
+          "安正勋",
+          "徐妍雨"
+        ],
+        "summary": "国文系教授兼畅销书作家郑烈，创作小说的铁则是将基于真实经历获得的真实感融入小说之中。为了撰写这次的新作《坏恋爱的法则》，他正在等待能够成为自己小说女主角的人。国文系学生雅莉正为偿还母亲欠下的高利贷而苦苦挣扎。一直只寻找高薪兼职的她，偶然间获得了一个赚取巨额报酬的机会。那就是成为教授隐秘的缪斯，共同完成这本小说。以契约关系开始的两人之间的角色扮演，不知不觉间渗透了感情并萌生了欲望，最终朝着危险的禁忌之恋疾驰而去。",
+        "poster_url": "https://wsrv.nl/?url=https://image.tmdb.org/t/p/w500/cmeXb0r96XNAwxBGAwk1qGZgv1T.jpg&w=300",
+        "source_url": "https://www.themoviedb.org/tv/341962?language=zh-CN",
+        "platform": "Vigloo",
         "country": "韩国",
         "kind": "kr"
       }
@@ -149,24 +112,6 @@
         "poster_url": "https://wsrv.nl/?url=https://image.tmdb.org/t/p/w500/9X09NhiEDfVnfNUuuavUMGSfaaV.jpg&w=300",
         "source_url": "https://www.themoviedb.org/tv/322884?language=zh-CN",
         "platform": "暂无数据",
-        "country": "韩国",
-        "kind": "kr"
-      }
-    },
-    "tmdb:341962": {
-      "first_air_date": "2026-12-17",
-      "detail": {
-        "tmdb_id": 341962,
-        "name": "驯服我，让我做你唯一的女主角",
-        "release_date": "2026-12-17",
-        "cast": [
-          "安正勋",
-          "徐妍雨"
-        ],
-        "summary": "国文系教授兼畅销书作家郑烈，创作小说的铁则是将基于真实经历获得的真实感融入小说之中。为了撰写这次的新作《坏恋爱的法则》，他正在等待能够成为自己小说女主角的人。国文系学生雅莉正为偿还母亲欠下的高利贷而苦苦挣扎。一直只寻找高薪兼职的她，偶然间获得了一个赚取巨额报酬的机会。那就是成为教授隐秘的缪斯，共同完成这本小说。以契约关系开始的两人之间的角色扮演，不知不觉间渗透了感情并萌生了欲望，最终朝着危险的禁忌之恋疾驰而去。",
-        "poster_url": "https://wsrv.nl/?url=https://image.tmdb.org/t/p/w500/cmeXb0r96XNAwxBGAwk1qGZgv1T.jpg&w=300",
-        "source_url": "https://www.themoviedb.org/tv/341962?language=zh-CN",
-        "platform": "Vigloo",
         "country": "韩国",
         "kind": "kr"
       }
@@ -291,56 +236,17 @@
         "kind": "kr"
       }
     },
-    "tmdb:344704": {
-      "first_air_date": "2026-12-05",
+    "tmdb:344809": {
+      "first_air_date": "2026-12-06",
       "detail": {
-        "tmdb_id": 344704,
-        "name": "天命在我手",
-        "release_date": "2026-12-05",
-        "cast": [
-          "耿业庭",
-          "范梦",
-          "牟凤彬",
-          "胡婧囡",
-          "Zhang Yike"
-        ],
-        "summary": "镇魔天尊陈长生，为了却三桩婚约，入凡历练，却发现隐藏的巨大危机。他隐匿身份入赘林家，并凭借通天修为化解危局。",
-        "poster_url": "https://wsrv.nl/?url=https://image.tmdb.org/t/p/w500/lafKTK60uJyYMSrar21tY0feB6w.jpg&w=300",
-        "source_url": "https://www.themoviedb.org/tv/344704?language=zh-CN",
-        "platform": "Tencent Video",
-        "country": "中国大陆",
-        "kind": "cn"
-      }
-    },
-    "tmdb:340658": {
-      "first_air_date": "2026-12-05",
-      "detail": {
-        "tmdb_id": 340658,
-        "name": "樱笋",
-        "release_date": "2026-12-05",
-        "cast": [
-          "王泽阳",
-          "王翊辰"
-        ],
-        "summary": "冷酷寡言的天之骄子梁阁，第一次见到阴郁倔强的祝余，就彻底动了心。一场《梁祝》话剧让两人逐渐靠近，梁阁直球追爱，祝余却因家庭因素，始终不敢交出真心。就在暧昧逐渐变成恋爱，祝余意外发现父亲秘密的真相。为了不把梁阁卷入危机，他狠心提出分手，独自踏上复仇之路。从青涩初恋到心碎分离，他们将穿过现实风暴，再次握紧彼此的手。",
-        "poster_url": "https://wsrv.nl/?url=https://image.tmdb.org/t/p/w500/zcXrijPMr6XqAv5Aj0vPmtNK2SU.jpg&w=300",
-        "source_url": "https://www.themoviedb.org/tv/340658?language=zh-CN",
-        "platform": "Viki",
-        "country": "中国大陆",
-        "kind": "cn"
-      }
-    },
-    "tmdb:261305": {
-      "first_air_date": "2026-12-05",
-      "detail": {
-        "tmdb_id": 261305,
-        "name": "火旺",
-        "release_date": "2026-12-05",
+        "tmdb_id": 344809,
+        "name": "哈哈哈哈哈·特别篇",
+        "release_date": "",
         "cast": [],
-        "summary": "改编自另类修仙小说《道诡异仙》。诡异的天道，异常的仙佛，是真？是假？ 陷入迷惘的李火旺无法分辨。",
-        "poster_url": "https://wsrv.nl/?url=https://image.tmdb.org/t/p/w500/nJoxuaBdTtEdCRW5nYt7065jeZd.jpg&w=300",
-        "source_url": "https://www.themoviedb.org/tv/261305?language=zh-CN",
-        "platform": "Tencent Video",
+        "summary": "",
+        "poster_url": "",
+        "source_url": "https://www.themoviedb.org/tv/344809?language=zh-CN",
+        "platform": "暂无数据",
         "country": "中国大陆",
         "kind": "cn"
       }
@@ -381,7 +287,7 @@
         "summary": "李彻与谢寒自幼相识，因不法分子东哥等人的迫害而家破人亡。两人原本约定一同成为警察，却因种种变故走上截然不同的道路。",
         "poster_url": "https://wsrv.nl/?url=https://image.tmdb.org/t/p/w500/5niTJ4Pk6uZFTcXEDJZGLc3hE0u.jpg&w=300",
         "source_url": "https://www.themoviedb.org/tv/343233?language=zh-CN",
-        "platform": "iQiyi",
+        "platform": "爱奇艺",
         "country": "中国大陆",
         "kind": "cn"
       }
@@ -401,7 +307,7 @@
         "summary": "前世，勋贵之女云初下嫁寒门，为夫君筹谋、为夫家遮风挡雨，却换来背叛毒杀与满门血祭。她发誓，若有来生，必让背叛者尝尽百倍之苦。她拼尽全力挣脱无限命运循环，重生归来，以温婉为刃、冷意为盾，步步为营，暗中搅动朝局风云。她要让欺她之人血债血偿，也要在这乱世之中，为自己而活。",
         "poster_url": "https://wsrv.nl/?url=https://image.tmdb.org/t/p/w500/zSJpcFZIdoASVVYJxPyLOWp7kUh.jpg&w=300",
         "source_url": "https://www.themoviedb.org/tv/310818?language=zh-CN",
-        "platform": "iQiyi",
+        "platform": "爱奇艺",
         "country": "中国大陆",
         "kind": "cn"
       }
