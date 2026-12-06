@@ -97,6 +97,10 @@ def main():
     today_str = today.isoformat()
     date_to_str = (today + timedelta(days=window_days)).isoformat()
 
+    # 🌟 1. 读取旧状态
+    old_state = load_state()
+    old_notified = old_state.get("notified", {})
+    
     current_entries = {}
     
     for lang in languages:
@@ -116,19 +120,26 @@ def main():
             try:
                 detail = fetch_details(tv_id)
                 
-                # 🌟 剔除港台剧，只保留大陆和韩国
+                # 剔除港台剧
                 country_str = detail.get("country", "")
                 if "台湾" in country_str or "香港" in country_str:
-                    print(f"  [skip] 剔除港台剧: {detail['name']} ({country_str})", file=sys.stderr)
                     continue
 
                 detail["kind"] = "kr" if lang == "ko" else "cn"
                 key = f"tmdb:{tv_id}"
+                
+                # 🌟 2. 对比新旧数据，判断是否是新定档
+                old_detail = old_notified.get(key)
+                is_new = False
+                if not old_detail or old_detail.get("first_air_date") != first_air:
+                    is_new = True
+                detail["is_new"] = is_new
+                
                 current_entries[key] = {
                     "first_air_date": first_air,
                     "detail": detail,
                 }
-                print(f"  + {detail['name']} ({first_air})", file=sys.stderr)
+                print(f"  + {detail['name']} ({first_air}) {'[新增/改档]' if is_new else ''}", file=sys.stderr)
             except Exception as e:
                 print(f"  detail error {tv_id}: {e}", file=sys.stderr)
 
