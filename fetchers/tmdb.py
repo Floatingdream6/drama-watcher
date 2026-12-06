@@ -6,6 +6,28 @@ BASE = "https://api.themoviedb.org/3"
 IMG_BASE = "https://image.tmdb.org/t/p/w500"
 TIMEOUT = 30
 
+# 🌟 新增：常用平台名称中英映射字典
+PLATFORM_MAP = {
+    "iQiyi": "爱奇艺",
+    "iQIYI": "爱奇艺",
+    "Tencent Video": "腾讯视频",
+    "WeTV": "腾讯视频(海外版)",
+    "Youku": "优酷",
+    "Bilibili": "哔哩哔哩",
+    "Mango TV": "芒果TV",
+    "Sohu Video": "搜狐视频",
+    "Netflix": "Netflix",
+    "Disney+": "Disney+",
+    "Apple TV+": "Apple TV+",
+    "Amazon": "Amazon Prime Video",
+    "HBO": "HBO",
+    "Viki": "Viki",
+    "tvN": "tvN",
+    "JTBC": "JTBC",
+    "SBS": "SBS",
+    "KBS": "KBS",
+    "MBC": "MBC"
+}
 
 def _api_key() -> str:
     key = os.environ.get("TMDB_API_KEY", "").strip()
@@ -27,12 +49,12 @@ def discover(language: str, date_from: str, date_to: str,
              origin_country: list[str] | None = None) -> list[dict]:
     results = []
     page = 1
-    while page <= 10: # 把页数上限拉到 10 页（200条），确保不漏剧
+    while page <= 10:
         params = {
             "with_original_language": language,
             "first_air_date.gte": date_from,
             "first_air_date.lte": date_to,
-            "with_status": "0|1|2", # 🌟 关键：0=回归, 1=计划中, 2=制作中。强制拉取未播出的剧
+            "with_status": "0|1|2", 
             "sort_by": "first_air_date.asc",
             "page": page,
         }
@@ -65,9 +87,11 @@ def fetch_details(tv_id: int) -> dict:
         raw_url = f"https://image.tmdb.org/t/p/w500{poster_path}"
         poster_url = f"https://wsrv.nl/?url={raw_url}&w=300"
 
+    # 🌟 平台名称汉化处理
     networks = data.get("networks", [])
-    platform = networks[0].get("name", "暂无数据") if networks else "暂无数据"
-    platform = zhconv.convert(platform, 'zh-cn')
+    raw_platform = networks[0].get("name", "暂无数据") if networks else "暂无数据"
+    # 优先从字典查找，找不到则把繁体转简体
+    platform = PLATFORM_MAP.get(raw_platform, zhconv.convert(raw_platform, 'zh-cn'))
 
     origin_countries = data.get("origin_country", [])
     country_map = {"CN": "中国大陆", "TW": "中国台湾", "HK": "中国香港", "KR": "韩国"}
