@@ -27,6 +27,7 @@ def save_state(state: dict):
 def escape_ical_text(text: str) -> str:
     if not text:
         return ""
+    # 这一步会将 Python 中的真实换行符 \n 替换为 iCal 规范的换行 \n (反斜杠+n)
     text = text.replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,").replace("\n", "\\n")
     return text
 
@@ -66,7 +67,9 @@ def generate_ics(notified: dict):
         if not detail or not detail.get("release_date"):
             continue
         dt_str = detail["release_date"].replace("-", "")
-        desc = f"播放平台：{detail.get('platform', '未知')}\\n演员：{', '.join(detail.get('cast', []))}\\n简介：{detail.get('summary', '')}"
+        
+        # 🌟 核心修复：这里必须用真实的换行符 \n (而不是 \\n)
+        desc = f"📺 平台：{detail.get('platform', '未知')}\n🎭 演员：{', '.join(detail.get('cast', []))}\n📝 简介：{detail.get('summary', '')}"
         
         lines.extend([
             "BEGIN:VEVENT",
@@ -96,7 +99,6 @@ def main():
     today_str = today.isoformat()
     date_to_str = (today + timedelta(days=window_days)).isoformat()
 
-    # 🌟 每天全量抓取今天到未来30天的剧
     current_entries = {}
     
     for lang in languages:
@@ -110,11 +112,7 @@ def main():
         for item in items:
             tv_id = item.get("id")
             first_air = (item.get("first_air_date") or "")[:10]
-            if not tv_id or not first_air:
-                continue
-
-            # 只保留今天及以后的（防止 API 返回历史数据）
-            if first_air < today_str:
+            if not tv_id or not first_air or first_air < today_str:
                 continue
 
             try:
@@ -129,16 +127,11 @@ def main():
             except Exception as e:
                 print(f"  detail error {tv_id}: {e}", file=sys.stderr)
 
-    # 生成最新的 ics 日历文件
     generate_ics(current_entries)
-    
-    # 覆盖保存 state.json
     save_state({"_initialized": True, "notified": current_entries})
 
-    # 🌟 每天全量推送（如果你想避免每天都收到重复的，可以在这里加逻辑，但目前是全量推）
     if current_entries:
         entries_list = [v["detail"] for k, v in current_entries.items()]
-        # 按日期排序
         entries_list.sort(key=lambda x: x["release_date"])
         send_notification(entries_list)
         print(f"[notify] 成功推送全量清单（{len(entries_list)} 部）", file=sys.stderr)
