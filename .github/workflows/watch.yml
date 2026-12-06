@@ -24,7 +24,8 @@ jobs:
       - name: Run watcher
         env:
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
-          SHOWDOC_PUSH_URL: ${{ secrets.SHOWDOC_PUSH_URL }}
+          WXPUSHER_APP_TOKEN: ${{ secrets.WXPUSHER_APP_TOKEN }}
+          WXPUSHER_UID: ${{ secrets.WXPUSHER_UID }}
         run: python main.py
 
       - name: Commit state and calendar
