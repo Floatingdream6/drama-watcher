@@ -108,7 +108,7 @@ def fetch_details(tv_id: int) -> dict:
         "tmdb_id": tv_id,
         "name": show_name,
         "release_date": (data.get("first_air_date") or "")[:10],
-        "cast": list(dict.fromkeys(cast))[:12],
+        "cast": list(dict.fromkeys(cast))[:20],
         "summary": summary,
         "poster_url": poster_url,
         "source_url": f"https://www.themoviedb.org/tv/{tv_id}?language=zh-CN",
