@@ -150,7 +150,17 @@ def main():
     if current_entries:
         entries_list = [v["detail"] for k, v in current_entries.items()]
         entries_list.sort(key=lambda x: x["release_date"])
-        send_notification(entries_list)
+        def send_notification(entries: list):
+    kr_entries = [e for e in entries if e.get("kind") == "kr"]
+    cn_entries = [e for e in entries if e.get("kind") == "cn"]
+    
+    # 🌟 先发国产剧
+    if cn_entries:
+        _send_batch(cn_entries, "国产剧定档")
+        
+    # 🌟 再发韩剧
+    if kr_entries:
+        _send_batch(kr_entries, "韩剧定档")
         print(f"[notify] 触发推送", file=sys.stderr)
     else:
         print("[done] 窗口期内没有待播剧", file=sys.stderr)
