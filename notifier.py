@@ -5,28 +5,24 @@ import sys
 def _build_markdown(entries: list) -> str:
     blocks = []
     for e in entries:
-        kind_label = "韩剧" if e.get("kind") == "kr" else "国产剧"
         new_tag = " 🔥 **[今日新定档]**" if e.get("is_new") else ""
         
         # 1. 标题 + 居中且变小的海报
         block = f"### 🎬 《{e['name']}》{new_tag}\n\n"
         
         if e.get("poster_url"):
-            # 缩小到 220，并加上轻微圆角
             block += f"<p align=\"center\"><img src=\"{e['poster_url']}\" width=\"220\" style=\"border-radius: 6px;\" /></p>\n\n"
 
-        # 2. 基础信息（使用引用块 > 制造卡片感）
+        # 2. 基础信息（引用块）
         info_lines = []
         if e.get("country"):
             info_lines.append(f"📍 **地区**：{e['country']}")
         if e.get("platform"):
             info_lines.append(f"📺 **平台**：{e['platform']}")
         info_lines.append(f"⏰ **首播**：{e['release_date']}")
-        
-        # 每一行前面加 > 形成引用块
         block += "> " + "  \n> ".join(info_lines) + "\n\n"
 
-        # 3. 演员（只取前 8 个，用顿号连接）
+        # 3. 演员
         if e.get("cast"):
             cast_str = "、".join(e['cast'][:8])
             block += f"🎭 **主演**：{cast_str}\n\n"
@@ -41,7 +37,7 @@ def _build_markdown(entries: list) -> str:
 
         blocks.append(block)
 
-    # 6. 优雅的细分割线（居中）
+    # 6. 优雅分割线
     separator = "\n\n<div style=\"text-align:center; color:#ccc;\">──────── ✦ ────────</div>\n\n"
     return separator.join(blocks)
 
@@ -54,6 +50,7 @@ def _send_batch(entries: list, group_name: str):
         return
 
     total_count = len(entries)
+    # 🌟 计算今日新增数量
     new_count = sum(1 for e in entries if e.get("is_new"))
     
     if new_count > 0:
