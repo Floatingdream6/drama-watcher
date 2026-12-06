@@ -16,7 +16,8 @@
         "source_url": "https://www.themoviedb.org/tv/342191?language=zh-CN",
         "platform": "LIKEY",
         "country": "韩国",
-        "kind": "kr"
+        "kind": "kr",
+        "is_new": false
       }
     },
     "tmdb:344812": {
@@ -34,7 +35,8 @@
         "source_url": "https://www.themoviedb.org/tv/344812?language=zh-CN",
         "platform": "暂无数据",
         "country": "中国大陆",
-        "kind": "kr"
+        "kind": "kr",
+        "is_new": false
       }
     },
     "tmdb:341962": {
@@ -52,7 +54,8 @@
         "source_url": "https://www.themoviedb.org/tv/341962?language=zh-CN",
         "platform": "Vigloo",
         "country": "韩国",
-        "kind": "kr"
+        "kind": "kr",
+        "is_new": false
       }
     },
     "tmdb:340019": {
@@ -70,7 +73,8 @@
         "source_url": "https://www.themoviedb.org/tv/340019?language=zh-CN",
         "platform": "Lezhin Snack",
         "country": "韩国",
-        "kind": "kr"
+        "kind": "kr",
+        "is_new": false
       }
     },
     "tmdb:256726": {
@@ -93,7 +97,8 @@
         "source_url": "https://www.themoviedb.org/tv/256726?language=zh-CN",
         "platform": "Netflix",
         "country": "韩国",
-        "kind": "kr"
+        "kind": "kr",
+        "is_new": false
       }
     },
     "tmdb:322884": {
@@ -113,7 +118,8 @@
         "source_url": "https://www.themoviedb.org/tv/322884?language=zh-CN",
         "platform": "暂无数据",
         "country": "韩国",
-        "kind": "kr"
+        "kind": "kr",
+        "is_new": false
       }
     },
     "tmdb:338742": {
@@ -134,7 +140,8 @@
         "source_url": "https://www.themoviedb.org/tv/338742?language=zh-CN",
         "platform": "Lezhin Snack",
         "country": "韩国",
-        "kind": "kr"
+        "kind": "kr",
+        "is_new": false
       }
     },
     "tmdb:344555": {
@@ -149,7 +156,8 @@
         "source_url": "https://www.themoviedb.org/tv/344555?language=zh-CN",
         "platform": "ENA",
         "country": "韩国",
-        "kind": "kr"
+        "kind": "kr",
+        "is_new": false
       }
     },
     "tmdb:302986": {
@@ -178,7 +186,8 @@
         "source_url": "https://www.themoviedb.org/tv/302986?language=zh-CN",
         "platform": "MBC",
         "country": "韩国",
-        "kind": "kr"
+        "kind": "kr",
+        "is_new": false
       }
     },
     "tmdb:344317": {
@@ -193,7 +202,8 @@
         "source_url": "https://www.themoviedb.org/tv/344317?language=zh-CN",
         "platform": "Netflix",
         "country": "韩国",
-        "kind": "kr"
+        "kind": "kr",
+        "is_new": false
       }
     },
     "tmdb:338603": {
@@ -213,7 +223,8 @@
         "source_url": "https://www.themoviedb.org/tv/338603?language=zh-CN",
         "platform": "wavve",
         "country": "韩国",
-        "kind": "kr"
+        "kind": "kr",
+        "is_new": false
       }
     },
     "tmdb:314941": {
@@ -234,7 +245,8 @@
         "source_url": "https://www.themoviedb.org/tv/314941?language=zh-CN",
         "platform": "tvN",
         "country": "韩国",
-        "kind": "kr"
+        "kind": "kr",
+        "is_new": false
       }
     },
     "tmdb:344809": {
@@ -249,7 +261,8 @@
         "source_url": "https://www.themoviedb.org/tv/344809?language=zh-CN",
         "platform": "暂无数据",
         "country": "中国大陆",
-        "kind": "cn"
+        "kind": "cn",
+        "is_new": false
       }
     },
     "tmdb:343233": {
@@ -267,7 +280,8 @@
         "source_url": "https://www.themoviedb.org/tv/343233?language=zh-CN",
         "platform": "爱奇艺",
         "country": "中国大陆",
-        "kind": "cn"
+        "kind": "cn",
+        "is_new": false
       }
     },
     "tmdb:310818": {
@@ -287,7 +301,8 @@
         "source_url": "https://www.themoviedb.org/tv/310818?language=zh-CN",
         "platform": "爱奇艺",
         "country": "中国大陆",
-        "kind": "cn"
+        "kind": "cn",
+        "is_new": false
       }
     },
     "tmdb:336620": {
@@ -304,7 +319,8 @@
         "source_url": "https://www.themoviedb.org/tv/336620?language=zh-CN",
         "platform": "bilibili",
         "country": "中国大陆",
-        "kind": "cn"
+        "kind": "cn",
+        "is_new": false
       }
     }
   }
