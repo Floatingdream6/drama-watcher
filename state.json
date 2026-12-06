@@ -17,7 +17,7 @@
         "platform": "LIKEY",
         "country": "韩国",
         "kind": "kr",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:344812": {
@@ -36,7 +36,7 @@
         "platform": "暂无数据",
         "country": "中国大陆",
         "kind": "kr",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:341962": {
@@ -55,7 +55,7 @@
         "platform": "Vigloo",
         "country": "韩国",
         "kind": "kr",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:340019": {
@@ -74,7 +74,7 @@
         "platform": "Lezhin Snack",
         "country": "韩国",
         "kind": "kr",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:256726": {
@@ -98,7 +98,7 @@
         "platform": "Netflix",
         "country": "韩国",
         "kind": "kr",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:322884": {
@@ -119,7 +119,7 @@
         "platform": "暂无数据",
         "country": "韩国",
         "kind": "kr",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:338742": {
@@ -141,7 +141,7 @@
         "platform": "Lezhin Snack",
         "country": "韩国",
         "kind": "kr",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:344555": {
@@ -157,7 +157,7 @@
         "platform": "ENA",
         "country": "韩国",
         "kind": "kr",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:302986": {
@@ -187,7 +187,7 @@
         "platform": "MBC",
         "country": "韩国",
         "kind": "kr",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:344317": {
@@ -203,7 +203,7 @@
         "platform": "Netflix",
         "country": "韩国",
         "kind": "kr",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:338603": {
@@ -224,7 +224,7 @@
         "platform": "wavve",
         "country": "韩国",
         "kind": "kr",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:314941": {
@@ -246,7 +246,7 @@
         "platform": "tvN",
         "country": "韩国",
         "kind": "kr",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:344809": {
@@ -262,7 +262,7 @@
         "platform": "暂无数据",
         "country": "中国大陆",
         "kind": "cn",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:343233": {
@@ -281,7 +281,7 @@
         "platform": "爱奇艺",
         "country": "中国大陆",
         "kind": "cn",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:310818": {
@@ -302,7 +302,7 @@
         "platform": "爱奇艺",
         "country": "中国大陆",
         "kind": "cn",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:336620": {
@@ -320,7 +320,7 @@
         "platform": "bilibili",
         "country": "中国大陆",
         "kind": "cn",
-        "is_new": true
+        "is_new": false
       }
     }
   }
