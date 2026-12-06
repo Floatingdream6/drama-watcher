@@ -2,6 +2,35 @@ import os
 import requests
 import sys
 
+# 🌟 1. 建立平台 Logo 映射字典（用 Emoji 代表 Logo）
+PLATFORM_BADGES = {
+    "爱奇艺": "🟢 ",
+    "腾讯视频": "🐧 ",
+    "腾讯视频(海外版)": "🐧 ",
+    "优酷": "🟠 ",
+    "芒果TV": "🥭 ",
+    "哔哩哔哩": "📺 ",
+    "Netflix": "🇳 ",
+    "Disney+": "🏰 ",
+    "Apple TV+": "🍎 ",
+    "Amazon": "🛒 ",
+    "HBO": "👑 ",
+    "SBS": "🇰🇷 ",
+    "tvN": "🇰🇷 ",
+    "JTBC": "🇰🇷 ",
+    "KBS": "🇰🇷 ",
+    "MBC": "🇰🇷 ",
+    "Viki": "🌐 ",
+}
+
+def get_platform_badge(platform_name: str) -> str:
+    """获取带 Logo 标识的平台名称"""
+    if not platform_name:
+        return "未知平台"
+    # 从字典中寻找，找不到就返回默认的电视图标 + 原名
+    return PLATFORM_BADGES.get(platform_name, "📺 ") + platform_name
+
+
 def _build_markdown(entries: list) -> str:
     blocks = []
     for e in entries:
@@ -15,8 +44,12 @@ def _build_markdown(entries: list) -> str:
         info_lines = []
         if e.get("country"):
             info_lines.append(f"📍 **地区**：{e['country']}")
+            
+        # 🌟 2. 在这里调用字典，带上 Logo 标识
         if e.get("platform"):
-            info_lines.append(f"📺 **平台**：{e['platform']}")
+            badge_platform = get_platform_badge(e['platform'])
+            info_lines.append(f"📺 **平台**：{badge_platform}")
+            
         info_lines.append(f"⏰ **首播**：{e['release_date']}")
         block += "> " + "  \n> ".join(info_lines) + "\n\n"
 
@@ -74,7 +107,6 @@ def send_notification(entries: list):
     kr_entries = [e for e in entries if e.get("kind") == "kr"]
     cn_entries = [e for e in entries if e.get("kind") == "cn"]
     
-    # 🌟 核心修改：先发国产剧，再发韩剧
     if cn_entries:
         _send_batch(cn_entries, "国产剧定档")
         
