@@ -2,68 +2,92 @@ import os
 import requests
 import sys
 
-def _build_html_block(entries: list) -> str:
+def _build_markdown(entries: list) -> str:
     blocks = []
     for e in entries:
         kind_label = "韩剧" if e.get("kind") == "kr" else "国产剧"
-        new_tag = " 🆕" if e.get("is_new") else ""
         
-        # 使用 table 实现左右布局，兼容性最好
-        poster_td = ""
+        # 🆕 如果是今天新定档的，加个高亮 Tag
+        new_tag = " 🔥 **[今日新定档]**" if e.get("is_new") else ""
+        
+        # 1. 标题 & 居中海报（尝试利用 HTML 居中，如果不支持也没关系，留空 alt 以免下方出现小字）
+        block = f"## 《{e['name']}》{new_tag}\n\n"
+        
         if e.get("poster_url"):
-            poster_td = f'<td style="width:120px; vertical-align:top; padding-right:12px;"><img src="{e["poster_url"]}" style="width:100%; border-radius:6px; object-fit:cover;" /></td>'
-        
-        text_td = f'''
-        <td style="vertical-align:top; font-size:14px; line-height:1.6;">
-            <h3 style="margin:0 0 8px 0; font-size:18px;">《{e['name']}》{new_tag}</h3>
-            <p style="margin:0 0 4px 0;">📍 <b>出品地区</b>：{e.get('country','未知')}</p>
-            <p style="margin:0 0 4px 0;">📺 <b>播放平台</b>：{e.get('platform','未知')}</p>
-            <p style="margin:0 0 8px 0; color:#E6A23C;">⏰ <b>首播日期</b>：{e['release_date']}</p>
-            <p style="margin:0 0 8px 0;">🎭 <b>演员阵容</b>：<br/>{', '.join(e.get('cast',[]))}</p>
-            <p style="margin:0 0 8px 0;">📝 <b>剧情简介</b>：<br/>{e.get('summary','')}</p>
-            <p style="margin:0;"><a href="{e.get('source_url','')}" style="color:#409EFF;">🔗 查看详情</a></p>
-        </td>
-        '''
-        blocks.append(f'<table style="width:100%; border-collapse:collapse; margin-bottom:20px; border-bottom:1px dashed #eee; padding-bottom:20px;"><tr>{poster_td}{text_td}</tr></table>')
-    return "\n".join(blocks)
+            # 使用 p 标签尝试居中，并去掉图片下方的默认文字
+            block += f"<p align=\"center\"><img src=\"{e['poster_url']}\" width=\"300\"></p>\n\n"
 
-def _send_batch(entries: list, group_name: str, new_count: int):
-    app_token = os.environ.get("WXPUSHER_APP_TOKEN", "").strip()
-    uid = os.environ.get("WXPUSHER_UID", "").strip()
-    if not app_token or not uid:
-        raise RuntimeError("WXPUSHER_APP_TOKEN 或 WXPUSHER_UID 未设置")
+        # 2. 基础信息区（使用双空格强制换行，保持紧凑但不拥挤）
+        info_lines = []
+        if e.get("country"):
+            info_lines.append(f"📍 **出品地区**：{e['country']}")
+        if e.get("platform"):
+            info_lines.append(f"📺 **播放平台**：{e['platform']}")
+        info_lines.append(f"⏰ **首播日期**：{e['release_date']}")
+        
+        block += "  \n".join(info_lines) + "\n\n"
+
+        # 3. 演员与简介（增加空行，让简介分割更明显）
+        if e.get("cast"):
+            block += f"🎭 **演员阵容**：\n{', '.join(e['cast'])}\n\n"
+            
+        if e.get("summary"):
+            # 简介前加一个显眼的 Emoji 和空行
+            block += f"📝 **剧情简介**：\n\n{e['summary']}\n\n"
+            
+        if e.get("source_url"):
+            block += f"🔗 [👉 点击查看详情]({e['source_url']})\n\n"
+
+        blocks.append(block)
+
+    # 4. 剧与剧之间使用极其明显的粗分割线 + 大量空行
+    separator = "\n\n<br/>\n\n⸻⸻⸻⸻⸻⸻⸻⸻⸻⸻\n\n<br/>\n\n"
+    return separator.join(blocks)
+
+
+def _send_batch(entries: list, group_name: str):
+    push_url = os.environ.get("SHOWDOC_PUSH_URL", "").strip()
+    if not push_url:
+        raise RuntimeError("SHOWDOC_PUSH_URL is not set")
     if not entries:
         return
 
     total_count = len(entries)
-    title = f"🎬 {group_name}（共{total_count}部，今日新增{new_count}部）" if new_count > 0 else f"🎬 {group_name}待播清单（共{total_count}部）"
-    content = _build_html_block(entries)
+    # 计算今日新增数量
+    new_count = sum(1 for e in entries if e.get("is_new"))
+    
+    # 5. 精确统计标题
+    if new_count > 0:
+        title = f"🎬 {group_name}（共{total_count}部，今日新增{new_count}部）"
+    else:
+        title = f"🎬 {group_name}待播清单（共{total_count}部）"
+        
+    content = _build_markdown(entries)
     
     payload = {
-        "appToken": app_token,
-        "content": content,
-        "summary": title,
-        "contentType": 2,        # 2 = HTML
-        "uids": [uid]
+        "title": title,
+        "content": content
     }
     
     try:
-        resp = requests.post("https://wxpusher.zjiecode.com/api/send/message", json=payload, timeout=20)
+        resp = requests.post(push_url, json=payload, timeout=20)
         resp.raise_for_status()
         result = resp.json()
-        if result.get("code") == 1000:
-            print(f"[notify] WxPusher 成功推送 {group_name}（{total_count} 部）", file=sys.stderr)
+        if result.get("error_code") == 0:
+            print(f"[notify] ShowDoc 成功推送 {title}", file=sys.stderr)
         else:
-            print(f"[notify error] WxPusher 推送失败: {result}", file=sys.stderr)
+            print(f"[notify error] ShowDoc 推送失败: {result}", file=sys.stderr)
     except Exception as e:
-        print(f"[notify error] WxPusher 请求异常: {e}", file=sys.stderr)
+        print(f"[notify error] 请求异常: {e}", file=sys.stderr)
+
 
 def send_notification(entries: list):
+    # 将韩剧和国产剧分开
     kr_entries = [e for e in entries if e.get("kind") == "kr"]
     cn_entries = [e for e in entries if e.get("kind") == "cn"]
-    kr_new = sum(1 for e in kr_entries if e.get("is_new"))
-    cn_new = sum(1 for e in cn_entries if e.get("is_new"))
+    
+    # 分开发送两条推送
     if kr_entries:
-        _send_batch(kr_entries, "韩剧定档", kr_new)
+        _send_batch(kr_entries, "韩剧定档")
     if cn_entries:
-        _send_batch(cn_entries, "国产剧定档", cn_new)
+        _send_batch(cn_entries, "国产剧定档")
