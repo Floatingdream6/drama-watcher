@@ -97,7 +97,6 @@ def main():
     today_str = today.isoformat()
     date_to_str = (today + timedelta(days=window_days)).isoformat()
 
-    # 🌟 1. 读取旧状态
     old_state = load_state()
     old_notified = old_state.get("notified", {})
     
@@ -120,7 +119,6 @@ def main():
             try:
                 detail = fetch_details(tv_id)
                 
-                # 剔除港台剧
                 country_str = detail.get("country", "")
                 if "台湾" in country_str or "香港" in country_str:
                     continue
@@ -128,10 +126,8 @@ def main():
                 detail["kind"] = "kr" if lang == "ko" else "cn"
                 key = f"tmdb:{tv_id}"
                 
-                # 🌟 2. 对比新旧数据
                 old_detail = old_notified.get(key)
                 is_new = False
-                # 如果旧记录里没有这部剧，或者播出日期变了，就是新增/改档
                 if not old_detail or old_detail.get("first_air_date") != first_air:
                     is_new = True
                 detail["is_new"] = is_new
@@ -150,20 +146,11 @@ def main():
     if current_entries:
         entries_list = [v["detail"] for k, v in current_entries.items()]
         entries_list.sort(key=lambda x: x["release_date"])
-        def send_notification(entries: list):
-    kr_entries = [e for e in entries if e.get("kind") == "kr"]
-    cn_entries = [e for e in entries if e.get("kind") == "cn"]
-    
-    # 🌟 先发国产剧
-    if cn_entries:
-        _send_batch(cn_entries, "国产剧定档")
-        
-    # 🌟 再发韩剧
-    if kr_entries:
-        _send_batch(kr_entries, "韩剧定档")
+        send_notification(entries_list)
         print(f"[notify] 触发推送", file=sys.stderr)
     else:
         print("[done] 窗口期内没有待播剧", file=sys.stderr)
 
+# 🌟 main.py 在这里就结束了，下面没有别的代码了
 if __name__ == "__main__":
     main()
