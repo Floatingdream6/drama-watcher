@@ -1,8 +1,10 @@
 import os
 import requests
 import sys
+from datetime import datetime
+from zoneinfo import ZoneInfo
 
-# 🌟 1. 建立平台 Logo 映射字典（用 Emoji 代表 Logo）
+# 建立平台 Logo 映射字典
 PLATFORM_BADGES = {
     "爱奇艺": "🟢 ",
     "腾讯视频": "🐧 ",
@@ -24,12 +26,9 @@ PLATFORM_BADGES = {
 }
 
 def get_platform_badge(platform_name: str) -> str:
-    """获取带 Logo 标识的平台名称"""
     if not platform_name:
         return "未知平台"
-    # 从字典中寻找，找不到就返回默认的电视图标 + 原名
     return PLATFORM_BADGES.get(platform_name, "📺 ") + platform_name
-
 
 def _build_markdown(entries: list) -> str:
     blocks = []
@@ -44,8 +43,6 @@ def _build_markdown(entries: list) -> str:
         info_lines = []
         if e.get("country"):
             info_lines.append(f"📍 **地区**：{e['country']}")
-            
-        # 🌟 2. 在这里调用字典，带上 Logo 标识
         if e.get("platform"):
             badge_platform = get_platform_badge(e['platform'])
             info_lines.append(f"📺 **平台**：{badge_platform}")
@@ -79,12 +76,24 @@ def _send_batch(entries: list, group_name: str):
     total_count = len(entries)
     new_count = sum(1 for e in entries if e.get("is_new"))
     
+    # 获取当前北京时间
+    now_bj = datetime.now(ZoneInfo("Asia/Shanghai"))
+    date_str = now_bj.strftime("%Y年%m月%d日")
+    
+    # 🌟 修改 1：通知栏标题（因为手机通知栏不支持换行，这里只保留核心统计）
     if new_count > 0:
-        title = f"🎬 {group_name}（共{total_count}部，今日新增{new_count}部）"
+        title = f"🎬 {group_name}（共{total_count}部，新增{new_count}部）"
     else:
         title = f"🎬 {group_name}待播清单（共{total_count}部）"
         
-    content = _build_markdown(entries)
+    # 🌟 修改 2：在正文最上方，将日期和分类拆成两行独立的大标题
+    header_md = f"# 📅 {date_str}\n\n"
+    if new_count > 0:
+        header_md += f"# 🎬 {group_name}（共{total_count}部，今日新增{new_count}部）\n\n"
+    else:
+        header_md += f"# 🎬 {group_name}待播清单（共{total_count}部）\n\n"
+        
+    content = header_md + _build_markdown(entries)
     
     payload = {
         "title": title,
