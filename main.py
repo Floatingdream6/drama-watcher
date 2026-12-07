@@ -2,6 +2,7 @@ import json
 import os
 import sys
 from datetime import date, datetime, timedelta, timezone
+from zoneinfo import ZoneInfo  # 🌟 新增：用于判断北京时间
 
 import yaml
 
@@ -65,12 +66,15 @@ def generate_ics(notified: dict):
         ]
         desc = "\n".join(desc_parts)
         
+        # 优化了引号的嵌套，避免语法错误
+        summary_text = f"《{detail['name']}》首播"
+        
         lines.extend([
             "BEGIN:VEVENT", f"UID:{key}@drama-watcher",
             f"DTSTAMP:{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}",
             f"DTSTART;TZID=Asia/Shanghai:{date_str}T200000",
             f"DTEND;TZID=Asia/Shanghai:{date_str}T220000",
-            fold_line(f"SUMMARY:{escape_ical_text(f'《{detail[\"name\"]}》首播')}"),
+            fold_line(f"SUMMARY:{escape_ical_text(summary_text)}"),
             fold_line(f"DESCRIPTION:{escape_ical_text(desc)}"),
             "END:VEVENT"
         ])
@@ -128,42 +132,47 @@ def main():
         except Exception as e:
             print(f"  TMDB fetch error: {e}", file=sys.stderr)
 
-    # ================= 2. 豆瓣雷达补漏 =================
-    print("[douban] 启动豆瓣雷达，扫描待播新剧...", file=sys.stderr)
-    douban_titles = get_douban_pending()
-    db_added_count = 0
-    
-    for db_name in douban_titles:
-        tmdb_id = search_tmdb_by_name(db_name)
-        if not tmdb_id:
-            continue # 豆瓣有，但 TMDB 没收录，抓不到详情，跳过
-            
-        key = f"tmdb:{tmdb_id}"
-        if key in current_entries:
-            continue # 常规扫描已经抓到了，跳过
-            
-        try:
-            detail = fetch_details(tmdb_id)
-            if "中国大陆" not in detail.get("country", ""):
-                continue
+    # ================= 2. 豆瓣雷达补漏 (仅限晚间运行) =================
+    # 🌟 判断当前北京时间是否 >= 18 点
+    now_bj = datetime.now(ZoneInfo("Asia/Shanghai"))
+    if now_bj.hour >= 18:
+        print("[douban] 晚间时段，启动豆瓣雷达，扫描待播新剧...", file=sys.stderr)
+        douban_titles = get_douban_pending()
+        db_added_count = 0
+        
+        for db_name in douban_titles:
+            tmdb_id = search_tmdb_by_name(db_name)
+            if not tmdb_id:
+                continue # 豆瓣有，但 TMDB 没收录，抓不到详情，跳过
                 
-            first_air = detail.get("release_date", "")
-            # 必须 TMDB 里有确切日期，且在时间窗口内
-            if not first_air or first_air < today_str or first_air > date_to_str:
-                continue
+            key = f"tmdb:{tmdb_id}"
+            if key in current_entries:
+                continue # 常规扫描已经抓到了，跳过
                 
-            detail["kind"] = "cn"
-            is_new = not old_notified.get(key) or old_notified.get(key, {}).get("first_air_date") != first_air
-            detail["is_new"] = is_new
-            current_entries[key] = {"first_air_date": first_air, "detail": detail}
-            
-            print(f"  + [豆瓣雷达捕获] {detail['name']} ({first_air})", file=sys.stderr)
-            db_added_count += 1
-            
-        except Exception:
-            continue
+            try:
+                detail = fetch_details(tmdb_id)
+                if "中国大陆" not in detail.get("country", ""):
+                    continue
+                    
+                first_air = detail.get("release_date", "")
+                # 必须 TMDB 里有确切日期，且在时间窗口内
+                if not first_air or first_air < today_str or first_air > date_to_str:
+                    continue
+                    
+                detail["kind"] = "cn"
+                is_new = not old_notified.get(key) or old_notified.get(key, {}).get("first_air_date") != first_air
+                detail["is_new"] = is_new
+                current_entries[key] = {"first_air_date": first_air, "detail": detail}
+                
+                print(f"  + [豆瓣雷达捕获] {detail['name']} ({first_air})", file=sys.stderr)
+                db_added_count += 1
+                
+            except Exception:
+                continue
 
-    print(f"[douban] 扫描完毕，补充了 {db_added_count} 部新剧", file=sys.stderr)
+        print(f"[douban] 扫描完毕，补充了 {db_added_count} 部新剧", file=sys.stderr)
+    else:
+        print("[douban] 当前非晚间时段（<18:00），跳过豆瓣雷达扫描以降低请求频率", file=sys.stderr)
 
     # ================= 3. 保存与推送 =================
     generate_ics(current_entries)
