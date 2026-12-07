@@ -7,14 +7,17 @@ HEADERS = {
 }
 
 def get_douban_pending():
-    """获取豆瓣待播剧列表（仅提取剧名）"""
-    url = "https://movie.douban.com/j/search_subjects?type=tv&tag=待播&sort=recommend&page_limit=50&page_start=0"
+    """获取豆瓣最新更新的待播剧列表"""
+    titles = []
+    # 🌟 修改 1：sort=time 按最新更新时间排序
+    # 🌟 修改 2：page_limit 拉到 100，抓取更多冷门剧
+    url = "https://movie.douban.com/j/search_subjects?type=tv&tag=待播&sort=time&page_limit=100&page_start=0"
+    
     try:
         resp = requests.get(url, headers=HEADERS, timeout=15)
         resp.raise_for_status()
         data = resp.json()
         
-        titles = []
         for item in data.get("subjects", []):
             title = item.get("title")
             if title:
