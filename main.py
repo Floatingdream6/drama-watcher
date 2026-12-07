@@ -50,6 +50,7 @@ def fold_line(line: str) -> str:
         result.append(current_line)
     return "\r\n".join(result)
 
+
 def generate_ics(notified: dict):
     lines = [
         "BEGIN:VCALENDAR",
@@ -65,26 +66,47 @@ def generate_ics(notified: dict):
         detail = data.get("detail")
         if not detail or not detail.get("release_date"):
             continue
-        dt_str = detail["release_date"].replace("-", "")
+            
+        date_str = detail["release_date"].replace("-", "")
         
-        desc = f"📺 平台：{detail.get('platform', '未知')}\n🎭 演员：{', '.join(detail.get('cast', []))}\n📝 简介：{detail.get('summary', '')}"
+        # 🌟 修改：默认设定为北京时间 20:00 首播，时长 2 小时
+        # 如果你知道某部剧是中午 12 点播，可以在数据里单独判断修改
+        start_time = f"{date_str}T200000"
+        end_time = f"{date_str}T220000"
+        
+        # 🌟 美化：使用分块排版，增加空行，让 iOS 日历详情页更清晰
+        summary_text = f"《{detail['name']}》首播"
+        
+        # 使用 \n 分段，escape_ical_text 会自动将其转为 iOS 认识的换行符
+        desc_parts = []
+        desc_parts.append(f"📺 平台：{detail.get('platform', '未知')}")
+        desc_parts.append(f"🎭 演员：{', '.join(detail.get('cast', []))}")
+        desc_parts.append("") # 空行
+        desc_parts.append(f"📝 简介：\n{detail.get('summary', '暂无')}")
+        
+        desc = "\n".join(desc_parts)
         
         lines.extend([
             "BEGIN:VEVENT",
             f"UID:{key}@drama-watcher",
             f"DTSTAMP:{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}",
-            f"DTSTART;VALUE=DATE:{dt_str}",
-            fold_line(f"SUMMARY:{escape_ical_text(detail['name'] + ' 首播')}"),
+            # 🌟 关键修改：改为带有具体时间的格式（指定上海时区）
+            f"DTSTART;TZID=Asia/Shanghai:{start_time}",
+            f"DTEND;TZID=Asia/Shanghai:{end_time}",
+            fold_line(f"SUMMARY:{escape_ical_text(summary_text)}"),
             fold_line(f"DESCRIPTION:{escape_ical_text(desc)}"),
             "END:VEVENT"
         ])
         
     lines.append("END:VCALENDAR")
+    
+    # 写入文件，必须使用 \r\n 换行
     with open(ICS_FILE, "w", encoding="utf-8", newline='') as f:
         f.write("\r\n".join(lines))
 
 
 def main():
+    # ... 下面的 main 逻辑保持完全不变 ...
     with open("config.yaml", "r", encoding="utf-8") as f:
         config = yaml.safe_load(f)
 
@@ -151,6 +173,5 @@ def main():
     else:
         print("[done] 窗口期内没有待播剧", file=sys.stderr)
 
-# 🌟 main.py 在这里就结束了，下面没有别的代码了
 if __name__ == "__main__":
     main()
