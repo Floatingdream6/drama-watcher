@@ -2,7 +2,7 @@ import json
 import os
 import sys
 from datetime import date, datetime, timedelta, timezone
-from zoneinfo import ZoneInfo  # 🌟 新增：用于判断北京时间
+from zoneinfo import ZoneInfo
 
 import yaml
 
@@ -46,17 +46,19 @@ def fold_line(line: str) -> str:
     if current_line: result.append(current_line)
     return "\r\n".join(result)
 
-def generate_ics(notified: dict):
+def generate_ics(notified: dict, old_notified: dict):
     lines = [
         "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Drama Watcher//CN",
         "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "X-WR-CALNAME:新剧定档追踪",
         "X-WR-TIMEZONE:Asia/Shanghai"
     ]
     
+    # 🌟 1. 生成当前要保留的事件
     for key, data in notified.items():
         detail = data.get("detail")
         if not detail or not detail.get("release_date"): continue
         date_str = detail["release_date"].replace("-", "")
+        source_url = detail.get("source_url", "")
         
         desc_parts = [
             f"📺 平台：{detail.get('platform', '未知')}",
@@ -64,33 +66,61 @@ def generate_ics(notified: dict):
             "",
             f"📝 简介：\n{detail.get('summary', '暂无')}"
         ]
+        # 🌟 在简介末尾加上链接
+        if source_url:
+            desc_parts.append(f"\n🔗 详情链接：{source_url}")
+            
         desc = "\n".join(desc_parts)
-        
-        # 优化了引号的嵌套，避免语法错误
         summary_text = f"《{detail['name']}》首播"
         
-        lines.extend([
-            "BEGIN:VEVENT", f"UID:{key}@drama-watcher",
+        event_lines = [
+            "BEGIN:VEVENT", 
+            f"UID:{key}@drama-watcher",
             f"DTSTAMP:{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}",
+            "SEQUENCE:0",
             f"DTSTART;TZID=Asia/Shanghai:{date_str}T200000",
             f"DTEND;TZID=Asia/Shanghai:{date_str}T220000",
             fold_line(f"SUMMARY:{escape_ical_text(summary_text)}"),
-            fold_line(f"DESCRIPTION:{escape_ical_text(desc)}"),
-            "END:VEVENT"
-        ])
+            fold_line(f"DESCRIPTION:{escape_ical_text(desc)}")
+        ]
+        # 🌟 添加原生的 URL 属性
+        if source_url:
+            event_lines.append(fold_line(f"URL:{source_url}"))
+            
+        event_lines.append("END:VEVENT")
+        lines.extend(event_lines)
+
+    # 🌟 2. 找出已开播/被剔除的旧剧，发送 CANCEL 信号让 iOS 自动删除
+    for key, data in old_notified.items():
+        if key not in notified:
+            detail = data.get("detail")
+            if not detail or not detail.get("release_date"): continue
+            date_str = detail["release_date"].replace("-", "")
+            summary_text = f"《{detail['name']}》首播"
+            
+            lines.extend([
+                "BEGIN:VEVENT", 
+                f"UID:{key}@drama-watcher",
+                f"DTSTAMP:{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}",
+                "SEQUENCE:1",        # 递增版本号
+                "STATUS:CANCELLED",  # 告诉 iOS 这个事件取消了
+                f"DTSTART;TZID=Asia/Shanghai:{date_str}T200000",
+                f"DTEND;TZID=Asia/Shanghai:{date_str}T220000",
+                fold_line(f"SUMMARY:{escape_ical_text(summary_text)}"),
+                "END:VEVENT"
+            ])
+            
     lines.append("END:VCALENDAR")
     with open(ICS_FILE, "w", encoding="utf-8", newline='') as f:
         f.write("\r\n".join(lines))
 
 def search_tmdb_by_name(name):
-    """用豆瓣抓到的剧名去 TMDB 搜索 ID，加入匹配防呆机制"""
     try:
         data = _get("/search/tv", {"query": name, "language": "zh-CN"})
         results = data.get("results", [])
-        for first in results[:3]: # 只查前3个结果防误判
+        for first in results[:3]:
             tmdb_name = first.get("name", "")
             original_name = first.get("original_name", "")
-            # 如果名字完全一样，或者包含了我们要找的名字，就认为是同一部
             if name == tmdb_name or name == original_name or name in tmdb_name:
                 return first.get("id")
     except Exception:
@@ -132,50 +162,38 @@ def main():
         except Exception as e:
             print(f"  TMDB fetch error: {e}", file=sys.stderr)
 
-    # ================= 2. 豆瓣雷达补漏 (仅限晚间运行) =================
-    # 🌟 判断当前北京时间是否 >= 18 点
+    # ================= 2. 豆瓣雷达补漏 =================
     now_bj = datetime.now(ZoneInfo("Asia/Shanghai"))
     if now_bj.hour >= 18:
-        print("[douban] 晚间时段，启动豆瓣雷达，扫描待播新剧...", file=sys.stderr)
+        print("[douban] 晚间时段，启动豆瓣雷达...", file=sys.stderr)
         douban_titles = get_douban_pending()
-        db_added_count = 0
-        
         for db_name in douban_titles:
             tmdb_id = search_tmdb_by_name(db_name)
-            if not tmdb_id:
-                continue # 豆瓣有，但 TMDB 没收录，抓不到详情，跳过
+            if not tmdb_id: continue
                 
             key = f"tmdb:{tmdb_id}"
-            if key in current_entries:
-                continue # 常规扫描已经抓到了，跳过
+            if key in current_entries: continue
                 
             try:
                 detail = fetch_details(tmdb_id)
-                if "中国大陆" not in detail.get("country", ""):
-                    continue
+                if "中国大陆" not in detail.get("country", ""): continue
                     
                 first_air = detail.get("release_date", "")
-                # 必须 TMDB 里有确切日期，且在时间窗口内
-                if not first_air or first_air < today_str or first_air > date_to_str:
-                    continue
+                if not first_air or first_air < today_str or first_air > date_to_str: continue
                     
                 detail["kind"] = "cn"
                 is_new = not old_notified.get(key) or old_notified.get(key, {}).get("first_air_date") != first_air
                 detail["is_new"] = is_new
                 current_entries[key] = {"first_air_date": first_air, "detail": detail}
-                
-                print(f"  + [豆瓣雷达捕获] {detail['name']} ({first_air})", file=sys.stderr)
-                db_added_count += 1
-                
             except Exception:
                 continue
-
-        print(f"[douban] 扫描完毕，补充了 {db_added_count} 部新剧", file=sys.stderr)
     else:
-        print("[douban] 当前非晚间时段（<18:00），跳过豆瓣雷达扫描以降低请求频率", file=sys.stderr)
+        print("[douban] 非晚间时段，跳过豆瓣雷达扫描", file=sys.stderr)
 
     # ================= 3. 保存与推送 =================
-    generate_ics(current_entries)
+    # 🌟 将 old_notified 传给生成器，用于清理旧事件
+    generate_ics(current_entries, old_notified)
+    
     save_state({"_initialized": True, "notified": current_entries})
 
     if current_entries:
