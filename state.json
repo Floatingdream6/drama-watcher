@@ -18,7 +18,7 @@
         "platform": "暂无数据",
         "country": "韩国",
         "kind": "kr",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:341962": {
@@ -37,7 +37,7 @@
         "platform": "Vigloo",
         "country": "韩国",
         "kind": "kr",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:340019": {
@@ -56,7 +56,7 @@
         "platform": "Lezhin Snack",
         "country": "韩国",
         "kind": "kr",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:256726": {
@@ -80,7 +80,7 @@
         "platform": "Netflix",
         "country": "韩国",
         "kind": "kr",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:322884": {
@@ -101,7 +101,7 @@
         "platform": "暂无数据",
         "country": "韩国",
         "kind": "kr",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:338742": {
@@ -123,7 +123,7 @@
         "platform": "Lezhin Snack",
         "country": "韩国",
         "kind": "kr",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:344555": {
@@ -139,37 +139,37 @@
         "platform": "ENA",
         "country": "韩国",
         "kind": "kr",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:302986": {
       "first_air_date": "2026-12-25",
       "detail": {
         "tmdb_id": 302986,
-        "name": "On Your Ground",
+        "name": "重返你的球场",
         "release_date": "2026-12-25",
         "cast": [
-          "Han Hyo-joo",
-          "Gong Myoung",
-          "Kim Shin-rock",
-          "Sung Joon",
-          "Yoo Ji-hoon",
-          "Jeon So-young",
-          "Cheon Ju-an",
-          "Jung Soon-won",
-          "Cho Han-chul",
-          "Hong Woo-jin",
-          "Lee Je-yeon",
-          "Oh Kyung-joo",
-          "Oh Yu-jin"
+          "韩孝周",
+          "孔明",
+          "金信禄",
+          "方成俊",
+          "刘志勋",
+          "全昭映",
+          "천주안",
+          "郑舜元",
+          "赵汉哲",
+          "洪宇禛",
+          "李济延",
+          "吴庆柱",
+          "吴裕珍"
         ],
-        "summary": "A once-promising pitcher stuck in rehab finds a chance to return to the game when he meets a sharp, free-spirited agent who used to be a lawyer, and their unlikely partnership slowly sparks both healing and romance.",
-        "poster_url": "https://image.tmdb.org/t/p/w500/fgt2LKUboVHC5f6lTrjneI3yciv.jpg",
+        "summary": "本剧讲述因一次挫折而停下脚步的棒球选手，在遇见律师出身的经纪人后，重新开启回归赛场旅程的故事。",
+        "poster_url": "https://image.tmdb.org/t/p/w500/bpB6Mui3NGdbWBRryQJDwxU5mXz.jpg",
         "source_url": "https://www.themoviedb.org/tv/302986?language=zh-CN",
         "platform": "MBC",
         "country": "韩国",
         "kind": "kr",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:344317": {
@@ -185,7 +185,7 @@
         "platform": "Netflix",
         "country": "韩国",
         "kind": "kr",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:338603": {
@@ -206,7 +206,7 @@
         "platform": "wavve",
         "country": "韩国",
         "kind": "kr",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:314941": {
@@ -228,7 +228,7 @@
         "platform": "tvN",
         "country": "韩国",
         "kind": "kr",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:248334": {
@@ -250,7 +250,7 @@
         "platform": "Disney+",
         "country": "韩国",
         "kind": "kr",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:344702": {
@@ -269,7 +269,7 @@
         "platform": "爱奇艺",
         "country": "中国大陆",
         "kind": "cn",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:310818": {
@@ -285,12 +285,12 @@
           "Li Kang"
         ],
         "summary": "前世，勋贵之女云初下嫁寒门，为夫君筹谋、为夫家遮风挡雨，却换来背叛毒杀与满门血祭。她发誓，若有来生，必让背叛者尝尽百倍之苦。她拼尽全力挣脱无限命运循环，重生归来，以温婉为刃、冷意为盾，步步为营，暗中搅动朝局风云。她要让欺她之人血债血偿，也要在这乱世之中，为自己而活。",
-        "poster_url": "https://image.tmdb.org/t/p/w500/zSJpcFZIdoASVVYJxPyLOWp7kUh.jpg",
+        "poster_url": "https://image.tmdb.org/t/p/w500/c3vQmkd9ZI2zunuZVwTau82Qtxs.jpg",
         "source_url": "https://www.themoviedb.org/tv/310818?language=zh-CN",
         "platform": "爱奇艺",
         "country": "中国大陆",
         "kind": "cn",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:319022": {
@@ -312,7 +312,7 @@
         "platform": "GagaOOLala",
         "country": "中国大陆",
         "kind": "cn",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:284200": {
@@ -323,7 +323,9 @@
         "release_date": "2026-12-16",
         "cast": [
           "张淼怡",
-          "常华森"
+          "常华森",
+          "苏棋",
+          "马昕墨"
         ],
         "summary": "市井民间，奇诡异现。人妖神鬼通世故，花木鸟兽皆有灵。人有妖性，妖生人心。东方怪谈经典再现，一卷《聊斋》，断阴阳善恶，绘世间百态。",
         "poster_url": "https://image.tmdb.org/t/p/w500/xa7hEJZnivH7MQlP5ytC9KkTttO.jpg",
@@ -331,7 +333,7 @@
         "platform": "腾讯视频",
         "country": "中国大陆",
         "kind": "cn",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:297921": {
@@ -349,7 +351,7 @@
         "platform": "腾讯视频",
         "country": "中国大陆",
         "kind": "cn",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:336620": {
@@ -367,7 +369,7 @@
         "platform": "bilibili",
         "country": "中国大陆",
         "kind": "cn",
-        "is_new": true
+        "is_new": false
       }
     }
   }

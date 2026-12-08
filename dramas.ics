@@ -7,7 +7,7 @@ X-WR-CALNAME:新剧定档追踪
 X-WR-TIMEZONE:Asia/Shanghai
 BEGIN:VEVENT
 UID:tmdb:344812@drama-watcher
-DTSTAMP:20261208T121814Z
+DTSTAMP:20261208T235926Z
 SEQUENCE:0
 DTSTART;TZID=Asia/Shanghai:20261208T200000
 DTEND;TZID=Asia/Shanghai:20261208T220000
@@ -29,7 +29,7 @@ URL:https://www.themoviedb.org/tv/344812?language=zh-CN
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:341962@drama-watcher
-DTSTAMP:20261208T121814Z
+DTSTAMP:20261208T235926Z
 SEQUENCE:0
 DTSTART;TZID=Asia/Shanghai:20261208T200000
 DTEND;TZID=Asia/Shanghai:20261208T220000
@@ -50,7 +50,7 @@ URL:https://www.themoviedb.org/tv/341962?language=zh-CN
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:340019@drama-watcher
-DTSTAMP:20261208T121814Z
+DTSTAMP:20261208T235926Z
 SEQUENCE:0
 DTSTART;TZID=Asia/Shanghai:20261210T200000
 DTEND;TZID=Asia/Shanghai:20261210T220000
@@ -66,7 +66,7 @@ URL:https://www.themoviedb.org/tv/340019?language=zh-CN
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:256726@drama-watcher
-DTSTAMP:20261208T121814Z
+DTSTAMP:20261208T235926Z
 SEQUENCE:0
 DTSTART;TZID=Asia/Shanghai:20261211T200000
 DTEND;TZID=Asia/Shanghai:20261211T220000
@@ -82,7 +82,7 @@ URL:https://www.themoviedb.org/tv/256726?language=zh-CN
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:322884@drama-watcher
-DTSTAMP:20261208T121814Z
+DTSTAMP:20261208T235926Z
 SEQUENCE:0
 DTSTART;TZID=Asia/Shanghai:20261212T200000
 DTEND;TZID=Asia/Shanghai:20261212T220000
@@ -99,7 +99,7 @@ URL:https://www.themoviedb.org/tv/322884?language=zh-CN
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:338742@drama-watcher
-DTSTAMP:20261208T121814Z
+DTSTAMP:20261208T235926Z
 SEQUENCE:0
 DTSTART;TZID=Asia/Shanghai:20261217T200000
 DTEND;TZID=Asia/Shanghai:20261217T220000
@@ -129,7 +129,7 @@ URL:https://www.themoviedb.org/tv/338742?language=zh-CN
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:344555@drama-watcher
-DTSTAMP:20261208T121814Z
+DTSTAMP:20261208T235926Z
 SEQUENCE:0
 DTSTART;TZID=Asia/Shanghai:20261218T200000
 DTEND;TZID=Asia/Shanghai:20261218T220000
@@ -143,24 +143,23 @@ URL:https://www.themoviedb.org/tv/344555?language=zh-CN
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:302986@drama-watcher
-DTSTAMP:20261208T121814Z
+DTSTAMP:20261208T235926Z
 SEQUENCE:0
 DTSTART;TZID=Asia/Shanghai:20261225T200000
 DTEND;TZID=Asia/Shanghai:20261225T220000
-SUMMARY:[韩剧] On Your Ground 首播
+SUMMARY:[韩剧] 重返你的球场 首播
 DESCRIPTION:🏷️ 类型：韩剧（韩国）\n📺 平台：MBC\n🎭 
- 演员：Han Hyo-joo\, Gong Myoung\, Kim Shin-rock\, Sung Joon\, Yoo Ji-h
- oon\, Jeon So-young\, Cheon Ju-an\, Jung Soon-won\, Cho Han-chul\, Hong W
- oo-jin\, Lee Je-yeon\, Oh Kyung-joo\, Oh Yu-jin\n\n📝 简介：\nA once
- -promising pitcher stuck in rehab finds a chance to return to the game wh
- en he meets a sharp\, free-spirited agent who used to be a lawyer\, and t
- heir unlikely partnership slowly sparks both healing and romance.\n\n🔗
-  详情链接：https://www.themoviedb.org/tv/302986?language=zh-CN
+ 演员：韩孝周\, 孔明\, 金信禄\, 方成俊\, 刘志勋\, 全昭
+ 映\, 천주안\, 郑舜元\, 赵汉哲\, 洪宇禛\, 李济延\, 吴庆
+ 柱\, 吴裕珍\n\n📝 简介：\n本剧讲述因一次挫折而停下
+ 脚步的棒球选手，在遇见律师出身的经纪人后，重新开
+ 启回归赛场旅程的故事。\n\n🔗 详情链接：https://www.them
+ oviedb.org/tv/302986?language=zh-CN
 URL:https://www.themoviedb.org/tv/302986?language=zh-CN
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:344317@drama-watcher
-DTSTAMP:20261208T121814Z
+DTSTAMP:20261208T235926Z
 SEQUENCE:0
 DTSTART;TZID=Asia/Shanghai:20261229T200000
 DTEND;TZID=Asia/Shanghai:20261229T220000
@@ -174,7 +173,7 @@ URL:https://www.themoviedb.org/tv/344317?language=zh-CN
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:338603@drama-watcher
-DTSTAMP:20261208T121814Z
+DTSTAMP:20261208T235926Z
 SEQUENCE:0
 DTSTART;TZID=Asia/Shanghai:20261231T200000
 DTEND;TZID=Asia/Shanghai:20261231T220000
@@ -187,7 +186,7 @@ URL:https://www.themoviedb.org/tv/338603?language=zh-CN
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:314941@drama-watcher
-DTSTAMP:20261208T121814Z
+DTSTAMP:20261208T235926Z
 SEQUENCE:0
 DTSTART;TZID=Asia/Shanghai:20270104T200000
 DTEND;TZID=Asia/Shanghai:20270104T220000
@@ -202,7 +201,7 @@ URL:https://www.themoviedb.org/tv/314941?language=zh-CN
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:248334@drama-watcher
-DTSTAMP:20261208T121814Z
+DTSTAMP:20261208T235926Z
 SEQUENCE:0
 DTSTART;TZID=Asia/Shanghai:20270106T200000
 DTEND;TZID=Asia/Shanghai:20270106T220000
@@ -217,7 +216,7 @@ URL:https://www.themoviedb.org/tv/248334?language=zh-CN
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:344702@drama-watcher
-DTSTAMP:20261208T121814Z
+DTSTAMP:20261208T235926Z
 SEQUENCE:0
 DTSTART;TZID=Asia/Shanghai:20261209T200000
 DTEND;TZID=Asia/Shanghai:20261209T220000
@@ -232,7 +231,7 @@ URL:https://www.themoviedb.org/tv/344702?language=zh-CN
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:310818@drama-watcher
-DTSTAMP:20261208T121814Z
+DTSTAMP:20261208T235926Z
 SEQUENCE:0
 DTSTART;TZID=Asia/Shanghai:20261209T200000
 DTEND;TZID=Asia/Shanghai:20261209T220000
@@ -250,7 +249,7 @@ URL:https://www.themoviedb.org/tv/310818?language=zh-CN
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:319022@drama-watcher
-DTSTAMP:20261208T121814Z
+DTSTAMP:20261208T235926Z
 SEQUENCE:0
 DTSTART;TZID=Asia/Shanghai:20261210T200000
 DTEND;TZID=Asia/Shanghai:20261210T220000
@@ -268,22 +267,22 @@ URL:https://www.themoviedb.org/tv/319022?language=zh-CN
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:284200@drama-watcher
-DTSTAMP:20261208T121814Z
+DTSTAMP:20261208T235926Z
 SEQUENCE:0
 DTSTART;TZID=Asia/Shanghai:20261216T200000
 DTEND;TZID=Asia/Shanghai:20261216T220000
 SUMMARY:[国产剧] 新聊斋 首播
 DESCRIPTION:🏷️ 类型：国产剧（中国大陆）\n📺 平台：
- 腾讯视频\n🎭 演员：张淼怡\, 常华森\n\n📝 简介：\n市
- 井民间，奇诡异现。人妖神鬼通世故，花木鸟兽皆有灵
- 。人有妖性，妖生人心。东方怪谈经典再现，一卷《聊
- 斋》，断阴阳善恶，绘世间百态。\n\n🔗 详情链接：http
- s://www.themoviedb.org/tv/284200?language=zh-CN
+ 腾讯视频\n🎭 演员：张淼怡\, 常华森\, 苏棋\, 马昕墨\n\
+ n📝 简介：\n市井民间，奇诡异现。人妖神鬼通世故，
+ 花木鸟兽皆有灵。人有妖性，妖生人心。东方怪谈经典
+ 再现，一卷《聊斋》，断阴阳善恶，绘世间百态。\n\n
+ 🔗 详情链接：https://www.themoviedb.org/tv/284200?language=zh-CN
 URL:https://www.themoviedb.org/tv/284200?language=zh-CN
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:297921@drama-watcher
-DTSTAMP:20261208T121814Z
+DTSTAMP:20261208T235926Z
 SEQUENCE:0
 DTSTART;TZID=Asia/Shanghai:20261217T200000
 DTEND;TZID=Asia/Shanghai:20261217T220000
@@ -300,7 +299,7 @@ URL:https://www.themoviedb.org/tv/297921?language=zh-CN
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:336620@drama-watcher
-DTSTAMP:20261208T121814Z
+DTSTAMP:20261208T235926Z
 SEQUENCE:0
 DTSTART;TZID=Asia/Shanghai:20261230T200000
 DTEND;TZID=Asia/Shanghai:20261230T220000
