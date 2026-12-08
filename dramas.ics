@@ -7,233 +7,313 @@ X-WR-CALNAME:新剧定档追踪
 X-WR-TIMEZONE:Asia/Shanghai
 BEGIN:VEVENT
 UID:tmdb:344812@drama-watcher
-DTSTAMP:20261208T025346Z
+DTSTAMP:20261208T121814Z
+SEQUENCE:0
 DTSTART;TZID=Asia/Shanghai:20261208T200000
 DTEND;TZID=Asia/Shanghai:20261208T220000
-SUMMARY:《我们的小秘密》首播
-DESCRIPTION:📺 平台：暂无数据\n🎭 演员：权书俊\, 김미
- 카엘\, 韩江宇\n\n📝 简介：\n在职场上，他们是完美的
- 上司与得力的下属；但下班后，两人却是比任何人都亲
- 密的恋人。冷静且讲究原则的组长道允，与开朗又有些
- 油滑的组员俊瑞，正在公司里谈着一场无人知晓的秘密
- 恋爱。在公司里必须假装互不熟识，可看到对方与其他
- 同事有说有笑的样子，心里又会莫名在意。越是努力想
- 隐藏，破绽和笨拙的举动就越多，微小的误会与嫉妒也
- 随之越积越深。从恋爱初期的心动、吃醋，到因熟悉而
- 产生的委屈。这是一个发生在小公司里，两个男人之间
- 既甜蜜又轻松愉快的秘密恋爱故事。
+SUMMARY:[韩剧] 我们的小秘密 首播
+DESCRIPTION:🏷️ 类型：韩剧（韩国）\n📺 平台：暂无数
+ 据\n🎭 演员：权书俊\, 김미카엘\, 韩江宇\n\n📝 简介：
+ \n在职场上，他们是完美的上司与得力的下属；但下班
+ 后，两人却是比任何人都亲密的恋人。冷静且讲究原则
+ 的组长道允，与开朗又有些油滑的组员俊瑞，正在公司
+ 里谈着一场无人知晓的秘密恋爱。在公司里必须假装互
+ 不熟识，可看到对方与其他同事有说有笑的样子，心里
+ 又会莫名在意。越是努力想隐藏，破绽和笨拙的举动就
+ 越多，微小的误会与嫉妒也随之越积越深。从恋爱初期
+ 的心动、吃醋，到因熟悉而产生的委屈。这是一个发生
+ 在小公司里，两个男人之间既甜蜜又轻松愉快的秘密恋
+ 爱故事。\n\n🔗 详情链接：https://www.themoviedb.org/tv/344812?
+ language=zh-CN
+URL:https://www.themoviedb.org/tv/344812?language=zh-CN
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:341962@drama-watcher
-DTSTAMP:20261208T025346Z
+DTSTAMP:20261208T121814Z
+SEQUENCE:0
 DTSTART;TZID=Asia/Shanghai:20261208T200000
 DTEND;TZID=Asia/Shanghai:20261208T220000
-SUMMARY:《驯服我，让我做你唯一的女主角》首播
-DESCRIPTION:📺 平台：Vigloo\n🎭 演员：安正勋\, 徐妍雨\n\n
- 📝 简介：\n国文系教授兼畅销书作家郑烈，创作小说的
- 铁则是将基于真实经历获得的真实感融入小说之中。为
- 了撰写这次的新作《坏恋爱的法则》，他正在等待能够
- 成为自己小说女主角的人。国文系学生雅莉正为偿还母
- 亲欠下的高利贷而苦苦挣扎。一直只寻找高薪兼职的她
- ，偶然间获得了一个赚取巨额报酬的机会。那就是成为
- 教授隐秘的缪斯，共同完成这本小说。以契约关系开始
- 的两人之间的角色扮演，不知不觉间渗透了感情并萌生
- 了欲望，最终朝着危险的禁忌之恋疾驰而去。
+SUMMARY:[韩剧] 驯服我，让我做你唯一的女主角 首播
+DESCRIPTION:🏷️ 类型：韩剧（韩国）\n📺 平台：Vigloo\n
+ 🎭 演员：安正勋\, 徐妍雨\n\n📝 简介：\n国文系教授兼
+ 畅销书作家郑烈，创作小说的铁则是将基于真实经历获
+ 得的真实感融入小说之中。为了撰写这次的新作《坏恋
+ 爱的法则》，他正在等待能够成为自己小说女主角的人
+ 。国文系学生雅莉正为偿还母亲欠下的高利贷而苦苦挣
+ 扎。一直只寻找高薪兼职的她，偶然间获得了一个赚取
+ 巨额报酬的机会。那就是成为教授隐秘的缪斯，共同完
+ 成这本小说。以契约关系开始的两人之间的角色扮演，
+ 不知不觉间渗透了感情并萌生了欲望，最终朝着危险的
+ 禁忌之恋疾驰而去。\n\n🔗 详情链接：https://www.themoviedb
+ .org/tv/341962?language=zh-CN
+URL:https://www.themoviedb.org/tv/341962?language=zh-CN
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:340019@drama-watcher
-DTSTAMP:20261208T025346Z
+DTSTAMP:20261208T121814Z
+SEQUENCE:0
 DTSTART;TZID=Asia/Shanghai:20261210T200000
 DTEND;TZID=Asia/Shanghai:20261210T220000
-SUMMARY:《沉睡的公主和做梦的恶魔》首播
-DESCRIPTION:📺 平台：Lezhin Snack\n🎭 演员：姜珉熙\, 赵允\n
- \n📝 简介：\n讲述了照顾着陷入昏迷的女友并以此度日
- 的宇敏，在看到夜空中划过的彗星后许下了“想要重新
- 去爱”的愿望，随后与宣称能帮他实现愿望而现身的恶
- 魔哈娜相遇后展开的故事。
+SUMMARY:[韩剧] 沉睡的公主和做梦的恶魔 首播
+DESCRIPTION:🏷️ 类型：韩剧（韩国）\n📺 平台：Lezhin Snac
+ k\n🎭 演员：姜珉熙\, 赵允\n\n📝 简介：\n讲述了照顾着
+ 陷入昏迷的女友并以此度日的宇敏，在看到夜空中划过
+ 的彗星后许下了“想要重新去爱”的愿望，随后与宣称
+ 能帮他实现愿望而现身的恶魔哈娜相遇后展开的故事。\
+ n\n🔗 详情链接：https://www.themoviedb.org/tv/340019?language=zh-C
+ N
+URL:https://www.themoviedb.org/tv/340019?language=zh-CN
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:256726@drama-watcher
-DTSTAMP:20261208T025346Z
+DTSTAMP:20261208T121814Z
+SEQUENCE:0
 DTSTART;TZID=Asia/Shanghai:20261211T200000
 DTEND;TZID=Asia/Shanghai:20261211T220000
-SUMMARY:《梦响年代》首播
-DESCRIPTION:📺 平台：Netflix\n🎭 演员：宋慧乔\, 孔刘\, 金
- 雪炫\, 车胜元\, 李荷妮\, 罗文姬\, 김정우\n\n📝 简介：\
- n《梦响年代》以 20 世纪 60 至 80 年代那个肆无忌惮又冷
- 酷无情的韩国娱乐圈为背景，刻画了一群几乎一无所有
- 的人如何孤注一掷，为实现功成名就的梦想而不懈追逐
- 。
+SUMMARY:[韩剧] 梦响年代 首播
+DESCRIPTION:🏷️ 类型：韩剧（韩国）\n📺 平台：Netflix\n
+ 🎭 演员：宋慧乔\, 孔刘\, 金雪炫\, 车胜元\, 李荷妮\, 
+ 罗文姬\, 김정우\n\n📝 简介：\n《梦响年代》以 20 世纪 
+ 60 至 80 年代那个肆无忌惮又冷酷无情的韩国娱乐圈为背
+ 景，刻画了一群几乎一无所有的人如何孤注一掷，为实
+ 现功成名就的梦想而不懈追逐。\n\n🔗 详情链接：https:/
+ /www.themoviedb.org/tv/256726?language=zh-CN
+URL:https://www.themoviedb.org/tv/256726?language=zh-CN
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:322884@drama-watcher
-DTSTAMP:20261208T025346Z
+DTSTAMP:20261208T121814Z
+SEQUENCE:0
 DTSTART;TZID=Asia/Shanghai:20261212T200000
 DTEND;TZID=Asia/Shanghai:20261212T220000
-SUMMARY:《老板，禁止办公室恋爱》首播
-DESCRIPTION:📺 平台：暂无数据\n🎭 演员：尹智贤\, 池允
- 宰\, 郭建熙\, 林政奎\n\n📝 简介：\n各自经营着自己事
- 业的四位老板聚集在了一间共享办公室里，要想在一起
- 工作，他们必须遵守一条规则。这四位老板的工作方式
- 和表达情感的方式都截然不同，他们究竟能否将“禁止
- 办公室恋情”这一规则坚守到最后呢？
+SUMMARY:[韩剧] 老板，禁止办公室恋爱 首播
+DESCRIPTION:🏷️ 类型：韩剧（韩国）\n📺 平台：暂无数
+ 据\n🎭 演员：尹智贤\, 池允宰\, 郭建熙\, 林政奎\n\n📝 
+ 简介：\n各自经营着自己事业的四位老板聚集在了一间
+ 共享办公室里，要想在一起工作，他们必须遵守一条规
+ 则。这四位老板的工作方式和表达情感的方式都截然不
+ 同，他们究竟能否将“禁止办公室恋情”这一规则坚守
+ 到最后呢？\n\n🔗 详情链接：https://www.themoviedb.org/tv/3228
+ 84?language=zh-CN
+URL:https://www.themoviedb.org/tv/322884?language=zh-CN
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:338742@drama-watcher
-DTSTAMP:20261208T025346Z
+DTSTAMP:20261208T121814Z
+SEQUENCE:0
 DTSTART;TZID=Asia/Shanghai:20261217T200000
 DTEND;TZID=Asia/Shanghai:20261217T220000
-SUMMARY:《边缘人变成万人迷》首播
-DESCRIPTION:📺 平台：Lezhin Snack\n🎭 演员：李泰彬\, 李佳
- 恩\, 殷善宇\, 咸宰铉\, 金润荷\n\n📝 简介：\n黑暗化作
- 利刃，将现实撕裂。而这场恶梦，唯独被一个少年所见
- 。高二学生李勋身陷这一绝境。他住在半地下室，家境
- 贫寒，每晚都被母亲死去的恶梦所折磨。然而，问题在
- 于这并不仅仅是梦。教室、洗手间、走廊——即便在清
- 醒的现实中，“黑暗的化身”也会显现，并在他的身上
- 留下伤口。可没有一个人相信他。在学校，他遭受着不
- 良学生的暴力；在家里，他面对着催缴欠款的逼迫。世
- 界早已将他推向悬崖边缘。就在这时，三个人闯入了他
- 的生活。与他住在同一栋楼的拳击特长生郑夏琳。性格
- 刚强、只会直面一往无前的她，第一次遇到了“想要去
- 守护的男人”。看似吊儿郎当却是全校第一的郑秀林。
- 这个表里不一的少年将勋的半地下室当作了自己的“秘
- 密基地”，自然而然地守护在勋的身旁。还有全国名列
- 前茅的模范生金在勋。他虽然计较且冷酷，却在不知不
- 觉间无法再对勋视而不见。但是，黑暗正变得越来越清
- 晰，勋的伤口也变得越来越深。这绝不是一个单纯的校
- 园暴力故事。这是一个关于
+SUMMARY:[韩剧] 边缘人变成万人迷 首播
+DESCRIPTION:🏷️ 类型：韩剧（韩国）\n📺 平台：Lezhin Snac
+ k\n🎭 演员：李泰彬\, 李佳恩\, 殷善宇\, 咸宰铉\, 金润
+ 荷\n\n📝 简介：\n黑暗化作利刃，将现实撕裂。而这场
+ 恶梦，唯独被一个少年所见。高二学生李勋身陷这一绝
+ 境。他住在半地下室，家境贫寒，每晚都被母亲死去的
+ 恶梦所折磨。然而，问题在于这并不仅仅是梦。教室、
+ 洗手间、走廊——即便在清醒的现实中，“黑暗的化身
+ ”也会显现，并在他的身上留下伤口。可没有一个人相
+ 信他。在学校，他遭受着不良学生的暴力；在家里，他
+ 面对着催缴欠款的逼迫。世界早已将他推向悬崖边缘。
+ 就在这时，三个人闯入了他的生活。与他住在同一栋楼
+ 的拳击特长生郑夏琳。性格刚强、只会直面一往无前的
+ 她，第一次遇到了“想要去守护的男人”。看似吊儿郎
+ 当却是全校第一的郑秀林。这个表里不一的少年将勋的
+ 半地下室当作了自己的“秘密基地”，自然而然地守护
+ 在勋的身旁。还有全国名列前茅的模范生金在勋。他虽
+ 然计较且冷酷，却在不知不觉间无法再对勋视而不见。
+ 但是，黑暗正变得越来越清晰，勋的伤口也变得越来越
+ 深。这绝不是一个单纯的校园暴力故事。这是一个关于\
+ n\n🔗 详情链接：https://www.themoviedb.org/tv/338742?language=zh-C
+ N
+URL:https://www.themoviedb.org/tv/338742?language=zh-CN
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:344555@drama-watcher
-DTSTAMP:20261208T025346Z
+DTSTAMP:20261208T121814Z
+SEQUENCE:0
 DTSTART;TZID=Asia/Shanghai:20261218T200000
 DTEND;TZID=Asia/Shanghai:20261218T220000
-SUMMARY:《Who Knew a Card Could Do This?》首播
-DESCRIPTION:📺 平台：ENA\n🎭 演员：\n\n📝 简介：\nAn unpred
- ictable board game real variety show featuring the instinct-driven Pani B
- ottle and the logic-driven Gwedo with new guests every episode!
+SUMMARY:[韩剧] Who Knew a Card Could Do This? 首播
+DESCRIPTION:🏷️ 类型：韩剧（韩国）\n📺 平台：ENA\n🎭 
+ 演员：\n\n📝 简介：\nAn unpredictable board game real variety sho
+ w featuring the instinct-driven Pani Bottle and the logic-driven Gwedo wi
+ th new guests every episode!\n\n🔗 详情链接：https://www.themovied
+ b.org/tv/344555?language=zh-CN
+URL:https://www.themoviedb.org/tv/344555?language=zh-CN
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:302986@drama-watcher
-DTSTAMP:20261208T025346Z
+DTSTAMP:20261208T121814Z
+SEQUENCE:0
 DTSTART;TZID=Asia/Shanghai:20261225T200000
 DTEND;TZID=Asia/Shanghai:20261225T220000
-SUMMARY:《On Your Ground》首播
-DESCRIPTION:📺 平台：MBC\n🎭 演员：Han Hyo-joo\, Gong Myoung\, K
- im Shin-rock\, Sung Joon\, Yoo Ji-hoon\, Jeon So-young\, Cheon Ju-an\, Ju
- ng Soon-won\, Cho Han-chul\, Hong Woo-jin\, Lee Je-yeon\, Oh Kyung-joo\, 
- Oh Yu-jin\n\n📝 简介：\nA once-promising pitcher stuck in rehab find
- s a chance to return to the game when he meets a sharp\, free-spirited ag
- ent who used to be a lawyer\, and their unlikely partnership slowly spark
- s both healing and romance.
+SUMMARY:[韩剧] On Your Ground 首播
+DESCRIPTION:🏷️ 类型：韩剧（韩国）\n📺 平台：MBC\n🎭 
+ 演员：Han Hyo-joo\, Gong Myoung\, Kim Shin-rock\, Sung Joon\, Yoo Ji-h
+ oon\, Jeon So-young\, Cheon Ju-an\, Jung Soon-won\, Cho Han-chul\, Hong W
+ oo-jin\, Lee Je-yeon\, Oh Kyung-joo\, Oh Yu-jin\n\n📝 简介：\nA once
+ -promising pitcher stuck in rehab finds a chance to return to the game wh
+ en he meets a sharp\, free-spirited agent who used to be a lawyer\, and t
+ heir unlikely partnership slowly sparks both healing and romance.\n\n🔗
+  详情链接：https://www.themoviedb.org/tv/302986?language=zh-CN
+URL:https://www.themoviedb.org/tv/302986?language=zh-CN
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:344317@drama-watcher
-DTSTAMP:20261208T025346Z
+DTSTAMP:20261208T121814Z
+SEQUENCE:0
 DTSTART;TZID=Asia/Shanghai:20261229T200000
 DTEND;TZID=Asia/Shanghai:20261229T220000
-SUMMARY:《High Korea: Under the Influence》首播
-DESCRIPTION:📺 平台：Netflix\n🎭 演员：\n\n📝 简介：\nDrugs
-  delivered on demand — and in just 30 minutes. Discover the stark reali
- ty behind South Korea's alarming drug crisis in this chilling docuseries.
+SUMMARY:[韩剧] High Korea: Under the Influence 首播
+DESCRIPTION:🏷️ 类型：韩剧（韩国）\n📺 平台：Netflix\n
+ 🎭 演员：\n\n📝 简介：\nDrugs delivered on demand — and in ju
+ st 30 minutes. Discover the stark reality behind South Korea's alarming d
+ rug crisis in this chilling docuseries.\n\n🔗 详情链接：https://ww
+ w.themoviedb.org/tv/344317?language=zh-CN
+URL:https://www.themoviedb.org/tv/344317?language=zh-CN
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:338603@drama-watcher
-DTSTAMP:20261208T025346Z
+DTSTAMP:20261208T121814Z
+SEQUENCE:0
 DTSTART;TZID=Asia/Shanghai:20261231T200000
 DTEND;TZID=Asia/Shanghai:20261231T220000
-SUMMARY:《Muhan Company: HAWASOO Never Die》首播
-DESCRIPTION:📺 平台：wavve\n🎭 演员：Park Myung-soo\, Jeong Jun-
- ha\, Yoon Doo-joon\, Bae Yoon-kyung\n\n📝 简介：\n
+SUMMARY:[韩剧] Muhan Company: HAWASOO Never Die 首播
+DESCRIPTION:🏷️ 类型：韩剧（韩国）\n📺 平台：wavve\n🎭
+  演员：Park Myung-soo\, Jeong Jun-ha\, Yoon Doo-joon\, Bae Yoon-kyung\
+ n\n📝 简介：\n\n\n🔗 详情链接：https://www.themoviedb.org/tv/
+ 338603?language=zh-CN
+URL:https://www.themoviedb.org/tv/338603?language=zh-CN
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:314941@drama-watcher
-DTSTAMP:20261208T025346Z
+DTSTAMP:20261208T121814Z
+SEQUENCE:0
 DTSTART;TZID=Asia/Shanghai:20270104T200000
 DTEND;TZID=Asia/Shanghai:20270104T220000
-SUMMARY:《退休要员管理组》首播
-DESCRIPTION:📺 平台：tvN\n🎭 演员：车胜元\, 金度勋\, 全
- 昭映\, 白利温\, 조아\n\n📝 简介：\n本剧是一部讲述X世
- 代退休特工和Z世代超级王牌联手追捕一名潜伏在犯罪组
- 织幕后超过25年的内线的欢喜冤家剧。
+SUMMARY:[韩剧] 退休要员管理组 首播
+DESCRIPTION:🏷️ 类型：韩剧（韩国）\n📺 平台：tvN\n🎭 
+ 演员：车胜元\, 金度勋\, 全昭映\, 白利温\, 조아\n\n📝 
+ 简介：\n本剧是一部讲述X世代退休特工和Z世代超级王牌
+ 联手追捕一名潜伏在犯罪组织幕后超过25年的内线的欢
+ 喜冤家剧。\n\n🔗 详情链接：https://www.themoviedb.org/tv/3149
+ 41?language=zh-CN
+URL:https://www.themoviedb.org/tv/314941?language=zh-CN
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:248334@drama-watcher
-DTSTAMP:20261208T025346Z
+DTSTAMP:20261208T121814Z
+SEQUENCE:0
 DTSTART;TZID=Asia/Shanghai:20270106T200000
 DTEND;TZID=Asia/Shanghai:20270106T220000
-SUMMARY:《魅惑》首播
-DESCRIPTION:📺 平台：Disney+\n🎭 演员：裴秀智\, 金宣虎\, 
- 许峻豪\, 崔显旭\, 李学周\n\n📝 简介：\n故事讲述了日
- 本殖民时期，画家李浩受委托为一位与世隔绝、魅力四
- 射的女子宋贞花画像，却意外揭开了她的秘密。
+SUMMARY:[韩剧] 魅惑 首播
+DESCRIPTION:🏷️ 类型：韩剧（韩国）\n📺 平台：Disney+\n
+ 🎭 演员：裴秀智\, 金宣虎\, 许峻豪\, 崔显旭\, 李学周\n
+ \n📝 简介：\n故事讲述了日本殖民时期，画家李浩受委
+ 托为一位与世隔绝、魅力四射的女子宋贞花画像，却意
+ 外揭开了她的秘密。\n\n🔗 详情链接：https://www.themoviedb
+ .org/tv/248334?language=zh-CN
+URL:https://www.themoviedb.org/tv/248334?language=zh-CN
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:344702@drama-watcher
-DTSTAMP:20261208T025346Z
+DTSTAMP:20261208T121814Z
+SEQUENCE:0
 DTSTART;TZID=Asia/Shanghai:20261209T200000
 DTEND;TZID=Asia/Shanghai:20261209T220000
-SUMMARY:《月隐传说》首播
-DESCRIPTION:📺 平台：爱奇艺\n🎭 演员：文渊\, 杨馥羽\n\n
- 📝 简介：\n靠骗术谋生的白洛，被血契逼入月尊宫盗逆
- 鳞。传闻月尊吸少女精血，是恶魔，可相处后她只看见
- 他的孤独与温柔。
+SUMMARY:[国产剧] 月隐传说 首播
+DESCRIPTION:🏷️ 类型：国产剧（中国大陆）\n📺 平台：
+ 爱奇艺\n🎭 演员：文渊\, 杨馥羽\n\n📝 简介：\n靠骗术
+ 谋生的白洛，被血契逼入月尊宫盗逆鳞。传闻月尊吸少
+ 女精血，是恶魔，可相处后她只看见他的孤独与温柔。\
+ n\n🔗 详情链接：https://www.themoviedb.org/tv/344702?language=zh-C
+ N
+URL:https://www.themoviedb.org/tv/344702?language=zh-CN
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:310818@drama-watcher
-DTSTAMP:20261208T025346Z
+DTSTAMP:20261208T121814Z
+SEQUENCE:0
 DTSTART;TZID=Asia/Shanghai:20261209T200000
 DTEND;TZID=Asia/Shanghai:20261209T220000
-SUMMARY:《云初令》首播
-DESCRIPTION:📺 平台：爱奇艺\n🎭 演员：虞书欣\, 张云龙\,
-  张天阳\, Li Kang\n\n📝 简介：\n前世，勋贵之女云初下嫁
- 寒门，为夫君筹谋、为夫家遮风挡雨，却换来背叛毒杀
- 与满门血祭。她发誓，若有来生，必让背叛者尝尽百倍
- 之苦。她拼尽全力挣脱无限命运循环，重生归来，以温
- 婉为刃、冷意为盾，步步为营，暗中搅动朝局风云。她
- 要让欺她之人血债血偿，也要在这乱世之中，为自己而
- 活。
+SUMMARY:[国产剧] 云初令 首播
+DESCRIPTION:🏷️ 类型：国产剧（中国大陆）\n📺 平台：
+ 爱奇艺\n🎭 演员：虞书欣\, 张云龙\, 张天阳\, Li Kang\n\n
+ 📝 简介：\n前世，勋贵之女云初下嫁寒门，为夫君筹谋
+ 、为夫家遮风挡雨，却换来背叛毒杀与满门血祭。她发
+ 誓，若有来生，必让背叛者尝尽百倍之苦。她拼尽全力
+ 挣脱无限命运循环，重生归来，以温婉为刃、冷意为盾
+ ，步步为营，暗中搅动朝局风云。她要让欺她之人血债
+ 血偿，也要在这乱世之中，为自己而活。\n\n🔗 详情链
+ 接：https://www.themoviedb.org/tv/310818?language=zh-CN
+URL:https://www.themoviedb.org/tv/310818?language=zh-CN
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:319022@drama-watcher
-DTSTAMP:20261208T025346Z
+DTSTAMP:20261208T121814Z
+SEQUENCE:0
 DTSTART;TZID=Asia/Shanghai:20261210T200000
 DTEND;TZID=Asia/Shanghai:20261210T220000
-SUMMARY:《刺灯》首播
-DESCRIPTION:📺 平台：GagaOOLala\n🎭 演员：姚旺\, 曾文凯\, 
- 余星乐\, 白嘉豪\, 黄建霖\n\n📝 简介：\n清冷孤傲的化
- 学工程师楚慈，为报血海深仇，隐忍蛰伏于暴戾偏执的
- 权贵韩越身边。一场充满占有欲的强取豪夺，演变成两
- 个灵魂在爱恨边缘的极致博弈。当复仇的利刃最终刺向
- 过往，这段在鲜血与硝烟中挣扎的虐恋，究竟是沉沦后
- 的毁灭，还是余生里的救赎？
+SUMMARY:[国产剧] 刺灯 首播
+DESCRIPTION:🏷️ 类型：国产剧（中国大陆）\n📺 平台：Ga
+ gaOOLala\n🎭 演员：姚旺\, 曾文凯\, 余星乐\, 白嘉豪\, 黄
+ 建霖\n\n📝 简介：\n清冷孤傲的化学工程师楚慈，为报
+ 血海深仇，隐忍蛰伏于暴戾偏执的权贵韩越身边。一场
+ 充满占有欲的强取豪夺，演变成两个灵魂在爱恨边缘的
+ 极致博弈。当复仇的利刃最终刺向过往，这段在鲜血与
+ 硝烟中挣扎的虐恋，究竟是沉沦后的毁灭，还是余生里
+ 的救赎？\n\n🔗 详情链接：https://www.themoviedb.org/tv/319022?
+ language=zh-CN
+URL:https://www.themoviedb.org/tv/319022?language=zh-CN
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb:284200@drama-watcher
+DTSTAMP:20261208T121814Z
+SEQUENCE:0
+DTSTART;TZID=Asia/Shanghai:20261216T200000
+DTEND;TZID=Asia/Shanghai:20261216T220000
+SUMMARY:[国产剧] 新聊斋 首播
+DESCRIPTION:🏷️ 类型：国产剧（中国大陆）\n📺 平台：
+ 腾讯视频\n🎭 演员：张淼怡\, 常华森\n\n📝 简介：\n市
+ 井民间，奇诡异现。人妖神鬼通世故，花木鸟兽皆有灵
+ 。人有妖性，妖生人心。东方怪谈经典再现，一卷《聊
+ 斋》，断阴阳善恶，绘世间百态。\n\n🔗 详情链接：http
+ s://www.themoviedb.org/tv/284200?language=zh-CN
+URL:https://www.themoviedb.org/tv/284200?language=zh-CN
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:297921@drama-watcher
-DTSTAMP:20261208T025346Z
+DTSTAMP:20261208T121814Z
+SEQUENCE:0
 DTSTART;TZID=Asia/Shanghai:20261217T200000
 DTEND;TZID=Asia/Shanghai:20261217T220000
-SUMMARY:《雪中悍刀行》首播
-DESCRIPTION:📺 平台：腾讯视频\n🎭 演员：烽火戏诸侯\n\n
- 📝 简介：\n三年六千里苦旅，天下第一纨绔徐凤年重返
- 北凉。面对父亲徐骁，他明白这把北凉刀终归要握在自
- 己手中。这一次，仆从老黄以命为帖，恭请世子入江湖
- 。徐凤年不再藏锋，而是悍然出刀，直面庙堂与江湖的
- 双重杀局，实现自己的谋篇布局，并层层揭开母亲吴素
- 之死的真相。
+SUMMARY:[国产剧] 雪中悍刀行 首播
+DESCRIPTION:🏷️ 类型：国产剧（中国大陆）\n📺 平台：
+ 腾讯视频\n🎭 演员：烽火戏诸侯\n\n📝 简介：\n三年六
+ 千里苦旅，天下第一纨绔徐凤年重返北凉。面对父亲徐
+ 骁，他明白这把北凉刀终归要握在自己手中。这一次，
+ 仆从老黄以命为帖，恭请世子入江湖。徐凤年不再藏锋
+ ，而是悍然出刀，直面庙堂与江湖的双重杀局，实现自
+ 己的谋篇布局，并层层揭开母亲吴素之死的真相。\n\n
+ 🔗 详情链接：https://www.themoviedb.org/tv/297921?language=zh-CN
+URL:https://www.themoviedb.org/tv/297921?language=zh-CN
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:336620@drama-watcher
-DTSTAMP:20261208T025346Z
+DTSTAMP:20261208T121814Z
+SEQUENCE:0
 DTSTART;TZID=Asia/Shanghai:20261230T200000
 DTEND;TZID=Asia/Shanghai:20261230T220000
-SUMMARY:《闽都侠仙传之靖姑》首播
-DESCRIPTION:📺 平台：bilibili\n🎭 演员：季冠霖\n\n📝 简介
- ：\n古代闽地妖邪横行，百姓饱受疾苦。女侠陈靖姑师
- 从正一道许真君，收灵虎江峦儿为义妹，破解蜘蛛精的
- “缠丝登仙阵”；助石夹二妖摆脱雷击之苦，通过“捉
- 迷藏”游戏化解角山霸的执念。陈靖姑“持大道济苍生
- ”，为追求正道奉献了自己的一生。
+SUMMARY:[国产剧] 闽都侠仙传之靖姑 首播
+DESCRIPTION:🏷️ 类型：国产剧（中国大陆）\n📺 平台：bi
+ libili\n🎭 演员：季冠霖\n\n📝 简介：\n古代闽地妖邪横
+ 行，百姓饱受疾苦。女侠陈靖姑师从正一道许真君，收
+ 灵虎江峦儿为义妹，破解蜘蛛精的“缠丝登仙阵”；助
+ 石夹二妖摆脱雷击之苦，通过“捉迷藏”游戏化解角山
+ 霸的执念。陈靖姑“持大道济苍生”，为追求正道奉献
+ 了自己的一生。\n\n🔗 详情链接：https://www.themoviedb.org/t
+ v/336620?language=zh-CN
+URL:https://www.themoviedb.org/tv/336620?language=zh-CN
 END:VEVENT
+END:VCALENDAR
 END:VCALENDAR
