@@ -8,7 +8,7 @@ from zoneinfo import ZoneInfo
 PLATFORM_BADGES = {
     "爱奇艺": "🟢 ", "腾讯视频": "🐧 ", "腾讯视频(海外版)": "🐧 ",
     "优酷": "🟠 ", "芒果TV": "🥭 ", "哔哩哔哩": "📺 ",
-    "Netflix": "🇳 ", "Disney+": "🏰 ", "Apple TV+": "🍎 ",
+     "Netflix": "🅽 ", "Disney+": "🏰 ", "Apple TV+": "🍎 ",
     "Amazon": "🛒 ", "HBO": "👑 ", "SBS": "🇰🇷 ",
     "tvN": "🇰🇷 ", "JTBC": "🇰🇷 ", "KBS": "🇰🇷 ", "MBC": "🇰🇷 ", "Viki": "🌐 ",
 }
