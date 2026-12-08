@@ -59,19 +59,24 @@ def generate_ics(notified: dict, old_notified: dict):
         if not detail or not detail.get("release_date"): continue
         date_str = detail["release_date"].replace("-", "")
         source_url = detail.get("source_url", "")
+        country = detail.get("country", "未知")
         
+        # 🌟 核心修改：判断是韩剧还是国产剧，并拼接到日历标题最前面
+        kind_label = "韩剧" if detail.get("kind") == "kr" else "国产剧"
+        summary_text = f"[{kind_label}] {detail['name']} 首播"
+        
+        # 简介中保留地区说明，去掉原生的 LOCATION 属性
         desc_parts = [
+            f"🏷️ 类型：{kind_label}（{country}）",
             f"📺 平台：{detail.get('platform', '未知')}",
             f"🎭 演员：{', '.join(detail.get('cast', []))}",
             "",
             f"📝 简介：\n{detail.get('summary', '暂无')}"
         ]
-        # 🌟 在简介末尾加上链接
         if source_url:
             desc_parts.append(f"\n🔗 详情链接：{source_url}")
             
         desc = "\n".join(desc_parts)
-        summary_text = f"《{detail['name']}》首播"
         
         event_lines = [
             "BEGIN:VEVENT", 
@@ -81,14 +86,42 @@ def generate_ics(notified: dict, old_notified: dict):
             f"DTSTART;TZID=Asia/Shanghai:{date_str}T200000",
             f"DTEND;TZID=Asia/Shanghai:{date_str}T220000",
             fold_line(f"SUMMARY:{escape_ical_text(summary_text)}"),
+            # 🌟 删除了 LOCATION 属性，不再触发 iOS 地图
             fold_line(f"DESCRIPTION:{escape_ical_text(desc)}")
         ]
-        # 🌟 添加原生的 URL 属性
+        
         if source_url:
             event_lines.append(fold_line(f"URL:{source_url}"))
             
         event_lines.append("END:VEVENT")
         lines.extend(event_lines)
+
+    # 🌟 2. 找出已开播/被剔除的旧剧，发送 CANCEL 信号
+    for key, data in old_notified.items():
+        if key not in notified:
+            detail = data.get("detail")
+            if not detail or not detail.get("release_date"): continue
+            date_str = detail["release_date"].replace("-", "")
+            
+            # 同样加上类型前缀
+            kind_label = "韩剧" if detail.get("kind") == "kr" else "国产剧"
+            summary_text = f"[{kind_label}] {detail['name']} 首播"
+            
+            lines.extend([
+                "BEGIN:VEVENT", 
+                f"UID:{key}@drama-watcher",
+                f"DTSTAMP:{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}",
+                "SEQUENCE:1",
+                "STATUS:CANCELLED",
+                f"DTSTART;TZID=Asia/Shanghai:{date_str}T200000",
+                f"DTEND;TZID=Asia/Shanghai:{date_str}T220000",
+                fold_line(f"SUMMARY:{escape_ical_text(summary_text)}"),
+                "END:VEVENT"
+            ])
+            
+    lines.append("END:VCALENDAR")
+    with open(ICS_FILE, "w", encoding="utf-8", newline='') as f:
+        f.write("\r\n".join(lines))
 
     # 🌟 2. 找出已开播/被剔除的旧剧，发送 CANCEL 信号让 iOS 自动删除
     for key, data in old_notified.items():
