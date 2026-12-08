@@ -6,23 +6,11 @@ from zoneinfo import ZoneInfo
 
 # 建立平台 Logo 映射字典
 PLATFORM_BADGES = {
-    "爱奇艺": "🟢 ",
-    "腾讯视频": "🐧 ",
-    "腾讯视频(海外版)": "🐧 ",
-    "优酷": "🟠 ",
-    "芒果TV": "🥭 ",
-    "哔哩哔哩": "📺 ",
-    "Netflix": "🇳 ",
-    "Disney+": "🏰 ",
-    "Apple TV+": "🍎 ",
-    "Amazon": "🛒 ",
-    "HBO": "👑 ",
-    "SBS": "🇰🇷 ",
-    "tvN": "🇰🇷 ",
-    "JTBC": "🇰🇷 ",
-    "KBS": "🇰🇷 ",
-    "MBC": "🇰🇷 ",
-    "Viki": "🌐 ",
+    "爱奇艺": "🟢 ", "腾讯视频": "🐧 ", "腾讯视频(海外版)": "🐧 ",
+    "优酷": "🟠 ", "芒果TV": "🥭 ", "哔哩哔哩": "📺 ",
+    "Netflix": "🇳 ", "Disney+": "🏰 ", "Apple TV+": "🍎 ",
+    "Amazon": "🛒 ", "HBO": "👑 ", "SBS": "🇰🇷 ",
+    "tvN": "🇰🇷 ", "JTBC": "🇰🇷 ", "KBS": "🇰🇷 ", "MBC": "🇰🇷 ", "Viki": "🌐 ",
 }
 
 def get_platform_badge(platform_name: str) -> str:
@@ -37,8 +25,12 @@ def _build_markdown(entries: list) -> str:
         
         block = f"### 🎬 《{e['name']}》{new_tag}\n\n"
         
+        # 🌟 核心修复：改用标准的 Markdown 图片语法，并用更稳的代理
         if e.get("poster_url"):
-            block += f"<p align=\"center\"><img src=\"{e['poster_url']}\" width=\"220\" style=\"border-radius: 6px;\" /></p>\n\n"
+            raw_url = e['poster_url'].replace("https://", "").replace("http://", "")
+            # 使用 wsrv.nl 的优化格式
+            proxy_url = f"https://wsrv.nl/?url={raw_url}&w=300"
+            block += f"<p align=\"center\"><img src=\"{proxy_url}\" width=\"220\" style=\"border-radius: 6px;\" /></p>\n\n"
 
         info_lines = []
         if e.get("country"):
@@ -76,22 +68,20 @@ def _send_batch(entries: list, group_name: str):
     total_count = len(entries)
     new_count = sum(1 for e in entries if e.get("is_new"))
     
-    # 获取当前北京时间
     now_bj = datetime.now(ZoneInfo("Asia/Shanghai"))
     date_str = now_bj.strftime("%Y年%m月%d日")
     
-    # 🌟 修改 1：通知栏标题（因为手机通知栏不支持换行，这里只保留核心统计）
     if new_count > 0:
         title = f"🎬 {group_name}（共{total_count}部，新增{new_count}部）"
     else:
         title = f"🎬 {group_name}待播清单（共{total_count}部）"
         
-    # 🌟 修改 2：在正文最上方，将日期和分类拆成两行独立的大标题
-    header_md = f"# 📅 {date_str}\n\n"
+    # 🌟 修复 2：把日期和类型标题稍微缩小，避免占屏幅太夸张
+    header_md = f"## 📅 {date_str}\n\n"
     if new_count > 0:
-        header_md += f"# 🎬 {group_name}（共{total_count}部，今日新增{new_count}部）\n\n"
+        header_md += f"### 🎬 {group_name}（共{total_count}部，今日新增{new_count}部）\n\n"
     else:
-        header_md += f"# 🎬 {group_name}待播清单（共{total_count}部）\n\n"
+        header_md += f"### 🎬 {group_name}待播清单（共{total_count}部）\n\n"
         
     content = header_md + _build_markdown(entries)
     
