@@ -1,45 +1,6 @@
 {
   "_initialized": true,
   "notified": {
-    "tmdb:344812": {
-      "first_air_date": "2026-12-08",
-      "detail": {
-        "tmdb_id": 344812,
-        "name": "我们的小秘密",
-        "release_date": "2026-12-08",
-        "cast": [
-          "权书俊",
-          "김미카엘",
-          "韩江宇"
-        ],
-        "summary": "在职场上，他们是完美的上司与得力的下属；但下班后，两人却是比任何人都亲密的恋人。冷静且讲究原则的组长道允，与开朗又有些油滑的组员俊瑞，正在公司里谈着一场无人知晓的秘密恋爱。在公司里必须假装互不熟识，可看到对方与其他同事有说有笑的样子，心里又会莫名在意。越是努力想隐藏，破绽和笨拙的举动就越多，微小的误会与嫉妒也随之越积越深。从恋爱初期的心动、吃醋，到因熟悉而产生的委屈。这是一个发生在小公司里，两个男人之间既甜蜜又轻松愉快的秘密恋爱故事。",
-        "poster_url": "https://image.tmdb.org/t/p/w500/hkyF6OjBCQ0utWTTENyXCV5KiI2.jpg",
-        "source_url": "https://www.themoviedb.org/tv/344812?language=zh-CN",
-        "platform": "暂无数据",
-        "country": "韩国",
-        "kind": "kr",
-        "is_new": false
-      }
-    },
-    "tmdb:341962": {
-      "first_air_date": "2026-12-08",
-      "detail": {
-        "tmdb_id": 341962,
-        "name": "驯服我，让我做你唯一的女主角",
-        "release_date": "2026-12-08",
-        "cast": [
-          "安正勋",
-          "徐妍雨"
-        ],
-        "summary": "国文系教授兼畅销书作家郑烈，创作小说的铁则是将基于真实经历获得的真实感融入小说之中。为了撰写这次的新作《坏恋爱的法则》，他正在等待能够成为自己小说女主角的人。国文系学生雅莉正为偿还母亲欠下的高利贷而苦苦挣扎。一直只寻找高薪兼职的她，偶然间获得了一个赚取巨额报酬的机会。那就是成为教授隐秘的缪斯，共同完成这本小说。以契约关系开始的两人之间的角色扮演，不知不觉间渗透了感情并萌生了欲望，最终朝着危险的禁忌之恋疾驰而去。",
-        "poster_url": "https://image.tmdb.org/t/p/w500/cmeXb0r96XNAwxBGAwk1qGZgv1T.jpg",
-        "source_url": "https://www.themoviedb.org/tv/341962?language=zh-CN",
-        "platform": "Vigloo",
-        "country": "韩国",
-        "kind": "kr",
-        "is_new": false
-      }
-    },
     "tmdb:340019": {
       "first_air_date": "2026-12-10",
       "detail": {
@@ -102,6 +63,28 @@
         "country": "韩国",
         "kind": "kr",
         "is_new": false
+      }
+    },
+    "tmdb:345176": {
+      "first_air_date": "2026-12-16",
+      "detail": {
+        "tmdb_id": 345176,
+        "name": "전지적 차애시점",
+        "release_date": "",
+        "cast": [
+          "Jeon Min-wook",
+          "Kim I-on",
+          "Seo Kyoung-bae",
+          "Kim Sung-min",
+          "Jang Yeo-jun"
+        ],
+        "summary": "",
+        "poster_url": "",
+        "source_url": "https://www.themoviedb.org/tv/345176?language=zh-CN",
+        "platform": "暂无数据",
+        "country": "中国大陆",
+        "kind": "kr",
+        "is_new": true
       }
     },
     "tmdb:338742": {
@@ -272,6 +255,26 @@
         "is_new": false
       }
     },
+    "tmdb:344410": {
+      "first_air_date": "2026-12-09",
+      "detail": {
+        "tmdb_id": 344410,
+        "name": "夜玲珑",
+        "release_date": "2026-12-09",
+        "cast": [
+          "李星瑶",
+          "刘秋实",
+          "隋媛"
+        ],
+        "summary": "失忆少女玲珑每晚沉睡后人格会切换为杀手夜游神黛灵。她靠着日记拼凑自我，一边躲避警方追查，一边对抗罪恶组织夜愿。在医生东谷、好友江大鹤陪伴下，玲珑探寻身世，直面过往罪孽。",
+        "poster_url": "https://image.tmdb.org/t/p/w500/gI7wtYIw1DIOGQrwoAsJCSGrva0.jpg",
+        "source_url": "https://www.themoviedb.org/tv/344410?language=zh-CN",
+        "platform": "腾讯视频",
+        "country": "中国大陆",
+        "kind": "cn",
+        "is_new": true
+      }
+    },
     "tmdb:310818": {
       "first_air_date": "2026-12-09",
       "detail": {
@@ -291,6 +294,28 @@
         "country": "中国大陆",
         "kind": "cn",
         "is_new": false
+      }
+    },
+    "tmdb:325866": {
+      "first_air_date": "2026-12-10",
+      "detail": {
+        "tmdb_id": 325866,
+        "name": "胜意昭华",
+        "release_date": "2026-12-10",
+        "cast": [
+          "赵弈钦",
+          "邵芸",
+          "林子璐",
+          "辛鹏",
+          "姚宇航"
+        ],
+        "summary": "上一世，温顺自卑的秦胜意一生苦乐皆由他人，终究，做了那不公世道的刀下鬼。重来一次，她决意挣脱厄运，她将自己炼成最锋利的刃，和离脱身后，娘家相逼，她假扮王妃入郡王府，与萧霁云联手抵御继母暗算，追查旧案，几番生死相依终令恶人伏法。这一次，胜意要为自己而活！",
+        "poster_url": "",
+        "source_url": "https://www.themoviedb.org/tv/325866?language=zh-CN",
+        "platform": "芒果TV",
+        "country": "中国大陆",
+        "kind": "cn",
+        "is_new": true
       }
     },
     "tmdb:319022": {
@@ -313,6 +338,50 @@
         "country": "中国大陆",
         "kind": "cn",
         "is_new": false
+      }
+    },
+    "tmdb:254480": {
+      "first_air_date": "2026-12-11",
+      "detail": {
+        "tmdb_id": 254480,
+        "name": "火场追凶",
+        "release_date": "2026-12-11",
+        "cast": [
+          "许凯",
+          "刘奕铁",
+          "杜淳",
+          "王子璇",
+          "王奕婷",
+          "丁海峰"
+        ],
+        "summary": "青都市消防支队的火灾调查员俞瞳，初上任就遇到离奇的湖中自燃案，用高超的火场调查手段震住了协同调查的天才刑警林耀耀。两人性格迥异却又必须联合办案，自此携手侦破多起火场奇案。随着彼此了解的加深，俞瞳表象之下的另一面也开始浮现，深埋在他心底的一桩陈年旧案被再度挖出，令人惊愕的真相逐渐浮出水面。",
+        "poster_url": "https://image.tmdb.org/t/p/w500/xOwZ8FaIiYUqqbnpY3vYi9alIrv.jpg",
+        "source_url": "https://www.themoviedb.org/tv/254480?language=zh-CN",
+        "platform": "优酷",
+        "country": "中国大陆",
+        "kind": "cn",
+        "is_new": true
+      }
+    },
+    "tmdb:345162": {
+      "first_air_date": "2026-12-12",
+      "detail": {
+        "tmdb_id": 345162,
+        "name": "风景这边独好",
+        "release_date": "2026-12-12",
+        "cast": [
+          "Wang Weizhi",
+          "Chi Shuai",
+          "Jin Jingcheng",
+          "Purba Rgyal"
+        ],
+        "summary": "Three interconnected storylines follow the Red Army's campaigns, underground operations in Shanghai, and the Kuomintang's military strategy in the years leading up to the Long March.",
+        "poster_url": "https://image.tmdb.org/t/p/w500/6HCNWi92y93WmqjfvcQ5B7HsoT8.jpg",
+        "source_url": "https://www.themoviedb.org/tv/345162?language=zh-CN",
+        "platform": "爱奇艺",
+        "country": "中国大陆",
+        "kind": "cn",
+        "is_new": true
       }
     },
     "tmdb:284200": {
@@ -346,12 +415,55 @@
           "烽火戏诸侯"
         ],
         "summary": "三年六千里苦旅，天下第一纨绔徐凤年重返北凉。面对父亲徐骁，他明白这把北凉刀终归要握在自己手中。这一次，仆从老黄以命为帖，恭请世子入江湖。徐凤年不再藏锋，而是悍然出刀，直面庙堂与江湖的双重杀局，实现自己的谋篇布局，并层层揭开母亲吴素之死的真相。",
-        "poster_url": "https://image.tmdb.org/t/p/w500/q92IjOCScRTpI1cL29FqkmmmaHQ.jpg",
+        "poster_url": "https://image.tmdb.org/t/p/w500/tS8QYFKNwToAd56FxJWfqptPHZJ.jpg",
         "source_url": "https://www.themoviedb.org/tv/297921?language=zh-CN",
         "platform": "腾讯视频",
         "country": "中国大陆",
         "kind": "cn",
         "is_new": false
+      }
+    },
+    "tmdb:333482": {
+      "first_air_date": "2026-12-25",
+      "detail": {
+        "tmdb_id": 333482,
+        "name": "Love Warriors",
+        "release_date": "2026-12-25",
+        "cast": [
+          "Orion Dai",
+          "Angelo Yu",
+          "Jackson Zhang",
+          "Ethan Zhang"
+        ],
+        "summary": "",
+        "poster_url": "https://image.tmdb.org/t/p/w500/5x9XjwXRQsbW1LlSER3mcjlNrQv.jpg",
+        "source_url": "https://www.themoviedb.org/tv/333482?language=zh-CN",
+        "platform": "GagaOOLala",
+        "country": "中国大陆",
+        "kind": "cn",
+        "is_new": true
+      }
+    },
+    "tmdb:342259": {
+      "first_air_date": "2026-12-30",
+      "detail": {
+        "tmdb_id": 342259,
+        "name": "旷野自驾加载中",
+        "release_date": "2026-12-03",
+        "cast": [
+          "许凯",
+          "大张伟",
+          "周笔畅",
+          "彭昱畅",
+          "张真源"
+        ],
+        "summary": "《旷野自驾加载中》是芒果TV推出的户外旅行综艺节目，也是《密室大逃脱》的衍生旅行团综。",
+        "poster_url": "",
+        "source_url": "https://www.themoviedb.org/tv/342259?language=zh-CN",
+        "platform": "芒果TV",
+        "country": "中国大陆",
+        "kind": "cn",
+        "is_new": true
       }
     },
     "tmdb:336620": {
