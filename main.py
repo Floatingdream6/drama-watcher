@@ -1,199 +1,3 @@
-Floatingdream6
-drama-watcher
-Repository navigation
-Code
-Issues
-Pull requests
-Agents
-Actions
-Projects
-Wiki
-Security and quality
-Insights
-Settings
-Files
-Go to file
-t
-T
-.github
-fetchers
-README.md
-config.yaml
-dramas.ics
-main.py
-notifier.py
-requirements.txt
-state.json
-drama-watcher
-/
-main.py
-in
-main
-
-Edit
-
-Preview
-Indent mode
-
-Spaces
-Indent size
-
-4
-Line wrap mode
-
-No wrap
-Editing main.py file contents
-Loading editor
-1
-2
-3
-4
-5
-6
-7
-8
-9
-10
-11
-12
-13
-14
-15
-16
-17
-18
-19
-20
-21
-22
-23
-24
-25
-26
-27
-28
-29
-30
-31
-32
-33
-34
-35
-36
-37
-38
-39
-40
-41
-42
-43
-44
-45
-46
-47
-48
-49
-50
-51
-52
-53
-54
-55
-56
-57
-58
-59
-60
-61
-62
-63
-64
-65
-66
-67
-68
-69
-70
-71
-72
-73
-74
-75
-76
-77
-78
-79
-80
-81
-82
-83
-84
-85
-86
-87
-88
-89
-90
-91
-92
-93
-94
-95
-96
-97
-98
-99
-100
-101
-102
-103
-104
-105
-106
-107
-108
-109
-110
-111
-112
-113
-114
-115
-116
-117
-118
-119
-120
-121
-122
-123
-124
-125
-126
-127
-128
-129
-130
-131
-132
-133
-134
-135
-136
-137
-138
-139
-140
-141
-142
-143
-144
-145
-146
-147
-148
-149
-150
 import json
 import os
 import sys
@@ -242,14 +46,16 @@ def fold_line(line: str) -> str:
     if current_line: result.append(current_line)
     return "\r\n".join(result)
 
-def generate_ics(notified: dict, old_notified: dict):
+def generate_ics(notified: dict):
+    """🌐 纯净版：只生成当前有效的日程，不再生成 CANCELLED 幽灵事件"""
     lines = [
         "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Drama Watcher//CN",
         "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "X-WR-CALNAME:新剧定档追踪",
-        "X-WR-TIMEZONE:Asia/Shanghai"
+        "X-WR-TIMEZONE:Asia/Shanghai",
+        "REFRESH-INTERVAL;VALUE=DURATION:PT1H",
+        "X-PUBLISHED-TTL:PT1H"
     ]
     
-    # 🌟 1. 生成当前要保留的事件
     for key, data in notified.items():
         detail = data.get("detail")
         if not detail or not detail.get("release_date"): continue
@@ -257,11 +63,9 @@ def generate_ics(notified: dict, old_notified: dict):
         source_url = detail.get("source_url", "")
         country = detail.get("country", "未知")
         
-        # 🌟 核心修改：判断是韩剧还是国产剧，并拼接到日历标题最前面
         kind_label = "韩剧" if detail.get("kind") == "kr" else "国产剧"
         summary_text = f"[{kind_label}] {detail['name']} 首播"
         
-        # 简介中保留地区说明，去掉原生的 LOCATION 属性
         desc_parts = [
             f"🏷️ 类型：{kind_label}（{country}）",
             f"📺 平台：{detail.get('platform', '未知')}",
@@ -273,16 +77,15 @@ def generate_ics(notified: dict, old_notified: dict):
             desc_parts.append(f"\n🔗 详情链接：{source_url}")
             
         desc = "\n".join(desc_parts)
+        unique_uid = f"{key}-{date_str}@drama-watcher"
         
         event_lines = [
             "BEGIN:VEVENT", 
-            f"UID:{key}@drama-watcher",
+            f"UID:{unique_uid}",
             f"DTSTAMP:{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}",
-            "SEQUENCE:0",
             f"DTSTART;TZID=Asia/Shanghai:{date_str}T200000",
             f"DTEND;TZID=Asia/Shanghai:{date_str}T220000",
             fold_line(f"SUMMARY:{escape_ical_text(summary_text)}"),
-            # 🌟 删除了 LOCATION 属性，不再触发 iOS 地图
             fold_line(f"DESCRIPTION:{escape_ical_text(desc)}")
         ]
         
@@ -291,57 +94,100 @@ def generate_ics(notified: dict, old_notified: dict):
             
         event_lines.append("END:VEVENT")
         lines.extend(event_lines)
-
-    # 🌟 2. 找出已开播/被剔除的旧剧，发送 CANCEL 信号
-    for key, data in old_notified.items():
-        if key not in notified:
-            detail = data.get("detail")
-            if not detail or not detail.get("release_date"): continue
-            date_str = detail["release_date"].replace("-", "")
-            
-            # 同样加上类型前缀
-            kind_label = "韩剧" if detail.get("kind") == "kr" else "国产剧"
-            summary_text = f"[{kind_label}] {detail['name']} 首播"
-            
-            lines.extend([
-                "BEGIN:VEVENT", 
-                f"UID:{key}@drama-watcher",
-                f"DTSTAMP:{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}",
-                "SEQUENCE:1",
-                "STATUS:CANCELLED",
-                f"DTSTART;TZID=Asia/Shanghai:{date_str}T200000",
-                f"DTEND;TZID=Asia/Shanghai:{date_str}T220000",
-                fold_line(f"SUMMARY:{escape_ical_text(summary_text)}"),
-                "END:VEVENT"
-            ])
-            
-    lines.append("END:VCALENDAR")
-    with open(ICS_FILE, "w", encoding="utf-8", newline='') as f:
-        f.write("\r\n".join(lines))
-
-    # 🌟 2. 找出已开播/被剔除的旧剧，发送 CANCEL 信号让 iOS 自动删除
-    for key, data in old_notified.items():
-        if key not in notified:
-            detail = data.get("detail")
-            if not detail or not detail.get("release_date"): continue
-            date_str = detail["release_date"].replace("-", "")
-            summary_text = f"《{detail['name']}》首播"
-            
-            lines.extend([
-                "BEGIN:VEVENT", 
-                f"UID:{key}@drama-watcher",
-                f"DTSTAMP:{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}",
-                "SEQUENCE:1",        # 递增版本号
-                "STATUS:CANCELLED",  # 告诉 iOS 这个事件取消了
-                f"DTSTART;TZID=Asia/Shanghai:{date_str}T200000",
-                f"DTEND;TZID=Asia/Shanghai:{date_str}T220000",
-                fold_line(f"SUMMARY:{escape_ical_text(summary_text)}"),
-                "END:VEVENT"
-            ])
             
     lines.append("END:VCALENDAR")
     with open(ICS_FILE, "w", encoding="utf-8", newline='') as f:
         f.write("\r\n".join(lines))
 
 def search_tmdb_by_name(name):
-Use Control + Shift + m to toggle the tab key moving focus. Alternatively, use esc then tab to move to the next interactive element on the page.
+    try:
+        data = _get("/search/tv", {"query": name, "language": "zh-CN"})
+        results = data.get("results", [])
+        for first in results[:3]:
+            tmdb_name = first.get("name", "")
+            original_name = first.get("original_name", "")
+            if name == tmdb_name or name == original_name or name in tmdb_name:
+                return first.get("id")
+    except Exception:
+        pass
+    return None
+
+def main():
+    with open("config.yaml", "r", encoding="utf-8") as f:
+        config = yaml.safe_load(f)
+
+    disc = config.get("discovery", {})
+    window_days = int(disc.get("window_days", 30))
+    
+    today = date.today()
+    today_str = today.isoformat()
+    date_to_str = (today + timedelta(days=window_days)).isoformat()
+
+    old_state = load_state()
+    old_notified = old_state.get("notified", {})
+    current_entries = {}
+    
+    # ================= 1. TMDB 常规扫描 =================
+    for lang in ["ko", "zh"]:
+        try:
+            items = discover(lang, today_str, date_to_str, disc.get("origin_country"))
+            for item in items:
+                tv_id = item.get("id")
+                first_air = (item.get("first_air_date") or "")[:10]
+                # 🌟 严格过滤：只要日期早于今天，立刻抛弃
+                if not tv_id or not first_air or first_air < today_str: continue
+                
+                detail = fetch_details(tv_id)
+                if "台湾" in detail.get("country", "") or "香港" in detail.get("country", ""): continue
+                
+                detail["kind"] = "kr" if lang == "ko" else "cn"
+                key = f"tmdb:{tv_id}"
+                is_new = not old_notified.get(key) or old_notified.get(key, {}).get("first_air_date") != first_air
+                detail["is_new"] = is_new
+                current_entries[key] = {"first_air_date": first_air, "detail": detail}
+        except Exception as e:
+            print(f"  TMDB fetch error: {e}", file=sys.stderr)
+
+    # ================= 2. 豆瓣雷达补漏 =================
+    now_bj = datetime.now(ZoneInfo("Asia/Shanghai"))
+    if now_bj.hour >= 18:
+        print("[douban] 晚间时段，启动豆瓣雷达...", file=sys.stderr)
+        douban_titles = get_douban_pending()
+        for db_name in douban_titles:
+            tmdb_id = search_tmdb_by_name(db_name)
+            if not tmdb_id: continue
+                
+            key = f"tmdb:{tmdb_id}"
+            if key in current_entries: continue
+                
+            try:
+                detail = fetch_details(tmdb_id)
+                if "中国大陆" not in detail.get("country", ""): continue
+                    
+                first_air = detail.get("release_date", "")
+                # 🌟 严格过滤
+                if not first_air or first_air < today_str or first_air > date_to_str: continue
+                    
+                detail["kind"] = "cn"
+                is_new = not old_notified.get(key) or old_notified.get(key, {}).get("first_air_date") != first_air
+                detail["is_new"] = is_new
+                current_entries[key] = {"first_air_date": first_air, "detail": detail}
+            except Exception:
+                continue
+    else:
+        print("[douban] 非晚间时段，跳过豆瓣雷达扫描", file=sys.stderr)
+
+    # ================= 3. 保存与推送 =================
+    # 🌟 注意这里：只传 current_entries，彻底抛弃旧数据
+    generate_ics(current_entries)
+    
+    save_state({"_initialized": True, "notified": current_entries})
+
+    if current_entries:
+        entries_list = [v["detail"] for k, v in current_entries.items()]
+        entries_list.sort(key=lambda x: x["release_date"])
+        send_notification(entries_list)
+        print(f"[notify] 触发推送", file=sys.stderr)
+
+if __name__ == "__main__":
+    main()
