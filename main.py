@@ -47,7 +47,6 @@ def fold_line(line: str) -> str:
     return "\r\n".join(result)
 
 def generate_ics(notified: dict):
-    """🌐 纯净版：只生成当前有效的日程，不再生成 CANCELLED 幽灵事件"""
     lines = [
         "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Drama Watcher//CN",
         "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "X-WR-CALNAME:新剧定档追踪",
@@ -134,7 +133,8 @@ def main():
             for item in items:
                 tv_id = item.get("id")
                 first_air = (item.get("first_air_date") or "")[:10]
-                # 🌟 严格过滤：只要日期早于今天，立刻抛弃
+                
+                # 🚀 暴力二次过滤：只要日期比今天小，直接跳过
                 if not tv_id or not first_air or first_air < today_str: continue
                 
                 detail = fetch_details(tv_id)
@@ -165,7 +165,7 @@ def main():
                 if "中国大陆" not in detail.get("country", ""): continue
                     
                 first_air = detail.get("release_date", "")
-                # 🌟 严格过滤
+                # 🚀 暴力二次过滤
                 if not first_air or first_air < today_str or first_air > date_to_str: continue
                     
                 detail["kind"] = "cn"
@@ -178,13 +178,17 @@ def main():
         print("[douban] 非晚间时段，跳过豆瓣雷达扫描", file=sys.stderr)
 
     # ================= 3. 保存与推送 =================
-    # 🌟 注意这里：只传 current_entries，彻底抛弃旧数据
-    generate_ics(current_entries)
-    
-    save_state({"_initialized": True, "notified": current_entries})
+    # 🚀 在生成 ICS 和保存 State 之前，再次清理一遍
+    final_entries = {}
+    for k, v in current_entries.items():
+        if v["first_air_date"] >= today_str:
+            final_entries[k] = v
 
-    if current_entries:
-        entries_list = [v["detail"] for k, v in current_entries.items()]
+    generate_ics(final_entries)
+    save_state({"_initialized": True, "notified": final_entries})
+
+    if final_entries:
+        entries_list = [v["detail"] for k, v in final_entries.items()]
         entries_list.sort(key=lambda x: x["release_date"])
         send_notification(entries_list)
         print(f"[notify] 触发推送", file=sys.stderr)
