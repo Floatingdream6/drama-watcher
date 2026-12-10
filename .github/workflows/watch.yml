@@ -2,9 +2,8 @@ name: Drama Premiere Watcher
 
 on:
   schedule:
-    # 北京时间 09:30 (UTC 01:30)
-    - cron: "30 1 * * *"
-    # 北京时间 21:00 (UTC 13:00)
+    # 每天 UTC 2:10 (北京时间 10:10) 和 UTC 13:00 (北京时间 21:00) 运行
+    - cron: "10 2 * * *"
     - cron: "0 13 * * *"
   workflow_dispatch:
 
@@ -30,11 +29,12 @@ jobs:
           SHOWDOC_PUSH_URL: ${{ secrets.SHOWDOC_PUSH_URL }}
         run: python main.py
 
-      - name: Commit state and calendar
+      - name: Commit state, calendar and posters
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add state.json dramas.ics
+          git add posters/ || true
           git diff --cached --quiet && echo "no change" || \
-            git commit -m "chore: update state and calendar [skip ci]"
+            git commit -m "chore: update state, calendar and posters [skip ci]"
           git push
