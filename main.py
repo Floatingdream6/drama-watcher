@@ -109,8 +109,9 @@ def generate_ics(notified: dict):
             fold_line(f"DESCRIPTION:{escape_ical_text(desc)}")
         ]
         
-        if source_url:
-            event_lines.append(fold_line(f"URL:{source_url}"))
+        # 🌟 删除了这两行，不再生成顶部的 URL 快捷方式
+        # if source_url:
+        #     event_lines.append(fold_line(f"URL:{source_url}"))
             
         event_lines.append("END:VEVENT")
         lines.extend(event_lines)
