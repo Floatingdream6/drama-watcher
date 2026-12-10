@@ -175,6 +175,7 @@ def main():
                     detail["poster_url"] = ""
 
                 detail["kind"] = "kr" if lang == "ko" else "cn"
+                detail["source"] = "tmdb" # 🌟 打上 TMDB 标签
                 key = f"tmdb:{tv_id}"
                 is_new = not old_notified.get(key) or old_notified.get(key, {}).get("first_air_date") != first_air
                 detail["is_new"] = is_new
@@ -213,9 +214,11 @@ def main():
                     detail["poster_url"] = ""
                     
                 detail["kind"] = "cn"
+                detail["source"] = "douban" # 🌟 打上豆瓣标签
                 is_new = not old_notified.get(key) or old_notified.get(key, {}).get("first_air_date") != first_air
                 detail["is_new"] = is_new
                 current_entries[key] = {"first_air_date": first_air, "detail": detail}
+                print(f"  + [豆瓣雷达捕获] {detail['name']} ({first_air})", file=sys.stderr)
             except Exception:
                 continue
     else:
