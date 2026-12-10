@@ -69,22 +69,22 @@
       "first_air_date": "2026-12-16",
       "detail": {
         "tmdb_id": 345176,
-        "name": "전지적 차애시점",
-        "release_date": "",
+        "name": "全知次爱视角",
+        "release_date": "2026-12-16",
         "cast": [
-          "Jeon Min-wook",
+          "全珉稶 (J-Min)",
           "Kim I-on",
-          "Seo Kyoung-bae",
-          "Kim Sung-min",
-          "Jang Yeo-jun"
+          "徐竟培",
+          "金成旼",
+          "张汝遵"
         ],
-        "summary": "",
-        "poster_url": "",
+        "summary": "Closer，等等。这次你不能闭上眼睛了。我在舞台上就爱上了你，看来在电视剧里我又一次爱上了你……",
+        "poster_url": "https://image.tmdb.org/t/p/w500/prnKJsdtHtWEnzL5vylFWYjLXPg.jpg",
         "source_url": "https://www.themoviedb.org/tv/345176?language=zh-CN",
-        "platform": "暂无数据",
-        "country": "中国大陆",
+        "platform": "TikTok",
+        "country": "韩国",
         "kind": "kr",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:338742": {
@@ -181,7 +181,9 @@
           "Park Myung-soo",
           "Jeong Jun-ha",
           "Yoon Doo-joon",
-          "Bae Yoon-kyung"
+          "Bae Yoon-kyung",
+          "강여정",
+          "Kang Ki-doong"
         ],
         "summary": "",
         "poster_url": "https://image.tmdb.org/t/p/w500/zTEwG3AuF8tBuIMUyZsEuSeeWrD.jpg",
@@ -236,66 +238,6 @@
         "is_new": false
       }
     },
-    "tmdb:344702": {
-      "first_air_date": "2026-12-09",
-      "detail": {
-        "tmdb_id": 344702,
-        "name": "月隐传说",
-        "release_date": "2026-12-09",
-        "cast": [
-          "文渊",
-          "杨馥羽"
-        ],
-        "summary": "靠骗术谋生的白洛，被血契逼入月尊宫盗逆鳞。传闻月尊吸少女精血，是恶魔，可相处后她只看见他的孤独与温柔。",
-        "poster_url": "https://image.tmdb.org/t/p/w500/23AzOn2Glq0GUwqUgnnOyZHlv65.jpg",
-        "source_url": "https://www.themoviedb.org/tv/344702?language=zh-CN",
-        "platform": "爱奇艺",
-        "country": "中国大陆",
-        "kind": "cn",
-        "is_new": false
-      }
-    },
-    "tmdb:344410": {
-      "first_air_date": "2026-12-09",
-      "detail": {
-        "tmdb_id": 344410,
-        "name": "夜玲珑",
-        "release_date": "2026-12-09",
-        "cast": [
-          "李星瑶",
-          "刘秋实",
-          "隋媛"
-        ],
-        "summary": "失忆少女玲珑每晚沉睡后人格会切换为杀手夜游神黛灵。她靠着日记拼凑自我，一边躲避警方追查，一边对抗罪恶组织夜愿。在医生东谷、好友江大鹤陪伴下，玲珑探寻身世，直面过往罪孽。",
-        "poster_url": "https://image.tmdb.org/t/p/w500/gI7wtYIw1DIOGQrwoAsJCSGrva0.jpg",
-        "source_url": "https://www.themoviedb.org/tv/344410?language=zh-CN",
-        "platform": "腾讯视频",
-        "country": "中国大陆",
-        "kind": "cn",
-        "is_new": true
-      }
-    },
-    "tmdb:310818": {
-      "first_air_date": "2026-12-09",
-      "detail": {
-        "tmdb_id": 310818,
-        "name": "云初令",
-        "release_date": "2026-12-09",
-        "cast": [
-          "虞书欣",
-          "张云龙",
-          "张天阳",
-          "Li Kang"
-        ],
-        "summary": "前世，勋贵之女云初下嫁寒门，为夫君筹谋、为夫家遮风挡雨，却换来背叛毒杀与满门血祭。她发誓，若有来生，必让背叛者尝尽百倍之苦。她拼尽全力挣脱无限命运循环，重生归来，以温婉为刃、冷意为盾，步步为营，暗中搅动朝局风云。她要让欺她之人血债血偿，也要在这乱世之中，为自己而活。",
-        "poster_url": "https://image.tmdb.org/t/p/w500/c3vQmkd9ZI2zunuZVwTau82Qtxs.jpg",
-        "source_url": "https://www.themoviedb.org/tv/310818?language=zh-CN",
-        "platform": "爱奇艺",
-        "country": "中国大陆",
-        "kind": "cn",
-        "is_new": false
-      }
-    },
     "tmdb:325866": {
       "first_air_date": "2026-12-10",
       "detail": {
@@ -315,7 +257,7 @@
         "platform": "芒果TV",
         "country": "中国大陆",
         "kind": "cn",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:319022": {
@@ -360,7 +302,7 @@
         "platform": "优酷",
         "country": "中国大陆",
         "kind": "cn",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:345162": {
@@ -370,18 +312,18 @@
         "name": "风景这边独好",
         "release_date": "2026-12-12",
         "cast": [
-          "Wang Weizhi",
-          "Chi Shuai",
-          "Jin Jingcheng",
-          "Purba Rgyal"
+          "王韦智",
+          "迟帅",
+          "金靖承",
+          "蒲巴甲"
         ],
-        "summary": "Three interconnected storylines follow the Red Army's campaigns, underground operations in Shanghai, and the Kuomintang's military strategy in the years leading up to the Long March.",
+        "summary": "全剧以红军主力的武装斗争与根据地建设为主线，展现从秋收起义、井冈山会师、反围剿到长征及三大主力会师的历程。同时，以中央特科为核心的上海地下斗争，以及蒋介石与国民党阵营的围剿行动为两条支线，呈现国共双方的斗争与战略博弈，最终交汇于长征。",
         "poster_url": "https://image.tmdb.org/t/p/w500/6HCNWi92y93WmqjfvcQ5B7HsoT8.jpg",
         "source_url": "https://www.themoviedb.org/tv/345162?language=zh-CN",
         "platform": "爱奇艺",
         "country": "中国大陆",
         "kind": "cn",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:284200": {
@@ -441,7 +383,7 @@
         "platform": "GagaOOLala",
         "country": "中国大陆",
         "kind": "cn",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:342259": {
@@ -449,7 +391,7 @@
       "detail": {
         "tmdb_id": 342259,
         "name": "旷野自驾加载中",
-        "release_date": "2026-12-03",
+        "release_date": "2026-12-30",
         "cast": [
           "许凯",
           "大张伟",
@@ -463,7 +405,7 @@
         "platform": "芒果TV",
         "country": "中国大陆",
         "kind": "cn",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:336620": {
@@ -482,6 +424,22 @@
         "country": "中国大陆",
         "kind": "cn",
         "is_new": false
+      }
+    },
+    "tmdb:345300": {
+      "first_air_date": "2027-01-04",
+      "detail": {
+        "tmdb_id": 345300,
+        "name": "えちなな",
+        "release_date": "2027-01-04",
+        "cast": [],
+        "summary": "上班族如月葵是一个希望能与恋人每天都甜蜜黏在一起的“求爱过度男子”，但每次都因为沉重的爱意导致恋爱无法长久。某天夜晚，失恋买醉的葵在居酒屋醉倒，误将服务员——年下大学生黑濑伊织当成了社交软件上的约会对象并主动搭讪。翌日清晨，记忆全失的葵在酒店醒来，发现伊织就躺在自己身边。令人意外的是，面对葵沉重的爱情观，伊织竟然毫不介意，反而直言“就算是每周十次我也完全可以”。性格截然相反、在恋爱关键时刻总是笨拙空回的两个人，就此展开了一场吵吵闹闹、既甜蜜又有些刺激的轻快爱情故事。",
+        "poster_url": "",
+        "source_url": "https://www.themoviedb.org/tv/345300?language=zh-CN",
+        "platform": "暂无数据",
+        "country": "中国大陆",
+        "kind": "cn",
+        "is_new": true
       }
     }
   }
