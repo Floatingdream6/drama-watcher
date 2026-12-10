@@ -4,7 +4,7 @@ import sys
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
-# 🌟 真实平台 Logo 映射字典 (使用 SimpleIcons CDN)
+# 真实平台 Logo 映射字典 (使用 SimpleIcons CDN)
 PLATFORM_LOGOS = {
     "爱奇艺": "https://cdn.simpleicons.org/iqiyi/00CC33",
     "腾讯视频": "https://cdn.simpleicons.org/tencentqq/FF7B00",
@@ -40,7 +40,12 @@ def _build_markdown(entries: list) -> str:
     for e in entries:
         new_tag = " 🔥 **[今日新定档]**" if e.get("is_new") else ""
         
-        block = f"### 🎬 《{e['name']}》{new_tag}\n\n"
+        # 🌟 核心修改：判断来源标签
+        source_tag = ""
+        if e.get("source") == "douban":
+            source_tag = " 🟢 `[豆瓣雷达发现]`"
+            
+        block = f"### 🎬 《{e['name']}》{new_tag}{source_tag}\n\n"
         
         # 恢复海报展示 (利用国内 CDN)
         if e.get("poster_url"):
