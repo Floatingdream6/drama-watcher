@@ -133,12 +133,22 @@ def main():
             for item in items:
                 tv_id = item.get("id")
                 first_air = (item.get("first_air_date") or "")[:10]
-                
-                # 🚀 暴力二次过滤：只要日期比今天小，直接跳过
                 if not tv_id or not first_air or first_air < today_str: continue
                 
                 detail = fetch_details(tv_id)
-                if "台湾" in detail.get("country", "") or "香港" in detail.get("country", ""): continue
+                
+                # 🌟 核心过滤 1：强制拦截日剧、港台剧，只要不是纯正 CN/KR 就死
+                origin_codes = detail.get("origin_country_codes", [])
+                original_lang = detail.get("original_language", "")
+                
+                if original_lang == "ja" or "JP" in origin_codes: 
+                    continue # 原语言是日语或地区含日本，直接抛弃
+                if "台湾" in detail.get("country", "") or "香港" in detail.get("country", ""): 
+                    continue # 剔除港台
+                if lang == "zh" and "CN" not in origin_codes:
+                    continue # 如果是华语请求，必须包含 CN
+                if lang == "ko" and "KR" not in origin_codes:
+                    continue # 如果是韩语请求，必须包含 KR
                 
                 detail["kind"] = "kr" if lang == "ko" else "cn"
                 key = f"tmdb:{tv_id}"
@@ -162,10 +172,17 @@ def main():
                 
             try:
                 detail = fetch_details(tmdb_id)
-                if "中国大陆" not in detail.get("country", ""): continue
+                
+                # 🌟 核心过滤 2：豆瓣抓来的同样要过审
+                origin_codes = detail.get("origin_country_codes", [])
+                original_lang = detail.get("original_language", "")
+                
+                if original_lang == "ja" or "JP" in origin_codes: 
+                    continue
+                if "CN" not in origin_codes or "台湾" in detail.get("country", "") or "香港" in detail.get("country", ""): 
+                    continue
                     
                 first_air = detail.get("release_date", "")
-                # 🚀 暴力二次过滤
                 if not first_air or first_air < today_str or first_air > date_to_str: continue
                     
                 detail["kind"] = "cn"
@@ -178,7 +195,6 @@ def main():
         print("[douban] 非晚间时段，跳过豆瓣雷达扫描", file=sys.stderr)
 
     # ================= 3. 保存与推送 =================
-    # 🚀 在生成 ICS 和保存 State 之前，再次清理一遍
     final_entries = {}
     for k, v in current_entries.items():
         if v["first_air_date"] >= today_str:
