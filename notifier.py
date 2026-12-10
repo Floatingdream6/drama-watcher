@@ -4,26 +4,20 @@ import sys
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
-# 🌟 1. 建立真实 Logo 映射字典
-# 这里使用了 SimpleIcons 的 CDN 服务，支持直接指定品牌色
+# 🌟 真实平台 Logo 映射字典 (使用 SimpleIcons CDN)
 PLATFORM_LOGOS = {
-    # 国内平台
-    "爱奇艺": "https://cdn.simpleicons.org/iqiyi/00CC33",       # 爱奇艺绿
-    "腾讯视频": "https://cdn.simpleicons.org/tencentqq/FF7B00", # 腾讯企鹅橙
+    "爱奇艺": "https://cdn.simpleicons.org/iqiyi/00CC33",
+    "腾讯视频": "https://cdn.simpleicons.org/tencentqq/FF7B00",
     "腾讯视频(海外版)": "https://cdn.simpleicons.org/tencentqq/FF7B00",
-    "优酷": "https://cdn.simpleicons.org/youku/00A1D6",         # 优酷蓝
-    "哔哩哔哩": "https://cdn.simpleicons.org/bilibili/00A1D6",  # B站蓝
-    "芒果TV": "https://cdn.simpleicons.org/mgtv/FF6600",        # 芒果橙 (如果没有则用默认)
-    
-    # 海外平台
-    "Netflix": "https://cdn.simpleicons.org/netflix/E50914",    # Netflix 红
-    "Disney+": "https://cdn.simpleicons.org/disneyplus/113CCF", # Disney 蓝
-    "Apple TV+": "https://cdn.simpleicons.org/appletv/000000",  # Apple 黑
-    "Amazon": "https://cdn.simpleicons.org/amazon/FF9900",      # Amazon 橙
-    "HBO": "https://cdn.simpleicons.org/hbo/000000",            # HBO 黑
-    "Viki": "https://cdn.simpleicons.org/viki/1D9CD8",          # Viki 蓝
-    
-    # 韩国电视台 (没有官方图标的用通用频道图标代替)
+    "优酷": "https://cdn.simpleicons.org/youku/00A1D6",
+    "哔哩哔哩": "https://cdn.simpleicons.org/bilibili/00A1D6",
+    "芒果TV": "https://cdn.simpleicons.org/mgtv/FF6600",
+    "Netflix": "https://cdn.simpleicons.org/netflix/E50914",
+    "Disney+": "https://cdn.simpleicons.org/disneyplus/113CCF",
+    "Apple TV+": "https://cdn.simpleicons.org/appletv/000000",
+    "Amazon": "https://cdn.simpleicons.org/amazon/FF9900",
+    "HBO": "https://cdn.simpleicons.org/hbo/000000",
+    "Viki": "https://cdn.simpleicons.org/viki/1D9CD8",
     "SBS": "https://cdn.simpleicons.org/sbs/000000",
     "tvN": "https://cdn.simpleicons.org/tvn/000000",
     "JTBC": "https://cdn.simpleicons.org/jtbc/000000",
@@ -33,17 +27,13 @@ def get_platform_badge(platform_name: str) -> str:
     if not platform_name:
         return "未知平台"
     
-    # 获取对应的 Logo 链接
     logo_url = PLATFORM_LOGOS.get(platform_name)
     
     if logo_url:
-        # 🌟 使用 HTML 的 img 标签，高度设为 16px，垂直居中对齐，并在右侧留一点空隙
         img_tag = f"<img src='{logo_url}' height='16' style='vertical-align:middle; margin-right:6px; margin-bottom:2px;' />"
         return f"{img_tag} {platform_name}"
     else:
-        # 如果字典里没有，就退回使用原来的电视图标
         return f"📺 {platform_name}"
-
 
 def _build_markdown(entries: list) -> str:
     blocks = []
@@ -52,7 +42,7 @@ def _build_markdown(entries: list) -> str:
         
         block = f"### 🎬 《{e['name']}》{new_tag}\n\n"
         
-        # 如果你还想保留海报，这里可以取消注释（注意：ShowDoc 里有时会裂图）
+        # 恢复海报展示 (利用国内 CDN)
         if e.get("poster_url"):
              block += f"<p align=\"center\"><img src=\"{e['poster_url']}\" width=\"220\" style=\"border-radius: 6px;\" /></p>\n\n"
 
@@ -60,7 +50,6 @@ def _build_markdown(entries: list) -> str:
         if e.get("country"):
             info_lines.append(f"📍 **地区**：{e['country']}")
         if e.get("platform"):
-            # 🌟 调用带 Logo 的格式化函数
             badge_platform = get_platform_badge(e['platform'])
             info_lines.append(f"📺 **平台**：{badge_platform}")
             
@@ -81,7 +70,6 @@ def _build_markdown(entries: list) -> str:
 
     separator = "\n\n<div style=\"text-align:center; color:#ccc;\">──────── ✦ ────────</div>\n\n"
     return separator.join(blocks)
-
 
 def _send_batch(entries: list, group_name: str):
     push_url = os.environ.get("SHOWDOC_PUSH_URL", "").strip()
@@ -124,7 +112,6 @@ def _send_batch(entries: list, group_name: str):
             print(f"[notify error] ShowDoc 推送失败: {result}", file=sys.stderr)
     except Exception as e:
         print(f"[notify error] 请求异常: {e}", file=sys.stderr)
-
 
 def send_notification(entries: list):
     kr_entries = [e for e in entries if e.get("kind") == "kr"]
