@@ -14,6 +14,7 @@ from notifier import send_notification, send_finish_notification
 STATE_FILE = "state.json"
 ICS_FILE = "dramas.ics"
 
+# 🌟 严格限制为纯视频网站（无卫视）
 MAINSTREAM_CN_PLATFORMS = {
     "爱奇艺", "腾讯视频", "腾讯视频(海外版)", "优酷", "芒果TV", "搜狐视频", "哔哩哔哩", "央视频"
 }
@@ -197,7 +198,6 @@ def main():
                 if not tv_id or not first_air: continue
                 if item.get("status") == "Ended": continue
                 
-                # 过滤：如果是今天及以后开播的，走定档逻辑
                 if first_air >= today_str:
                     detail = fetch_details(tv_id)
                     origin_codes = detail.get("origin_country_codes", [])
@@ -215,8 +215,6 @@ def main():
                     is_new = not old_notified.get(key) or old_notified.get(key, {}).get("first_air_date") != first_air
                     detail["is_new"] = is_new
                     current_entries[key] = {"first_air_date": first_air, "detail": detail}
-                
-                # 过滤：如果是最近 60 天开播的，放进追踪池
                 elif first_air < today_str:
                     if f"tmdb:{tv_id}" not in current_tracking:
                         current_tracking[f"tmdb:{tv_id}"] = {
@@ -226,37 +224,33 @@ def main():
         except Exception as e:
             print(f"  TMDB fetch error: {e}", file=sys.stderr)
 
-    # ================= 3. 豆瓣雷达补漏 (仅限晚间) =================
-    now_bj = datetime.now(ZoneInfo("Asia/Shanghai"))
-    if now_bj.hour >= 18:
-        print("[douban] 晚间时段，启动豆瓣雷达...", file=sys.stderr)
-        douban_titles = get_douban_pending()
-        for db_name in douban_titles:
-            tmdb_id = search_tmdb_by_name(db_name)
-            if not tmdb_id: continue
-            key = f"tmdb:{tmdb_id}"
-            if key in current_entries or key in current_tracking: continue
-            try:
-                detail = fetch_details(tmdb_id)
-                if detail.get("status") == "Ended": continue
-                origin_codes = detail.get("origin_country_codes", [])
-                if detail.get("original_language") == "ja" or "JP" in origin_codes: continue
-                if "CN" not in origin_codes or "台湾" in detail.get("country", "") or "香港" in detail.get("country", ""): continue
-                if detail.get("platform") not in MAINSTREAM_CN_PLATFORMS: continue
+    # ================= 3. 豆瓣雷达补漏 (全天候开启) =================
+    print("[douban] 启动豆瓣雷达扫描...", file=sys.stderr)
+    douban_titles = get_douban_pending()
+    for db_name in douban_titles:
+        tmdb_id = search_tmdb_by_name(db_name)
+        if not tmdb_id: continue
+        key = f"tmdb:{tmdb_id}"
+        if key in current_entries or key in current_tracking: continue
+        try:
+            detail = fetch_details(tmdb_id)
+            if detail.get("status") == "Ended": continue
+            origin_codes = detail.get("origin_country_codes", [])
+            if detail.get("original_language") == "ja" or "JP" in origin_codes: continue
+            if "CN" not in origin_codes or "台湾" in detail.get("country", "") or "香港" in detail.get("country", ""): continue
+            if detail.get("platform") not in MAINSTREAM_CN_PLATFORMS: continue
+            
+            first_air = detail.get("release_date", "")
+            if not first_air or first_air < today_str or first_air > date_to_str: continue
+            
+            if detail.get("poster_path"):
+                detail["poster_url"] = process_image_url(detail["poster_path"], "w500")
                 
-                first_air = detail.get("release_date", "")
-                if not first_air or first_air < today_str or first_air > date_to_str: continue
-                
-                if detail.get("poster_path"):
-                    detail["poster_url"] = process_image_url(detail["poster_path"], "w500")
-                    
-                detail["kind"] = "cn"
-                is_new = not old_notified.get(key) or old_notified.get(key, {}).get("first_air_date") != first_air
-                detail["is_new"] = is_new
-                current_entries[key] = {"first_air_date": first_air, "detail": detail}
-            except Exception: continue
-    else:
-        print("[douban] 非晚间时段，跳过豆瓣雷达扫描", file=sys.stderr)
+            detail["kind"] = "cn"
+            is_new = not old_notified.get(key) or old_notified.get(key, {}).get("first_air_date") != first_air
+            detail["is_new"] = is_new
+            current_entries[key] = {"first_air_date": first_air, "detail": detail}
+        except Exception: continue
 
     # ================= 4. 保存与推送 =================
     final_entries = {}
