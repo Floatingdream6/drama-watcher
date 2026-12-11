@@ -8,7 +8,7 @@ import requests
 import yaml
 
 from fetchers.tmdb import discover, fetch_details, _get
-from fetchers.douban import get_douban_pending
+from fetchers.douban import get_douban_pending, check_douban_finished
 from notifier import send_notification, send_finish_notification
 
 STATE_FILE = "state.json"
@@ -91,7 +91,7 @@ def generate_ics(notified: dict):
         desc_parts = [
             f"🏷️ 类型：{kind_label}（{country}）",
             f"📺 平台：{detail.get('platform', '未知')}",
-            f"📚 集数：共 {detail.get('total_episodes', 0)} 集",
+            f"📚 集数：全 {detail.get('total_episodes', 0)} 集",
             f"🎭 演员：{', '.join(detail.get('cast', []))}",
             "",
             f"📝 简介：\n{detail.get('summary', '暂无')}"
@@ -135,41 +135,57 @@ def main():
     
     today = date.today()
     today_str = today.isoformat()
-    # 为了追踪完结，我们需要查过去 60 天开播的剧
     past_60_days = (today - timedelta(days=60)).isoformat()
     date_to_str = (today + timedelta(days=window_days)).isoformat()
 
     old_state = load_state()
     old_notified = old_state.get("notified", {})
-    old_tracking = old_state.get("tracking", {}) # 🌟 完结追踪池
+    old_tracking = old_state.get("tracking", {})
     
     current_entries = {}
     current_tracking = {}
-    finished_entries = [] # 🌟 今天完结的剧
+    finished_entries = []
     
     # ================= 1. 完结监测池扫描 =================
-    # 遍历池子里的剧，去 TMDB 查最新状态
     print("[tracking] 扫描在播剧完结状态...", file=sys.stderr)
     for key, track_data in old_tracking.items():
         tv_id = track_data.get("tmdb_id")
+        drama_name = track_data.get("name")
         if not tv_id: continue
         try:
             detail = fetch_details(tv_id)
-            # 如果状态变成了 Ended (已完结) 或者最后一集的日期已经过了
+            is_finished = False
+            final_air_date = ""
+            
             if detail.get("status") == "Ended":
-                # 排除掉很久以前就完结的剧，只发最近完结的
-                if detail.get("last_air_date") and detail["last_air_date"] >= past_60_days:
+                is_finished = True
+                final_air_date = detail.get("last_air_date") or detail.get("last_ep_date")
+            elif detail.get("total_episodes", 0) > 0 and detail.get("last_ep_num") == detail.get("total_episodes"):
+                is_finished = True
+                final_air_date = detail.get("last_ep_date")
+            
+            if not is_finished and drama_name:
+                db_result = check_douban_finished(drama_name)
+                if db_result["is_finished"]:
+                    is_finished = True
+                    final_air_date = db_result["last_date"]
+                    detail["platform"] = detail.get("platform") or "国内平台"
+
+            if is_finished:
+                detail["last_air_date"] = final_air_date
+                if final_air_date and final_air_date >= past_60_days:
+                    if detail.get("poster_path"):
+                        detail["poster_url"] = process_image_url(detail["poster_path"], "w500")
+                    detail["kind"] = "kr" if detail.get("original_language") == "ko" else "cn"
                     finished_entries.append(detail)
-                # 既然完结了，就不留在追踪池里了
             else:
-                # 还在播，继续留在池子里
                 current_tracking[key] = {
                     "tmdb_id": tv_id,
-                    "name": detail["name"]
+                    "name": drama_name
                 }
         except Exception as e:
             print(f"  [tracking error] {key}: {e}", file=sys.stderr)
-            current_tracking[key] = track_data # 失败了也留着
+            current_tracking[key] = track_data 
 
     # ================= 2. TMDB 新剧扫描 =================
     for lang in ["ko", "zh"]:
@@ -179,8 +195,6 @@ def main():
                 tv_id = item.get("id")
                 first_air = (item.get("first_air_date") or "")[:10]
                 if not tv_id or not first_air: continue
-                
-                # 如果已经完结，忽略
                 if item.get("status") == "Ended": continue
                 
                 # 过滤：如果是今天及以后开播的，走定档逻辑
@@ -212,8 +226,7 @@ def main():
         except Exception as e:
             print(f"  TMDB fetch error: {e}", file=sys.stderr)
 
-    # ================= 3. 豆瓣雷达补漏 =================
-    # (为了简洁，豆瓣补漏逻辑仅保留定档，不再展开追踪池)
+    # ================= 3. 豆瓣雷达补漏 (仅限晚间) =================
     now_bj = datetime.now(ZoneInfo("Asia/Shanghai"))
     if now_bj.hour >= 18:
         print("[douban] 晚间时段，启动豆瓣雷达...", file=sys.stderr)
@@ -253,20 +266,17 @@ def main():
 
     generate_ics(final_entries)
     
-    # 保存双池状态
     save_state({
         "_initialized": True, 
         "notified": final_entries,
-        "tracking": current_tracking # 存下正在播的剧，明天继续查
+        "tracking": current_tracking
     })
 
-    # 发送定档通知
     if final_entries:
         entries_list = [v["detail"] for k, v in final_entries.items()]
         send_notification(entries_list)
         print(f"[notify] 触发定档推送", file=sys.stderr)
 
-    # 🌟 发送完结通知
     if finished_entries:
         send_finish_notification(finished_entries)
         print(f"[notify] 触发完结推送（{len(finished_entries)}部）", file=sys.stderr)
