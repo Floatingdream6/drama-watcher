@@ -62,22 +62,18 @@ def _send_batch(entries: list, group_name: str):
     date_str = now_bj.strftime("%Y年%m月%d日")
     
     title = f"🎬 {group_name}（共{total_count}部，新增{new_count}部）" if new_count > 0 else f"🎬 {group_name}（共{total_count}部）"
-        
     header_md = f"## 📅 {date_str}\n\n### 🎬 {group_name}\n\n"
     content = header_md + _build_markdown(entries)
     
-    payload = {"title": title, "content": content}
-    
     try:
-        resp = requests.post(push_url, json=payload, timeout=20)
+        resp = requests.post(push_url, json={"title": title, "content": content}, timeout=20)
         resp.raise_for_status()
         print(f"[notify] ShowDoc 成功推送 {title}", file=sys.stderr)
     except Exception as e:
         print(f"[notify error] 推送失败: {e}", file=sys.stderr)
 
 def send_notification(entries: list):
-    # 🌟 核心修改：排序逻辑
-    # is_new 为 True 的排前面；如果是同一组，按 release_date 排序
+    # 今日新增排前面，其余按首播日期排
     entries.sort(key=lambda x: (not x.get("is_new", False), x.get("release_date", "")))
     
     kr_entries = [e for e in entries if e.get("kind") == "kr"]
@@ -86,26 +82,40 @@ def send_notification(entries: list):
     if cn_entries: _send_batch(cn_entries, "国产剧定档")
     if kr_entries: _send_batch(kr_entries, "韩剧定档")
 
-# 🌟 新增完结通知函数
 def send_finish_notification(entries: list):
     push_url = os.environ.get("SHOWDOC_PUSH_URL", "").strip()
-    if not push_url or not entries: return
+    if not push_url or not entries: 
+        return
     
     blocks = []
     for e in entries:
-        block = f"### 🏁 《{e['name']}》已完结\n\n"
+        kind_label = "韩剧" if e.get("kind") == "kr" else "国产剧"
+        block = f"### 🏁 《{e['name']}》全剧终（{kind_label}）\n\n"
+        
         if e.get("poster_url"):
             block += f"<p align=\"center\"><img src=\"{e['poster_url']}\" width=\"180\" style=\"border-radius: 6px;\" /></p>\n\n"
-        block += f"> 🔗 **平台**：{get_platform_badge(e['platform'])}\n> 📚 **总集数**：全 {e['total_episodes']} 集\n> ⏰ **完结时间**：{e.get('last_air_date', '未知')}\n\n"
+            
+        info_lines = [
+            f"🏷️ **类型**：{kind_label}",
+            f"🔗 **平台**：{get_platform_badge(e.get('platform', ''))}",
+            f"📚 **总集数**：全 {e.get('total_episodes', '未知')} 集",
+            f"⏰ **完结时间**：{e.get('last_air_date', '未知')}"
+        ]
+        block += "> " + "  \n> ".join(info_lines) + "\n\n"
+        
         if e.get("source_url"):
-            block += f"[👉 查看详情]({e['source_url']})\n\n"
+            block += f"**[👉 前往 TMDB 查看完整详情]({e.get('source_url')})**\n\n"
+            
         blocks.append(block)
         
-    content = f"## 🎉 追剧完结播报\n\n" + "\n\n---\n\n".join(blocks)
+    header_md = f"## 🎉 今日追剧完结播报\n\n"
+    separator = "\n\n<div style=\"text-align:center; color:#ccc;\">──────── ✦ ────────</div>\n\n"
+    content = header_md + separator.join(blocks)
     title = f"🏁 剧集完结提醒（{len(entries)} 部）"
     
     try:
-        requests.post(push_url, json={"title": title, "content": content}, timeout=20)
+        resp = requests.post(push_url, json={"title": title, "content": content}, timeout=20)
+        resp.raise_for_status()
         print(f"[notify] ShowDoc 成功推送完结通知", file=sys.stderr)
     except Exception as e:
         print(f"[notify error] 完结推送失败: {e}", file=sys.stderr)
