@@ -3,9 +3,9 @@ import requests
 import zhconv
 
 BASE = "https://api.themoviedb.org/3"
+IMG_BASE = "https://image.tmdb.org/t/p/w500"
 TIMEOUT = 30
 
-# 平台名称映射字典
 PLATFORM_MAP = {
     "iQiyi": "爱奇艺", "iQIYI": "爱奇艺",
     "Tencent Video": "腾讯视频", "WeTV": "腾讯视频(海外版)",
@@ -64,18 +64,17 @@ def fetch_details(tv_id: int) -> dict:
         if name:
             cast.append(zhconv.convert(name, 'zh-cn'))
 
-    # 获取原始海报路径
     poster_path = data.get("poster_path") or ""
-
+    
+    # 🌟 提取平台名称和 Logo 路径
     networks = data.get("networks", [])
     raw_platform = networks[0].get("name", "暂无数据") if networks else "暂无数据"
+    platform_logo_path = networks[0].get("logo_path", "") if networks else ""
     platform = PLATFORM_MAP.get(raw_platform, zhconv.convert(raw_platform, 'zh-cn'))
 
-    origin_countries_raw = data.get("origin_country", [])
-    original_language = data.get("original_language", "")
-
+    origin_countries = data.get("origin_country", [])
     country_map = {"CN": "中国大陆", "TW": "中国台湾", "HK": "中国香港", "KR": "韩国", "JP": "日本"}
-    countries_zh = [country_map.get(c, c) for c in origin_countries_raw]
+    countries_zh = [country_map.get(c, c) for c in origin_countries]
     country = ", ".join(countries_zh) if countries_zh else "未知"
 
     show_name = data.get("name") or data.get("original_name") or ""
@@ -102,10 +101,11 @@ def fetch_details(tv_id: int) -> dict:
         "release_date": release_date[:10] if release_date else "",
         "cast": list(dict.fromkeys(cast))[:20],
         "summary": summary,
-        "poster_path": poster_path,
+        "poster_path": poster_path,               # 供上传图床用
+        "platform_logo_path": platform_logo_path, # 供上传图床用
         "source_url": f"https://www.themoviedb.org/tv/{tv_id}?language=zh-CN",
         "platform": platform,
         "country": country,
-        "origin_country_codes": origin_countries_raw,
-        "original_language": original_language
+        "origin_country_codes": origin_countries,
+        "original_language": data.get("original_language", "")
     }
