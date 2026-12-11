@@ -38,7 +38,7 @@ def discover(language: str, date_from: str, date_to: str, origin_country: list[s
             "with_original_language": language,
             "first_air_date.gte": date_from,
             "first_air_date.lte": date_to,
-            "with_status": "0|1|2", 
+            "with_status": "0|1|2|3", # 0=Returning, 1=Planned, 2=In Prod, 3=Ended
             "sort_by": "first_air_date.asc",
             "page": page,
         }
@@ -66,10 +66,8 @@ def fetch_details(tv_id: int) -> dict:
 
     poster_path = data.get("poster_path") or ""
     
-    # 🌟 提取平台名称和 Logo 路径
     networks = data.get("networks", [])
     raw_platform = networks[0].get("name", "暂无数据") if networks else "暂无数据"
-    platform_logo_path = networks[0].get("logo_path", "") if networks else ""
     platform = PLATFORM_MAP.get(raw_platform, zhconv.convert(raw_platform, 'zh-cn'))
 
     origin_countries = data.get("origin_country", [])
@@ -95,17 +93,24 @@ def fetch_details(tv_id: int) -> dict:
             if valid_dates:
                 release_date = sorted(valid_dates)[0]
 
+    # 🌟 新增：提取总集数和状态
+    total_episodes = data.get("number_of_episodes", 0)
+    status = data.get("status", "") # "Ended", "Returning Series", "Canceled"
+    last_air_date = data.get("last_air_date", "")
+
     return {
         "tmdb_id": tv_id,
         "name": show_name,
         "release_date": release_date[:10] if release_date else "",
         "cast": list(dict.fromkeys(cast))[:20],
         "summary": summary,
-        "poster_path": poster_path,               # 供上传图床用
-        "platform_logo_path": platform_logo_path, # 供上传图床用
+        "poster_path": poster_path,
         "source_url": f"https://www.themoviedb.org/tv/{tv_id}?language=zh-CN",
         "platform": platform,
         "country": country,
         "origin_country_codes": origin_countries,
-        "original_language": data.get("original_language", "")
+        "original_language": data.get("original_language", ""),
+        "total_episodes": total_episodes, # 🌟 总集数
+        "status": status,                 # 🌟 状态
+        "last_air_date": last_air_date    # 🌟 最后一集播出时间
     }
