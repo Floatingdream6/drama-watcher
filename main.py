@@ -13,11 +13,9 @@ from notifier import send_notification
 
 STATE_FILE = "state.json"
 ICS_FILE = "dramas.ics"
-POSTER_DIR = "posters"
 
-# 🌟 确保这里填的是你自己的 GitHub 用户名和仓库名
-GITHUB_USER = "Floatingdream6"
-GITHUB_REPO = "drama-watcher"
+# 🌟 全局图片缓存，防止同一个平台 Logo 重复上传
+IMG_CACHE = {}
 
 def load_state() -> dict:
     if os.path.exists(STATE_FILE):
@@ -31,21 +29,6 @@ def load_state() -> dict:
 def save_state(state: dict):
     with open(STATE_FILE, "w", encoding="utf-8") as f:
         json.dump(state, f, ensure_ascii=False, indent=2)
-
-def download_poster(path: str):
-    if not path: return
-    os.makedirs(POSTER_DIR, exist_ok=True)
-    local_file = os.path.join(POSTER_DIR, path.lstrip('/'))
-    if not os.path.exists(local_file):
-        try:
-            url = f"https://image.tmdb.org/t/p/w500{path}"
-            resp = requests.get(url, timeout=15)
-            if resp.status_code == 200:
-                with open(local_file, "wb") as f:
-                    f.write(resp.content)
-                print(f"  [img] 下载海报: {path}", file=sys.stderr)
-        except Exception as e:
-            print(f"  [img error] 下载失败: {e}", file=sys.stderr)
 
 def escape_ical_text(text: str) -> str:
     if not text: return ""
@@ -66,6 +49,34 @@ def fold_line(line: str) -> str:
             current_bytes += char_bytes
     if current_line: result.append(current_line)
     return "\r\n".join(result)
+
+# 🌟 核心功能：转存图片到 SM.MS
+def process_image_url(path, size="w500"):
+    if not path: return ""
+    if path in IMG_CACHE: return IMG_CACHE[path]
+    
+    tmdb_url = f"https://image.tmdb.org/t/p/{size}{path}"
+    try:
+        img_resp = requests.get(tmdb_url, timeout=10)
+        if img_resp.status_code != 200:
+            return tmdb_url
+            
+        # 上传到 SM.MS（稳定的免费图床）
+        files = {'smfile': img_resp.content}
+        up_resp = requests.post('https://sm.ms/api/v2/upload', files=files, timeout=15)
+        up_data = up_resp.json()
+        
+        if up_data.get("success"):
+            url = up_data["data"]["url"]
+        elif up_data.get("code") == "image_repeated":
+            url = up_data["images"] # 如果之前传过，直接拿旧链接
+        else:
+            url = tmdb_url # 上传失败，退回 TMDB 原链接
+            
+        IMG_CACHE[path] = url
+        return url
+    except Exception:
+        return tmdb_url
 
 def generate_ics(notified: dict):
     lines = [
@@ -109,10 +120,6 @@ def generate_ics(notified: dict):
             fold_line(f"DESCRIPTION:{escape_ical_text(desc)}")
         ]
         
-        # 🌟 删除了这两行，不再生成顶部的 URL 快捷方式
-        # if source_url:
-        #     event_lines.append(fold_line(f"URL:{source_url}"))
-            
         event_lines.append("END:VEVENT")
         lines.extend(event_lines)
             
@@ -162,21 +169,18 @@ def main():
                 origin_codes = detail.get("origin_country_codes", [])
                 original_lang = detail.get("original_language", "")
                 
-                # 🌟 黑白名单严格拦截
                 if original_lang == "ja" or "JP" in origin_codes: continue
                 if "台湾" in detail.get("country", "") or "香港" in detail.get("country", ""): continue
                 if lang == "zh" and "CN" not in origin_codes: continue
                 if lang == "ko" and "KR" not in origin_codes: continue
                 
-                # 🌟 下载海报并生成极速 CDN 链接
+                # 🌟 上传海报和 Logo 到图床
                 if detail.get("poster_path"):
-                    download_poster(detail["poster_path"])
-                    detail["poster_url"] = f"https://fastly.jsdelivr.net/gh/{GITHUB_USER}/{GITHUB_REPO}@main/posters{detail['poster_path']}"
-                else:
-                    detail["poster_url"] = ""
+                    detail["poster_url"] = process_image_url(detail["poster_path"], "w500")
+                if detail.get("platform_logo_path"):
+                    detail["platform_logo_url"] = process_image_url(detail["platform_logo_path"], "w92")
 
                 detail["kind"] = "kr" if lang == "ko" else "cn"
-                detail["source"] = "tmdb" # 🌟 打上 TMDB 标签
                 key = f"tmdb:{tv_id}"
                 is_new = not old_notified.get(key) or old_notified.get(key, {}).get("first_air_date") != first_air
                 detail["is_new"] = is_new
@@ -192,13 +196,11 @@ def main():
         for db_name in douban_titles:
             tmdb_id = search_tmdb_by_name(db_name)
             if not tmdb_id: continue
-                
             key = f"tmdb:{tmdb_id}"
             if key in current_entries: continue
                 
             try:
                 detail = fetch_details(tmdb_id)
-                
                 origin_codes = detail.get("origin_country_codes", [])
                 original_lang = detail.get("original_language", "")
                 
@@ -208,34 +210,22 @@ def main():
                 first_air = detail.get("release_date", "")
                 if not first_air or first_air < today_str or first_air > date_to_str: continue
                 
+                # 🌟 上传海报和 Logo 到图床
                 if detail.get("poster_path"):
-                    download_poster(detail["poster_path"])
-                    detail["poster_url"] = f"https://fastly.jsdelivr.net/gh/{GITHUB_USER}/{GITHUB_REPO}@main/posters{detail['poster_path']}"
-                else:
-                    detail["poster_url"] = ""
+                    detail["poster_url"] = process_image_url(detail["poster_path"], "w500")
+                if detail.get("platform_logo_path"):
+                    detail["platform_logo_url"] = process_image_url(detail["platform_logo_path"], "w92")
                     
                 detail["kind"] = "cn"
-                detail["source"] = "douban" # 🌟 打上豆瓣标签
                 is_new = not old_notified.get(key) or old_notified.get(key, {}).get("first_air_date") != first_air
                 detail["is_new"] = is_new
                 current_entries[key] = {"first_air_date": first_air, "detail": detail}
-                print(f"  + [豆瓣雷达捕获] {detail['name']} ({first_air})", file=sys.stderr)
             except Exception:
                 continue
     else:
         print("[douban] 非晚间时段，跳过豆瓣雷达扫描", file=sys.stderr)
 
-    # ================= 3. 清理废弃海报 =================
-    for old_key, old_data in old_notified.items():
-        if old_key not in current_entries:
-            old_poster = old_data.get("detail", {}).get("poster_path")
-            if old_poster:
-                file_path = os.path.join(POSTER_DIR, old_poster.lstrip('/'))
-                if os.path.exists(file_path):
-                    os.remove(file_path)
-                    print(f"  [img] 删除废弃海报: {old_poster}", file=sys.stderr)
-
-    # ================= 4. 保存与推送 =================
+    # ================= 3. 保存与推送 =================
     final_entries = {}
     for k, v in current_entries.items():
         if v["first_air_date"] >= today_str:
