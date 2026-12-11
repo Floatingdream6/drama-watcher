@@ -4,40 +4,32 @@ import sys
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
-# 建立真实 Logo 映射字典（如果图床坏了，可以换回 Emoji）
-PLATFORM_LOGOS = {
-    "爱奇艺": "https://cdn.simpleicons.org/iqiyi/00CC33",
-    "腾讯视频": "https://cdn.simpleicons.org/tencentqq/FF7B00",
-    "腾讯视频(海外版)": "https://cdn.simpleicons.org/tencentqq/FF7B00",
-    "优酷": "https://cdn.simpleicons.org/youku/00A1D6",
-    "哔哩哔哩": "https://cdn.simpleicons.org/bilibili/00A1D6",
-    "芒果TV": "https://cdn.simpleicons.org/mgtv/FF6600",
-    "Netflix": "https://cdn.simpleicons.org/netflix/E50914",
-    "Disney+": "https://cdn.simpleicons.org/disneyplus/113CCF",
-    "Apple TV+": "https://cdn.simpleicons.org/appletv/000000",
-    "Amazon": "https://cdn.simpleicons.org/amazon/FF9900",
-    "HBO": "https://cdn.simpleicons.org/hbo/000000",
-    "Viki": "https://cdn.simpleicons.org/viki/1D9CD8",
-    "SBS": "https://cdn.simpleicons.org/sbs/000000",
-    "tvN": "https://cdn.simpleicons.org/tvn/000000",
-    "JTBC": "https://cdn.simpleicons.org/jtbc/000000",
+# 🌟 终极方案：用高度定制的 Emoji 代替 Logo 图片（永远不会裂图，永远对齐）
+PLATFORM_BADGES = {
+    "爱奇艺": "🟢 ", 
+    "腾讯视频": "🐧 ", 
+    "腾讯视频(海外版)": "🐧 ",
+    "优酷": "🟠 ", 
+    "芒果TV": "🥭 ", 
+    "哔哩哔哩": "📺 ",
+    "Netflix": "🅽 ", 
+    "Disney+": "🏰 ", 
+    "Apple TV+": "🍎 ",
+    "Amazon": "🛒 ", 
+    "HBO": "👑 ", 
+    "SBS": "🇰🇷 ", 
+    "tvN": "🇰🇷 ", 
+    "JTBC": "🇰🇷 ", 
+    "KBS": "🇰🇷 ", 
+    "MBC": "🇰🇷 ", 
+    "Viki": "🌐 ",
 }
 
 def get_platform_badge(platform_name: str) -> str:
-    if not platform_name:
-        return "未知平台"
-    
-    logo_url = PLATFORM_LOGOS.get(platform_name)
-    
-    if logo_url:
-        # 🌟 双重限制大法：同时限制宽高属性，防止在 ShowDoc 里撑爆屏幕
-        img_tag = (
-            f"<img src='{logo_url}' width='32' height='16' "
-            f"style='max-width:32px; max-height:16px; vertical-align:middle; margin-right:6px; margin-bottom:2px;' />"
-        )
-        return f"{img_tag} {platform_name}"
-    else:
-        return f"📺 {platform_name}"
+    if not platform_name or platform_name == "暂无数据":
+        return "❓ 暂无数据"
+    # 从字典里找，找不到就用默认的 🎬
+    return PLATFORM_BADGES.get(platform_name, "🎬 ") + platform_name
 
 
 def _build_markdown(entries: list) -> str:
@@ -47,7 +39,7 @@ def _build_markdown(entries: list) -> str:
         
         block = f"### 🎬 《{e['name']}》{new_tag}\n\n"
         
-        # 如果你之前加了本地图床代码，这里海报已经可以显示了
+        # 海报保留（既然你之前说海报能加载出来，我们就留着）
         if e.get("poster_url"):
              block += f"<p align=\"center\"><img src=\"{e['poster_url']}\" width=\"220\" style=\"border-radius: 6px;\" /></p>\n\n"
 
@@ -56,7 +48,8 @@ def _build_markdown(entries: list) -> str:
             info_lines.append(f"📍 **地区**：{e['country']}")
         if e.get("platform"):
             badge_platform = get_platform_badge(e['platform'])
-            info_lines.append(f"📺 **平台**：{badge_platform}")
+            # 🌟 把外层的 📺 换成了 🔗，避免和内层的 Emoji 重复
+            info_lines.append(f"🔗 **平台**：{badge_platform}")
             
         info_lines.append(f"⏰ **首播**：{e['release_date']}")
         block += "> " + "  \n> ".join(info_lines) + "\n\n"
@@ -120,7 +113,6 @@ def _send_batch(entries: list, group_name: str):
         print(f"[notify error] 请求异常: {e}", file=sys.stderr)
 
 
-# 🌟 这就是刚才报错缺失的函数！
 def send_notification(entries: list):
     kr_entries = [e for e in entries if e.get("kind") == "kr"]
     cn_entries = [e for e in entries if e.get("kind") == "cn"]
