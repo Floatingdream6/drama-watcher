@@ -1,28 +1,58 @@
 import requests
 import sys
+from datetime import date
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 16_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148",
-    "Referer": "https://m.douban.com/tv/"
+    "Referer": "https://m.douban.com/"
 }
 
 def get_douban_pending():
-    """获取豆瓣最新更新的待播剧列表"""
-    titles = []
-    # 🌟 修改 1：sort=time 按最新更新时间排序
-    # 🌟 修改 2：page_limit 拉到 100，抓取更多冷门剧
     url = "https://movie.douban.com/j/search_subjects?type=tv&tag=待播&sort=time&page_limit=100&page_start=0"
-    
     try:
         resp = requests.get(url, headers=HEADERS, timeout=15)
         resp.raise_for_status()
         data = resp.json()
-        
+        titles = []
         for item in data.get("subjects", []):
             title = item.get("title")
-            if title:
-                titles.append(title)
+            if title: titles.append(title)
         return titles
     except Exception as e:
         print(f"  [douban error] 获取豆瓣数据失败: {e}", file=sys.stderr)
         return []
+
+def check_douban_finished(drama_name: str) -> dict:
+    try:
+        search_url = f"https://m.douban.com/rexxar/api/v2/search?q={requests.utils.quote(drama_name)}"
+        resp = requests.get(search_url, headers=HEADERS, timeout=10)
+        items = resp.json().get("items", [])
+        
+        subject_id = None
+        for item in items:
+            target = item.get("target", {})
+            if target.get("type") == "tv" and target.get("title") == drama_name:
+                subject_id = target.get("id")
+                break
+                
+        if not subject_id:
+            return {"is_finished": False, "last_date": ""}
+            
+        ep_url = f"https://m.douban.com/rexxar/api/v2/tv/{subject_id}/episodes"
+        ep_resp = requests.get(ep_url, headers=HEADERS, timeout=10)
+        episodes = ep_resp.json().get("episodes", [])
+        
+        if not episodes:
+            return {"is_finished": False, "last_date": ""}
+            
+        last_ep = episodes[-1]
+        air_date = last_ep.get("air_date", "")
+        
+        if air_date and air_date <= date.today().isoformat():
+            return {"is_finished": True, "last_date": air_date}
+            
+        return {"is_finished": False, "last_date": ""}
+        
+    except Exception as e:
+        print(f"  [douban check error] {drama_name}: {e}", file=sys.stderr)
+        return {"is_finished": False, "last_date": ""}
