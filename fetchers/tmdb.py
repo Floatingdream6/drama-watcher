@@ -38,7 +38,7 @@ def discover(language: str, date_from: str, date_to: str, origin_country: list[s
             "with_original_language": language,
             "first_air_date.gte": date_from,
             "first_air_date.lte": date_to,
-            "with_status": "0|1|2|3", # 0=Returning, 1=Planned, 2=In Prod, 3=Ended
+            "with_status": "0|1|2|3", 
             "sort_by": "first_air_date.asc",
             "page": page,
         }
@@ -93,10 +93,13 @@ def fetch_details(tv_id: int) -> dict:
             if valid_dates:
                 release_date = sorted(valid_dates)[0]
 
-    # 🌟 新增：提取总集数和状态
     total_episodes = data.get("number_of_episodes", 0)
-    status = data.get("status", "") # "Ended", "Returning Series", "Canceled"
+    status = data.get("status", "")
     last_air_date = data.get("last_air_date", "")
+    
+    last_ep = data.get("last_episode_to_air") or {}
+    last_ep_num = last_ep.get("episode_number", 0)
+    last_ep_date = last_ep.get("air_date", "")
 
     return {
         "tmdb_id": tv_id,
@@ -110,7 +113,9 @@ def fetch_details(tv_id: int) -> dict:
         "country": country,
         "origin_country_codes": origin_countries,
         "original_language": data.get("original_language", ""),
-        "total_episodes": total_episodes, # 🌟 总集数
-        "status": status,                 # 🌟 状态
-        "last_air_date": last_air_date    # 🌟 最后一集播出时间
+        "total_episodes": total_episodes,
+        "status": status,
+        "last_air_date": last_air_date,
+        "last_ep_num": last_ep_num,
+        "last_ep_date": last_ep_date
     }
