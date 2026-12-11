@@ -8,38 +8,22 @@ X-WR-TIMEZONE:Asia/Shanghai
 REFRESH-INTERVAL;VALUE=DURATION:PT1H
 X-PUBLISHED-TTL:PT1H
 BEGIN:VEVENT
-UID:tmdb:340019-20261210@drama-watcher
-DTSTAMP:20261210T040217Z
-DTSTART;TZID=Asia/Shanghai:20261210T200000
-DTEND;TZID=Asia/Shanghai:20261210T220000
-SUMMARY:[韩剧] 沉睡的公主和做梦的恶魔 首播
-DESCRIPTION:🏷️ 类型：韩剧（韩国）\n📺 平台：Lezhin Snac
- k\n🎭 演员：姜珉熙\, 赵允\n\n📝 简介：\n讲述了照顾着
- 陷入昏迷的女友并以此度日的宇敏，在看到夜空中划过
- 的彗星后许下了“想要重新去爱”的愿望，随后与宣称
- 能帮他实现愿望而现身的恶魔哈娜相遇后展开的故事。\
- n\n🔗 详情链接：https://www.themoviedb.org/tv/340019?language=zh-C
- N
-URL:https://www.themoviedb.org/tv/340019?language=zh-CN
-END:VEVENT
-BEGIN:VEVENT
 UID:tmdb:256726-20261211@drama-watcher
-DTSTAMP:20261210T040217Z
+DTSTAMP:20261211T063142Z
 DTSTART;TZID=Asia/Shanghai:20261211T200000
 DTEND;TZID=Asia/Shanghai:20261211T220000
 SUMMARY:[韩剧] 梦响年代 首播
 DESCRIPTION:🏷️ 类型：韩剧（韩国）\n📺 平台：Netflix\n
  🎭 演员：宋慧乔\, 孔刘\, 金雪炫\, 车胜元\, 李荷妮\, 
- 罗文姬\, 김정우\n\n📝 简介：\n《梦响年代》以 20 世纪 
+ 罗文姬\, 金正宇\n\n📝 简介：\n《梦响年代》以 20 世纪 
  60 至 80 年代那个肆无忌惮又冷酷无情的韩国娱乐圈为背
  景，刻画了一群几乎一无所有的人如何孤注一掷，为实
  现功成名就的梦想而不懈追逐。\n\n🔗 详情链接：https:/
  /www.themoviedb.org/tv/256726?language=zh-CN
-URL:https://www.themoviedb.org/tv/256726?language=zh-CN
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:322884-20261212@drama-watcher
-DTSTAMP:20261210T040217Z
+DTSTAMP:20261211T063142Z
 DTSTART;TZID=Asia/Shanghai:20261212T200000
 DTEND;TZID=Asia/Shanghai:20261212T220000
 SUMMARY:[韩剧] 老板，禁止办公室恋爱 首播
@@ -51,25 +35,27 @@ DESCRIPTION:🏷️ 类型：韩剧（韩国）\n📺 平台：暂无数
  同，他们究竟能否将“禁止办公室恋情”这一规则坚守
  到最后呢？\n\n🔗 详情链接：https://www.themoviedb.org/tv/3228
  84?language=zh-CN
-URL:https://www.themoviedb.org/tv/322884?language=zh-CN
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:345176-20261216@drama-watcher
-DTSTAMP:20261210T040217Z
+DTSTAMP:20261211T063142Z
 DTSTART;TZID=Asia/Shanghai:20261216T200000
 DTEND;TZID=Asia/Shanghai:20261216T220000
 SUMMARY:[韩剧] 全知次爱视角 首播
 DESCRIPTION:🏷️ 类型：韩剧（韩国）\n📺 平台：TikTok\n
  🎭 演员：全珉稶 (J-Min)\, Kim I-on\, 徐竟培\, 金成旼\, 张
- 汝遵\n\n📝 简介：\nCloser，等等。这次你不能闭上眼睛
- 了。我在舞台上就爱上了你，看来在电视剧里我又一次
- 爱上了你……\n\n🔗 详情链接：https://www.themoviedb.org/tv/3
- 45176?language=zh-CN
-URL:https://www.themoviedb.org/tv/345176?language=zh-CN
+ 汝遵\n\n📝 简介：\n为了见到自己最爱的偶像刘敏浩而
+ 成为经纪人的高恩雅，却偏偏与自己最讨厌的成员姜泰
+ 温互换了灵魂。在过着彼此生活的过程中，两人虽然经
+ 常吵吵闹闹，却也逐渐坠入爱河。然而，随着泰温的继
+ 姐姜奎莉的执念以及隐藏的收养真相浮出水面，两人迎
+ 来了危机；最终，他们开始理解彼此的伤痛，并为了守
+ 护爱情而并肩对抗困境。\n\n🔗 详情链接：https://www.them
+ oviedb.org/tv/345176?language=zh-CN
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:338742-20261217@drama-watcher
-DTSTAMP:20261210T040217Z
+DTSTAMP:20261211T063142Z
 DTSTART;TZID=Asia/Shanghai:20261217T200000
 DTEND;TZID=Asia/Shanghai:20261217T220000
 SUMMARY:[韩剧] 边缘人变成万人迷 首播
@@ -94,11 +80,10 @@ DESCRIPTION:🏷️ 类型：韩剧（韩国）\n📺 平台：Lezhin Snac
  深。这绝不是一个单纯的校园暴力故事。这是一个关于\
  n\n🔗 详情链接：https://www.themoviedb.org/tv/338742?language=zh-C
  N
-URL:https://www.themoviedb.org/tv/338742?language=zh-CN
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:344555-20261218@drama-watcher
-DTSTAMP:20261210T040217Z
+DTSTAMP:20261211T063142Z
 DTSTART;TZID=Asia/Shanghai:20261218T200000
 DTEND;TZID=Asia/Shanghai:20261218T220000
 SUMMARY:[韩剧] Who Knew a Card Could Do This? 首播
@@ -107,11 +92,10 @@ DESCRIPTION:🏷️ 类型：韩剧（韩国）\n📺 平台：ENA\n🎭
  w featuring the instinct-driven Pani Bottle and the logic-driven Gwedo wi
  th new guests every episode!\n\n🔗 详情链接：https://www.themovied
  b.org/tv/344555?language=zh-CN
-URL:https://www.themoviedb.org/tv/344555?language=zh-CN
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:302986-20261225@drama-watcher
-DTSTAMP:20261210T040217Z
+DTSTAMP:20261211T063142Z
 DTSTART;TZID=Asia/Shanghai:20261225T200000
 DTEND;TZID=Asia/Shanghai:20261225T220000
 SUMMARY:[韩剧] 重返你的球场 首播
@@ -122,11 +106,10 @@ DESCRIPTION:🏷️ 类型：韩剧（韩国）\n📺 平台：MBC\n🎭
  脚步的棒球选手，在遇见律师出身的经纪人后，重新开
  启回归赛场旅程的故事。\n\n🔗 详情链接：https://www.them
  oviedb.org/tv/302986?language=zh-CN
-URL:https://www.themoviedb.org/tv/302986?language=zh-CN
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:344317-20261229@drama-watcher
-DTSTAMP:20261210T040217Z
+DTSTAMP:20261211T063142Z
 DTSTART;TZID=Asia/Shanghai:20261229T200000
 DTEND;TZID=Asia/Shanghai:20261229T220000
 SUMMARY:[韩剧] High Korea: Under the Influence 首播
@@ -135,11 +118,10 @@ DESCRIPTION:🏷️ 类型：韩剧（韩国）\n📺 平台：Netflix\n
  st 30 minutes. Discover the stark reality behind South Korea's alarming d
  rug crisis in this chilling docuseries.\n\n🔗 详情链接：https://ww
  w.themoviedb.org/tv/344317?language=zh-CN
-URL:https://www.themoviedb.org/tv/344317?language=zh-CN
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:338603-20261231@drama-watcher
-DTSTAMP:20261210T040217Z
+DTSTAMP:20261211T063142Z
 DTSTART;TZID=Asia/Shanghai:20261231T200000
 DTEND;TZID=Asia/Shanghai:20261231T220000
 SUMMARY:[韩剧] Muhan Company: HAWASOO Never Die 首播
@@ -147,11 +129,10 @@ DESCRIPTION:🏷️ 类型：韩剧（韩国）\n📺 平台：wavve\n🎭
   演员：Park Myung-soo\, Jeong Jun-ha\, Yoon Doo-joon\, Bae Yoon-kyung\
  , 강여정\, Kang Ki-doong\n\n📝 简介：\n\n\n🔗 详情链接：ht
  tps://www.themoviedb.org/tv/338603?language=zh-CN
-URL:https://www.themoviedb.org/tv/338603?language=zh-CN
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:314941-20270104@drama-watcher
-DTSTAMP:20261210T040217Z
+DTSTAMP:20261211T063142Z
 DTSTART;TZID=Asia/Shanghai:20270104T200000
 DTEND;TZID=Asia/Shanghai:20270104T220000
 SUMMARY:[韩剧] 退休要员管理组 首播
@@ -161,11 +142,10 @@ DESCRIPTION:🏷️ 类型：韩剧（韩国）\n📺 平台：tvN\n🎭
  联手追捕一名潜伏在犯罪组织幕后超过25年的内线的欢
  喜冤家剧。\n\n🔗 详情链接：https://www.themoviedb.org/tv/3149
  41?language=zh-CN
-URL:https://www.themoviedb.org/tv/314941?language=zh-CN
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:248334-20270106@drama-watcher
-DTSTAMP:20261210T040217Z
+DTSTAMP:20261211T063142Z
 DTSTART;TZID=Asia/Shanghai:20270106T200000
 DTEND;TZID=Asia/Shanghai:20270106T220000
 SUMMARY:[韩剧] 魅惑 首播
@@ -175,45 +155,10 @@ DESCRIPTION:🏷️ 类型：韩剧（韩国）\n📺 平台：Disney+\n
  托为一位与世隔绝、魅力四射的女子宋贞花画像，却意
  外揭开了她的秘密。\n\n🔗 详情链接：https://www.themoviedb
  .org/tv/248334?language=zh-CN
-URL:https://www.themoviedb.org/tv/248334?language=zh-CN
-END:VEVENT
-BEGIN:VEVENT
-UID:tmdb:325866-20261210@drama-watcher
-DTSTAMP:20261210T040217Z
-DTSTART;TZID=Asia/Shanghai:20261210T200000
-DTEND;TZID=Asia/Shanghai:20261210T220000
-SUMMARY:[国产剧] 胜意昭华 首播
-DESCRIPTION:🏷️ 类型：国产剧（中国大陆）\n📺 平台：
- 芒果TV\n🎭 演员：赵弈钦\, 邵芸\, 林子璐\, 辛鹏\, 姚宇
- 航\n\n📝 简介：\n上一世，温顺自卑的秦胜意一生苦乐
- 皆由他人，终究，做了那不公世道的刀下鬼。重来一次
- ，她决意挣脱厄运，她将自己炼成最锋利的刃，和离脱
- 身后，娘家相逼，她假扮王妃入郡王府，与萧霁云联手
- 抵御继母暗算，追查旧案，几番生死相依终令恶人伏法
- 。这一次，胜意要为自己而活！\n\n🔗 详情链接：https:/
- /www.themoviedb.org/tv/325866?language=zh-CN
-URL:https://www.themoviedb.org/tv/325866?language=zh-CN
-END:VEVENT
-BEGIN:VEVENT
-UID:tmdb:319022-20261210@drama-watcher
-DTSTAMP:20261210T040217Z
-DTSTART;TZID=Asia/Shanghai:20261210T200000
-DTEND;TZID=Asia/Shanghai:20261210T220000
-SUMMARY:[国产剧] 刺灯 首播
-DESCRIPTION:🏷️ 类型：国产剧（中国大陆）\n📺 平台：Ga
- gaOOLala\n🎭 演员：姚旺\, 曾文凯\, 余星乐\, 白嘉豪\, 黄
- 建霖\n\n📝 简介：\n清冷孤傲的化学工程师楚慈，为报
- 血海深仇，隐忍蛰伏于暴戾偏执的权贵韩越身边。一场
- 充满占有欲的强取豪夺，演变成两个灵魂在爱恨边缘的
- 极致博弈。当复仇的利刃最终刺向过往，这段在鲜血与
- 硝烟中挣扎的虐恋，究竟是沉沦后的毁灭，还是余生里
- 的救赎？\n\n🔗 详情链接：https://www.themoviedb.org/tv/319022?
- language=zh-CN
-URL:https://www.themoviedb.org/tv/319022?language=zh-CN
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:254480-20261211@drama-watcher
-DTSTAMP:20261210T040217Z
+DTSTAMP:20261211T063142Z
 DTSTART;TZID=Asia/Shanghai:20261211T200000
 DTEND;TZID=Asia/Shanghai:20261211T220000
 SUMMARY:[国产剧] 火场追凶 首播
@@ -227,11 +172,10 @@ DESCRIPTION:🏷️ 类型：国产剧（中国大陆）\n📺 平台：
  现，深埋在他心底的一桩陈年旧案被再度挖出，令人惊
  愕的真相逐渐浮出水面。\n\n🔗 详情链接：https://www.them
  oviedb.org/tv/254480?language=zh-CN
-URL:https://www.themoviedb.org/tv/254480?language=zh-CN
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:345162-20261212@drama-watcher
-DTSTAMP:20261210T040217Z
+DTSTAMP:20261211T063142Z
 DTSTART;TZID=Asia/Shanghai:20261212T200000
 DTEND;TZID=Asia/Shanghai:20261212T220000
 SUMMARY:[国产剧] 风景这边独好 首播
@@ -244,11 +188,10 @@ DESCRIPTION:🏷️ 类型：国产剧（中国大陆）\n📺 平台：
  支线，呈现国共双方的斗争与战略博弈，最终交汇于长
  征。\n\n🔗 详情链接：https://www.themoviedb.org/tv/345162?langua
  ge=zh-CN
-URL:https://www.themoviedb.org/tv/345162?language=zh-CN
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:284200-20261216@drama-watcher
-DTSTAMP:20261210T040217Z
+DTSTAMP:20261211T063142Z
 DTSTART;TZID=Asia/Shanghai:20261216T200000
 DTEND;TZID=Asia/Shanghai:20261216T220000
 SUMMARY:[国产剧] 新聊斋 首播
@@ -258,11 +201,24 @@ DESCRIPTION:🏷️ 类型：国产剧（中国大陆）\n📺 平台：
  花木鸟兽皆有灵。人有妖性，妖生人心。东方怪谈经典
  再现，一卷《聊斋》，断阴阳善恶，绘世间百态。\n\n
  🔗 详情链接：https://www.themoviedb.org/tv/284200?language=zh-CN
-URL:https://www.themoviedb.org/tv/284200?language=zh-CN
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb:233970-20261216@drama-watcher
+DTSTAMP:20261211T063142Z
+DTSTART;TZID=Asia/Shanghai:20261216T200000
+DTEND;TZID=Asia/Shanghai:20261216T220000
+SUMMARY:[国产剧] 广州风云 首播
+DESCRIPTION:🏷️ 类型：国产剧（中国大陆）\n📺 平台：
+ 爱奇艺\n🎭 演员：朱亚文\, 俞灏明\, 文咏珊\, 余皑磊\, 
+ 芦芳生\n\n📝 简介：\n讲述了晚清时期一众粤商，在风
+ 云变幻的历史浪潮中的种种经历。意图在中西方文化的
+ 碰撞里，呈现民族精神的形与魂，在当下“文化出海”
+ 的浪潮中，弘扬我国的文化自信。\n\n🔗 详情链接：http
+ s://www.themoviedb.org/tv/233970?language=zh-CN
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:297921-20261217@drama-watcher
-DTSTAMP:20261210T040217Z
+DTSTAMP:20261211T063142Z
 DTSTART;TZID=Asia/Shanghai:20261217T200000
 DTEND;TZID=Asia/Shanghai:20261217T220000
 SUMMARY:[国产剧] 雪中悍刀行 首播
@@ -274,11 +230,10 @@ DESCRIPTION:🏷️ 类型：国产剧（中国大陆）\n📺 平台：
  ，而是悍然出刀，直面庙堂与江湖的双重杀局，实现自
  己的谋篇布局，并层层揭开母亲吴素之死的真相。\n\n
  🔗 详情链接：https://www.themoviedb.org/tv/297921?language=zh-CN
-URL:https://www.themoviedb.org/tv/297921?language=zh-CN
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:333482-20261225@drama-watcher
-DTSTAMP:20261210T040217Z
+DTSTAMP:20261211T063142Z
 DTSTART;TZID=Asia/Shanghai:20261225T200000
 DTEND;TZID=Asia/Shanghai:20261225T220000
 SUMMARY:[国产剧] Love Warriors 首播
@@ -286,11 +241,10 @@ DESCRIPTION:🏷️ 类型：国产剧（中国大陆）\n📺 平台：Ga
  gaOOLala\n🎭 演员：Orion Dai\, Angelo Yu\, Jackson Zhang\, Ethan Zha
  ng\n\n📝 简介：\n\n\n🔗 详情链接：https://www.themoviedb.org/
  tv/333482?language=zh-CN
-URL:https://www.themoviedb.org/tv/333482?language=zh-CN
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:342259-20261230@drama-watcher
-DTSTAMP:20261210T040217Z
+DTSTAMP:20261211T063142Z
 DTSTART;TZID=Asia/Shanghai:20261230T200000
 DTEND;TZID=Asia/Shanghai:20261230T220000
 SUMMARY:[国产剧] 旷野自驾加载中 首播
@@ -300,11 +254,10 @@ DESCRIPTION:🏷️ 类型：国产剧（中国大陆）\n📺 平台：
  户外旅行综艺节目，也是《密室大逃脱》的衍生旅行团
  综。\n\n🔗 详情链接：https://www.themoviedb.org/tv/342259?langua
  ge=zh-CN
-URL:https://www.themoviedb.org/tv/342259?language=zh-CN
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:336620-20261230@drama-watcher
-DTSTAMP:20261210T040217Z
+DTSTAMP:20261211T063142Z
 DTSTART;TZID=Asia/Shanghai:20261230T200000
 DTEND;TZID=Asia/Shanghai:20261230T220000
 SUMMARY:[国产剧] 闽都侠仙传之靖姑 首播
@@ -316,27 +269,5 @@ DESCRIPTION:🏷️ 类型：国产剧（中国大陆）\n📺 平台：bi
  霸的执念。陈靖姑“持大道济苍生”，为追求正道奉献
  了自己的一生。\n\n🔗 详情链接：https://www.themoviedb.org/t
  v/336620?language=zh-CN
-URL:https://www.themoviedb.org/tv/336620?language=zh-CN
-END:VEVENT
-BEGIN:VEVENT
-UID:tmdb:345300-20270104@drama-watcher
-DTSTAMP:20261210T040217Z
-DTSTART;TZID=Asia/Shanghai:20270104T200000
-DTEND;TZID=Asia/Shanghai:20270104T220000
-SUMMARY:[国产剧] えちなな 首播
-DESCRIPTION:🏷️ 类型：国产剧（中国大陆）\n📺 平台：
- 暂无数据\n🎭 演员：\n\n📝 简介：\n上班族如月葵是一
- 个希望能与恋人每天都甜蜜黏在一起的“求爱过度男子
- ”，但每次都因为沉重的爱意导致恋爱无法长久。某天
- 夜晚，失恋买醉的葵在居酒屋醉倒，误将服务员——年
- 下大学生黑濑伊织当成了社交软件上的约会对象并主动
- 搭讪。翌日清晨，记忆全失的葵在酒店醒来，发现伊织
- 就躺在自己身边。令人意外的是，面对葵沉重的爱情观
- ，伊织竟然毫不介意，反而直言“就算是每周十次我也
- 完全可以”。性格截然相反、在恋爱关键时刻总是笨拙
- 空回的两个人，就此展开了一场吵吵闹闹、既甜蜜又有
- 些刺激的轻快爱情故事。\n\n🔗 详情链接：https://www.them
- oviedb.org/tv/345300?language=zh-CN
-URL:https://www.themoviedb.org/tv/345300?language=zh-CN
 END:VEVENT
 END:VCALENDAR
