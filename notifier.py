@@ -13,15 +13,22 @@ PLATFORM_BADGES = {
     "tvN": "🇰🇷 ", "JTBC": "🇰🇷 ", "KBS": "🇰🇷 ", "MBC": "🇰🇷 ", "Viki": "🌐 ",
 }
 
-def get_platform_badge(platform_name: str, logo_url: str) -> str:
+def get_platform_badge(platform_name: str) -> str:
     if not platform_name:
         return "未知平台"
-    # 🌟 如果有图床传上来的 Logo 链接，优先显示图片
+    
+    # 获取对应的 Logo 链接
+    logo_url = PLATFORM_LOGOS.get(platform_name)
+    
     if logo_url:
-        img_tag = f"<img src='{logo_url}' height='16' style='vertical-align:middle; margin-right:6px; margin-bottom:2px;' />"
+        # 🌟 终极限制大法：同时限制 HTML 属性和 CSS 样式
+        img_tag = (
+            f"<img src='{logo_url}' width='32' height='16' "
+            f"style='max-width:32px; max-height:16px; vertical-align:middle; margin-right:6px; margin-bottom:2px;' />"
+        )
         return f"{img_tag} {platform_name}"
-    # 如果没拿到图，退回 Emoji
-    return PLATFORM_BADGES.get(platform_name, "📺 ") + platform_name
+    else:
+        return f"📺 {platform_name}"
 
 
 def _build_markdown(entries: list) -> str:
