@@ -73,12 +73,9 @@ def _send_batch(entries: list, group_name: str):
         print(f"[notify error] 推送失败: {e}", file=sys.stderr)
 
 def send_notification(entries: list):
-    # 今日新增排前面，其余按首播日期排
     entries.sort(key=lambda x: (not x.get("is_new", False), x.get("release_date", "")))
-    
     kr_entries = [e for e in entries if e.get("kind") == "kr"]
     cn_entries = [e for e in entries if e.get("kind") == "cn"]
-    
     if cn_entries: _send_batch(cn_entries, "国产剧定档")
     if kr_entries: _send_batch(kr_entries, "韩剧定档")
 
