@@ -186,7 +186,7 @@ def main():
     for lang in ["ko", "zh"]:
         try:
             items = discover(lang, past_60_days, date_to_str, disc.get("origin_country"))
-            print(f"[TMDB] lang={lang} 检索到 {len(items)} 部", file=sys.stderr) # 🌟 打印 TMDB 检索数量
+            print(f"[TMDB] lang={lang} 检索到 {len(items)} 部", file=sys.stderr)
             for item in items:
                 tv_id = item.get("id")
                 first_air = (item.get("first_air_date") or "")[:10]
@@ -196,10 +196,17 @@ def main():
                 if first_air >= today_str:
                     detail = fetch_details(tv_id)
                     origin_codes = detail.get("origin_country_codes", [])
-                    if detail.get("original_language") == "ja" or "JP" in origin_codes: continue
-                    if "台湾" in detail.get("country", "") or "香港" in detail.get("country", ""): continue
-                    if lang == "zh" and "CN" not in origin_codes: continue
-                    if lang == "ko" and "KR" not in origin_codes: continue
+                    
+                    # 🌟 详细打印被拦截的原因
+                    if detail.get("original_language") == "ja" or "JP" in origin_codes: 
+                        print(f"  [skip TMDB] 日剧: {detail['name']}", file=sys.stderr)
+                        continue
+                    if "台湾" in detail.get("country", "") or "香港" in detail.get("country", ""): 
+                        print(f"  [skip TMDB] 港台剧: {detail['name']}", file=sys.stderr)
+                        continue
+                    if lang == "zh" and "CN" not in origin_codes: 
+                        print(f"  [skip TMDB] 非大陆: {detail['name']}", file=sys.stderr)
+                        continue
                     
                     platform = detail.get("platform", "")
                     if lang == "zh" and platform != "暂无数据":
@@ -221,15 +228,14 @@ def main():
         except Exception as e:
             print(f"  TMDB fetch error: {e}", file=sys.stderr)
 
-    # ================= 3. 豆瓣雷达补漏 =================
+    # ================= 3. 豆瓣雷达补漏 (全天候开启) =================
     print("[douban] 启动豆瓣雷达扫描...", file=sys.stderr)
     douban_titles = get_douban_pending()
     print(f"[douban] 豆瓣返回了 {len(douban_titles)} 部待播剧", file=sys.stderr)
     
     for db_name in douban_titles:
         tmdb_id = search_tmdb_by_name(db_name)
-        if not tmdb_id: 
-            continue # TMDB 搜不到，不打印了，太刷屏
+        if not tmdb_id: continue
         key = f"tmdb:{tmdb_id}"
         if key in current_entries or key in current_tracking: continue
         try:
