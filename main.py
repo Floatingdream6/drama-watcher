@@ -146,7 +146,6 @@ def main():
     
     # ================= 1. 完结监测池扫描 =================
     print("[tracking] 扫描在播剧完结状态...", file=sys.stderr)
-    # 只在晚上21点之后去查豆瓣完结，白天不查，防止超时阻塞
     check_db_finish = datetime.now(ZoneInfo("Asia/Shanghai")).hour >= 18
 
     for key, track_data in old_tracking.items():
@@ -165,7 +164,6 @@ def main():
                 is_finished = True
                 final_air_date = detail.get("last_ep_date")
             
-            # 只有在晚上，且 TMDB 说没完结时，才去查豆瓣
             if not is_finished and drama_name and check_db_finish:
                 db_result = check_douban_finished(drama_name)
                 if db_result["is_finished"]:
@@ -216,49 +214,35 @@ def main():
                     is_new = not old_notified.get(key) or old_notified.get(key, {}).get("first_air_date") != first_air
                     detail["is_new"] = is_new
                     current_entries[key] = {"first_air_date": first_air, "detail": detail}
+                    print(f"  + [TMDB 捕获] {detail['name']} ({first_air})", file=sys.stderr)
                 elif first_air < today_str:
                     if f"tmdb:{tv_id}" not in current_tracking:
                         current_tracking[f"tmdb:{tv_id}"] = {"tmdb_id": tv_id, "name": item.get("name")}
         except Exception as e:
             pass
 
-    # ================= 3. 豆瓣雷达补漏 (全天候开启，终极日志) =================
+    # ================= 3. 豆瓣雷达补漏 =================
     print("[douban] 启动豆瓣雷达扫描...", file=sys.stderr)
     douban_titles = get_douban_pending()
     print(f"[douban] 豆瓣返回了 {len(douban_titles)} 部待播剧", file=sys.stderr)
     
     for db_name in douban_titles:
         tmdb_id = search_tmdb_by_name(db_name)
-        if not tmdb_id: 
-            print(f"  [skip Douban] TMDB搜不到: {db_name}", file=sys.stderr)
-            continue
+        if not tmdb_id: continue
         key = f"tmdb:{tmdb_id}"
         if key in current_entries or key in current_tracking: continue
         try:
             detail = fetch_details(tmdb_id)
-            if detail.get("status") == "Ended": 
-                print(f"  [skip Douban] 已完结: {db_name}", file=sys.stderr)
-                continue
+            if detail.get("status") == "Ended": continue
             origin_codes = detail.get("origin_country_codes", [])
-            if detail.get("original_language") == "ja" or "JP" in origin_codes: 
-                print(f"  [skip Douban] 日剧: {db_name}", file=sys.stderr)
-                continue
-            if "CN" not in origin_codes or "台湾" in detail.get("country", "") or "香港" in detail.get("country", ""): 
-                print(f"  [skip Douban] 非大陆: {db_name}", file=sys.stderr)
-                continue
+            if detail.get("original_language") == "ja" or "JP" in origin_codes: continue
+            if "CN" not in origin_codes or "台湾" in detail.get("country", "") or "香港" in detail.get("country", ""): continue
             
             platform = detail.get("platform", "")
-            if platform != "暂无数据" and not any(k in platform for k in MAINSTREAM_KEYWORDS): 
-                print(f"  [skip Douban] 非主流平台: {db_name} ({platform})", file=sys.stderr)
-                continue
+            if platform != "暂无数据" and not any(k in platform for k in MAINSTREAM_KEYWORDS): continue
             
             first_air = detail.get("release_date", "")
-            if not first_air: 
-                print(f"  [skip Douban] TMDB无日期: {db_name}", file=sys.stderr)
-                continue
-            if first_air < today_str or first_air > date_to_str: 
-                print(f"  [skip Douban] 日期不在窗口内: {db_name} ({first_air})", file=sys.stderr)
-                continue
+            if not first_air or first_air < today_str or first_air > date_to_str: continue
             
             if detail.get("poster_path"):
                 detail["poster_url"] = process_image_url(detail["poster_path"], "w500")
@@ -268,8 +252,7 @@ def main():
             detail["is_new"] = is_new
             current_entries[key] = {"first_air_date": first_air, "detail": detail}
             print(f"  + [豆瓣捕获] {detail['name']} ({first_air})", file=sys.stderr)
-        except Exception as e: 
-            continue
+        except Exception: continue
 
     # ================= 4. 保存与推送 =================
     final_entries = {}
