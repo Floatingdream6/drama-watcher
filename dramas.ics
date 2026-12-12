@@ -9,7 +9,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT1H
 X-PUBLISHED-TTL:PT1H
 BEGIN:VEVENT
 UID:tmdb:322884-20261212@drama-watcher
-DTSTAMP:20261212T034017Z
+DTSTAMP:20261212T034503Z
 DTSTART;TZID=Asia/Shanghai:20261212T200000
 DTEND;TZID=Asia/Shanghai:20261212T220000
 SUMMARY:[韩剧] 老板，禁止办公室恋爱 首播
@@ -24,7 +24,7 @@ DESCRIPTION:🏷️ 类型：韩剧（韩国）\n📺 平台：暂无数
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:345176-20261216@drama-watcher
-DTSTAMP:20261212T034017Z
+DTSTAMP:20261212T034503Z
 DTSTART;TZID=Asia/Shanghai:20261216T200000
 DTEND;TZID=Asia/Shanghai:20261216T220000
 SUMMARY:[韩剧] 偏偏和最讨厌的偶像交换身体 首播
@@ -41,7 +41,7 @@ DESCRIPTION:🏷️ 类型：韩剧（韩国）\n📺 平台：TikTok\n
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:338742-20261217@drama-watcher
-DTSTAMP:20261212T034017Z
+DTSTAMP:20261212T034503Z
 DTSTART;TZID=Asia/Shanghai:20261217T200000
 DTEND;TZID=Asia/Shanghai:20261217T220000
 SUMMARY:[韩剧] 边缘人变成万人迷 首播
@@ -69,7 +69,7 @@ DESCRIPTION:🏷️ 类型：韩剧（韩国）\n📺 平台：Lezhin Snac
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:344555-20261218@drama-watcher
-DTSTAMP:20261212T034017Z
+DTSTAMP:20261212T034503Z
 DTSTART;TZID=Asia/Shanghai:20261218T200000
 DTEND;TZID=Asia/Shanghai:20261218T220000
 SUMMARY:[韩剧] Who Knew a Card Could Do This? 首播
@@ -81,7 +81,7 @@ DESCRIPTION:🏷️ 类型：韩剧（韩国）\n📺 平台：ENA\n📚
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:302986-20261225@drama-watcher
-DTSTAMP:20261212T034017Z
+DTSTAMP:20261212T034503Z
 DTSTART;TZID=Asia/Shanghai:20261225T200000
 DTEND;TZID=Asia/Shanghai:20261225T220000
 SUMMARY:[韩剧] 重返你的球场 首播
@@ -95,7 +95,7 @@ DESCRIPTION:🏷️ 类型：韩剧（韩国）\n📺 平台：MBC\n📚
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:344317-20261229@drama-watcher
-DTSTAMP:20261212T034017Z
+DTSTAMP:20261212T034503Z
 DTSTART;TZID=Asia/Shanghai:20261229T200000
 DTEND;TZID=Asia/Shanghai:20261229T220000
 SUMMARY:[韩剧] High Korea: Under the Influence 首播
@@ -107,7 +107,7 @@ DESCRIPTION:🏷️ 类型：韩剧（韩国）\n📺 平台：Netflix\n
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:338603-20261231@drama-watcher
-DTSTAMP:20261212T034017Z
+DTSTAMP:20261212T034503Z
 DTSTART;TZID=Asia/Shanghai:20261231T200000
 DTEND;TZID=Asia/Shanghai:20261231T220000
 SUMMARY:[韩剧] Muhan Company: HAWASOO Never Die 首播
@@ -119,7 +119,7 @@ DESCRIPTION:🏷️ 类型：韩剧（韩国）\n📺 平台：wavve\n📚
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:314941-20270104@drama-watcher
-DTSTAMP:20261212T034017Z
+DTSTAMP:20261212T034503Z
 DTSTART;TZID=Asia/Shanghai:20270104T200000
 DTEND;TZID=Asia/Shanghai:20270104T220000
 SUMMARY:[韩剧] 退休要员管理组 首播
@@ -132,7 +132,7 @@ DESCRIPTION:🏷️ 类型：韩剧（韩国）\n📺 平台：tvN\n📚
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:248334-20270106@drama-watcher
-DTSTAMP:20261212T034017Z
+DTSTAMP:20261212T034503Z
 DTSTART;TZID=Asia/Shanghai:20270106T200000
 DTEND;TZID=Asia/Shanghai:20270106T220000
 SUMMARY:[韩剧] 魅惑 首播
@@ -144,18 +144,111 @@ DESCRIPTION:🏷️ 类型：韩剧（韩国）\n📺 平台：Disney+\n
  ：https://www.themoviedb.org/tv/248334?language=zh-CN
 END:VEVENT
 BEGIN:VEVENT
-UID:tmdb:336620-20261230@drama-watcher
-DTSTAMP:20261212T034017Z
+UID:tmdb:345162-20261212@drama-watcher
+DTSTAMP:20261212T034503Z
+DTSTART;TZID=Asia/Shanghai:20261212T200000
+DTEND;TZID=Asia/Shanghai:20261212T220000
+SUMMARY:[国产剧] 风景这边独好 首播
+DESCRIPTION:🏷️ 类型：国产剧（中国大陆）\n📺 平台：
+ 爱奇艺\n📚 集数：全 1 集\n🎭 演员：王韦智\, 迟帅\, 
+ 金靖承\, 蒲巴甲\n\n📝 简介：\n全剧以红军主力的武装
+ 斗争与根据地建设为主线，展现从秋收起义、井冈山会
+ 师、反围剿到长征及三大主力会师的历程。同时，以中
+ 央特科为核心的上海地下斗争，以及蒋介石与国民党阵
+ 营的围剿行动为两条支线，呈现国共双方的斗争与战略
+ 博弈，最终交汇于长征。\n\n🔗 详情链接：https://www.them
+ oviedb.org/tv/345162?language=zh-CN
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb:344182-20261214@drama-watcher
+DTSTAMP:20261212T034503Z
+DTSTART;TZID=Asia/Shanghai:20261214T200000
+DTEND;TZID=Asia/Shanghai:20261214T220000
+SUMMARY:[国产剧] 大事件 首播
+DESCRIPTION:🏷️ 类型：国产剧（中国大陆）\n📺 平台：
+ 爱奇艺\n📚 集数：全 1 集\n🎭 演员：郑家彬\, 蒋璐霞\n
+ \n📝 简介：\n寒冬雪夜，上峰市接连发生银行持枪劫案
+ 与司机命案，刑警张天瑜发现两案手法与五年前导致师
+ 父殉职的赌场爆炸案相似，决心追查真相。面对高智商
+ 悍匪韩北野及其军师设下的连环陷阱，以及丧子后寻求
+ 私下复仇的陆远航，张天瑜在多方势力的生死博弈中坚
+ 守职责，逐步揭开案件真相。\n\n🔗 详情链接：https://ww
+ w.themoviedb.org/tv/344182?language=zh-CN
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb:284200-20261216@drama-watcher
+DTSTAMP:20261212T034503Z
+DTSTART;TZID=Asia/Shanghai:20261216T200000
+DTEND;TZID=Asia/Shanghai:20261216T220000
+SUMMARY:[国产剧] 新聊斋 首播
+DESCRIPTION:🏷️ 类型：国产剧（中国大陆）\n📺 平台：
+ 腾讯视频\n📚 集数：全 40 集\n🎭 演员：张淼怡\, 常华
+ 森\, 苏棋\, 马昕墨\n\n📝 简介：\n市井民间，奇诡异现
+ 。人妖神鬼通世故，花木鸟兽皆有灵。人有妖性，妖生
+ 人心。东方怪谈经典再现，一卷《聊斋》，断阴阳善恶
+ ，绘世间百态。\n\n🔗 详情链接：https://www.themoviedb.org/t
+ v/284200?language=zh-CN
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb:233970-20261216@drama-watcher
+DTSTAMP:20261212T034503Z
+DTSTART;TZID=Asia/Shanghai:20261216T200000
+DTEND;TZID=Asia/Shanghai:20261216T220000
+SUMMARY:[国产剧] 广州风云 首播
+DESCRIPTION:🏷️ 类型：国产剧（中国大陆）\n📺 平台：
+ 爱奇艺\n📚 集数：全 28 集\n🎭 演员：朱亚文\, 俞灏明\
+ , 文咏珊\, 余皑磊\, 芦芳生\n\n📝 简介：\n讲述了晚清时
+ 期一众粤商，在风云变幻的历史浪潮中的种种经历。意
+ 图在中西方文化的碰撞里，呈现民族精神的形与魂，在
+ 当下“文化出海”的浪潮中，弘扬我国的文化自信。\n\n
+ 🔗 详情链接：https://www.themoviedb.org/tv/233970?language=zh-CN
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb:297921-20261217@drama-watcher
+DTSTAMP:20261212T034503Z
+DTSTART;TZID=Asia/Shanghai:20261217T200000
+DTEND;TZID=Asia/Shanghai:20261217T220000
+SUMMARY:[国产剧] 雪中悍刀行 首播
+DESCRIPTION:🏷️ 类型：国产剧（中国大陆）\n📺 平台：
+ 腾讯视频\n📚 集数：全 2 集\n🎭 演员：烽火戏诸侯\n\n
+ 📝 简介：\n三年六千里苦旅，天下第一纨绔徐凤年重返
+ 北凉。面对父亲徐骁，他明白这把北凉刀终归要握在自
+ 己手中。这一次，仆从老黄以命为帖，恭请世子入江湖
+ 。徐凤年不再藏锋，而是悍然出刀，直面庙堂与江湖的
+ 双重杀局，实现自己的谋篇布局，并层层揭开母亲吴素
+ 之死的真相。\n\n🔗 详情链接：https://www.themoviedb.org/tv/2
+ 97921?language=zh-CN
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb:327266-20261226@drama-watcher
+DTSTAMP:20261212T034503Z
+DTSTART;TZID=Asia/Shanghai:20261226T200000
+DTEND;TZID=Asia/Shanghai:20261226T220000
+SUMMARY:[国产剧] 新生 首播
+DESCRIPTION:🏷️ 类型：国产剧（中国大陆）\n📺 平台：
+ 暂无数据\n📚 集数：全 1 集\n🎭 演员：胡博文\, 陈建
+ 宇\, 侯明炫\, 闫睿豪\n\n📝 简介：\n豪门浪子周燎游戏
+ 人间，肆意玩弄他人感情。直到他盯上了孤僻清冷的穷
+ 学生秦湛，试图将其作为新的猎物。然而，这场捕猎游
+ 戏悄然反转。秦湛的羊皮下，藏着极度偏执与疯狂的掌
+ 控欲。看穿周燎的虚伪后，秦湛设下陷阱，用最强硬的
+ 手段将他囚禁于私人领地。从金钱博弈到灵魂禁锢，周
+ 燎在逃跑与惩罚中体验自己种下的恶果。这是一场恶人
+ 与疯子的极限拉扯，也是两个灵魂在黑暗中“咎由自取
+ ”的致命沉沦。\n\n🔗 详情链接：https://www.themoviedb.org/t
+ v/327266?language=zh-CN
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb:342259-20261230@drama-watcher
+DTSTAMP:20261212T034503Z
 DTSTART;TZID=Asia/Shanghai:20261230T200000
 DTEND;TZID=Asia/Shanghai:20261230T220000
-SUMMARY:[国产剧] 闽都侠仙传之靖姑 首播
+SUMMARY:[国产剧] 旷野自驾加载中 首播
 DESCRIPTION:🏷️ 类型：国产剧（中国大陆）\n📺 平台：
- 哔哩哔哩\n📚 集数：全 15 集\n🎭 演员：季冠霖\n\n📝 
- 简介：\n古代闽地妖邪横行，百姓饱受疾苦。女侠陈靖
- 姑师从正一道许真君，收灵虎江峦儿为义妹，破解蜘蛛
- 精的“缠丝登仙阵”；助石夹二妖摆脱雷击之苦，通过
- “捉迷藏”游戏化解角山霸的执念。陈靖姑“持大道济
- 苍生”，为追求正道奉献了自己的一生。\n\n🔗 详情链
- 接：https://www.themoviedb.org/tv/336620?language=zh-CN
+ 芒果TV\n📚 集数：全 1 集\n🎭 演员：许凯\, 大张伟\, 周
+ 笔畅\, 彭昱畅\, 张真源\n\n📝 简介：\n《旷野自驾加载
+ 中》是芒果TV推出的户外旅行综艺节目，也是《密室大
+ 逃脱》的衍生旅行团综。\n\n🔗 详情链接：https://www.them
+ oviedb.org/tv/342259?language=zh-CN
 END:VEVENT
 END:VCALENDAR
