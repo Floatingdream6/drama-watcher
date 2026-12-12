@@ -68,7 +68,6 @@ def process_image_url(path, size="w500"):
     except Exception:
         return tmdb_url
 
-# 🌟 核心修复：增加了 old_notified 参数，用于给旧剧发“死亡通知书”
 def generate_ics(notified: dict, old_notified: dict):
     lines = [
         "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Drama Watcher//CN",
@@ -78,7 +77,6 @@ def generate_ics(notified: dict, old_notified: dict):
         "X-PUBLISHED-TTL:PT1H"
     ]
     
-    # 1. 生成今天及未来的剧
     for key, data in notified.items():
         detail = data.get("detail")
         if not detail or not detail.get("release_date"): continue
@@ -111,13 +109,12 @@ def generate_ics(notified: dict, old_notified: dict):
         ]
         lines.extend(event_lines)
         
-    # 🌟 2. 核心清理：找出今天之前开播的剧，发给 iOS 强制删除
+    # 清理昨天的过期剧
     for key, data in old_notified.items():
         if key not in notified:
             detail = data.get("detail")
             if not detail or not detail.get("release_date"): continue
             
-            # 将过期剧的时间设置为 1970 年，并打上 CANCELLED 标签
             old_date_str = "19700101"
             kind_label = "韩剧" if detail.get("kind") == "kr" else "国产剧"
             summary_text = f"[{kind_label}] {detail['name']} (已开播)"
@@ -147,7 +144,6 @@ def main():
     
     today = date.today()
     today_str = today.isoformat()
-    yesterday_str = (today - timedelta(days=1)).isoformat()
     past_60_days = (today - timedelta(days=60)).isoformat()
     date_to_str = (today + timedelta(days=window_days)).isoformat()
 
@@ -188,7 +184,8 @@ def main():
 
             if is_finished:
                 detail["last_air_date"] = final_air_date
-                if final_air_date in [today_str, yesterday_str]:
+                # 🌟 核心修复：只判断是不是今天
+                if final_air_date == today_str:
                     if detail.get("poster_path"):
                         detail["poster_url"] = process_image_url(detail["poster_path"], "w500")
                     detail["kind"] = "kr" if detail.get("original_language") == "ko" else "cn"
@@ -203,7 +200,6 @@ def main():
     for lang in ["ko", "zh"]:
         try:
             items = discover(lang, past_60_days, date_to_str, disc.get("origin_country"))
-            print(f"[TMDB] lang={lang} 检索到 {len(items)} 部", file=sys.stderr)
             for item in items:
                 tv_id = item.get("id")
                 first_air = (item.get("first_air_date") or "")[:10]
@@ -222,8 +218,7 @@ def main():
                     
                     platform = detail.get("platform", "")
                     if lang == "zh" and platform != "暂无数据":
-                        if not any(k in platform for k in MAINSTREAM_KEYWORDS):
-                            continue
+                        if not any(k in platform for k in MAINSTREAM_KEYWORDS): continue
                     
                     if detail.get("poster_path"):
                         detail["poster_url"] = process_image_url(detail["poster_path"], "w500")
@@ -233,12 +228,11 @@ def main():
                     is_new = not old_notified.get(key) or old_notified.get(key, {}).get("first_air_date") != first_air
                     detail["is_new"] = is_new
                     current_entries[key] = {"first_air_date": first_air, "detail": detail}
-                    print(f"  + [{lang.upper()} 捕获] {detail['name']} ({first_air})", file=sys.stderr)
                 elif first_air < today_str:
                     if f"tmdb:{tv_id}" not in current_tracking:
                         current_tracking[f"tmdb:{tv_id}"] = {"tmdb_id": tv_id, "name": item.get("name")}
         except Exception as e:
-            print(f"  TMDB fetch error: {e}", file=sys.stderr)
+            pass
 
     # ================= 3. 保存与推送 =================
     final_entries = {}
@@ -246,19 +240,15 @@ def main():
         if v["first_air_date"] >= today_str:
             final_entries[k] = v
 
-    # 🌟 将旧的推送数据传给生成器，用于彻底干掉昨天的幽灵剧
     generate_ics(final_entries, old_notified)
-    
     save_state({"_initialized": True, "notified": final_entries, "tracking": current_tracking})
 
     if final_entries:
         entries_list = [v["detail"] for k, v in final_entries.items()]
         send_notification(entries_list)
-        print(f"[notify] 触发定档推送", file=sys.stderr)
 
     if finished_entries:
         send_finish_notification(finished_entries)
-        print(f"[notify] 触发完结推送（{len(finished_entries)}部）", file=sys.stderr)
 
 if __name__ == "__main__":
     main()
