@@ -21,8 +21,8 @@ def _build_markdown(entries: list) -> str:
     for e in entries:
         new_tag = " 🔥 [今日新定档]" if e.get("is_new") else ""
         
-        # 🌟 核心修改 1：剧集标题居中 + 加大字号 (使用 h3)
-        block = f"<div align=\"center\"><h3>🎬 《{e['name']}》{new_tag}</h3></div>\n\n"
+        # 🌟 核心修改：把 h3 换成 h2，并加上 font-size 样式，让剧名更大更醒目
+        block = f"<div align=\"center\"><h2 style=\"font-size: 24px; margin-bottom: 10px;\">🎬 《{e['name']}》{new_tag}</h2></div>\n\n"
         
         if e.get("poster_url"):
              block += f"<p align=\"center\"><img src=\"{e['poster_url']}\" width=\"220\" style=\"border-radius: 6px;\" referrerpolicy=\"no-referrer\" /></p>\n\n"
@@ -52,12 +52,13 @@ def _send_batch(entries: list, group_name: str):
     date_str = now_bj.strftime("%Y年%m月%d日")
     
     if new_count > 0:
-        title = f"🎬 {group_name}（待播{total_count}部，新定档{new_count}部）"
+        sub_title = f"🎬 {group_name}（待播{total_count}部，新定档{new_count}部）"
+        title = f"🎬 {group_name}（新定档{new_count}部）"
     else:
+        sub_title = f"🎬 {group_name}（待播{total_count}部）"
         title = f"🎬 {group_name}（待播{total_count}部）"
         
-    # 🌟 核心修改 2：日期标题居中 + 加大字号 (使用 h2)
-    header_md = f"<div align=\"center\"><h2>📅 {date_str}</h2></div>\n\n"
+    header_md = f"<div align=\"center\"><h3>📅 {date_str} | {sub_title}</h3></div>\n\n"
         
     content = header_md + _build_markdown(entries)
     
@@ -82,8 +83,8 @@ def send_finish_notification(entries: list):
     for e in entries:
         kind_label = "韩剧" if e.get("kind") == "kr" else "国产剧"
         
-        # 🌟 核心修改 3：完结播报的剧名也居中放大
-        block = f"<div align=\"center\"><h3>🏁 《{e['name']}》全剧终（{kind_label}）</h3></div>\n\n"
+        # 🌟 完结播报的标题也同步放大
+        block = f"<div align=\"center\"><h2 style=\"font-size: 24px; margin-bottom: 10px;\">🏁 《{e['name']}》全剧终（{kind_label}）</h2></div>\n\n"
         
         if e.get("poster_url"):
             block += f"<p align=\"center\"><img src=\"{e['poster_url']}\" width=\"180\" style=\"border-radius: 6px;\" referrerpolicy=\"no-referrer\" /></p>\n\n"
