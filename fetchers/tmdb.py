@@ -6,6 +6,7 @@ BASE = "https://api.themoviedb.org/3"
 IMG_BASE = "https://image.tmdb.org/t/p/w500"
 TIMEOUT = 30
 
+# 主流平台名称映射
 PLATFORM_MAP = {
     "iQiyi": "爱奇艺", "iQIYI": "爱奇艺",
     "Tencent Video": "腾讯视频", "WeTV": "腾讯视频(海外版)",
@@ -14,6 +15,16 @@ PLATFORM_MAP = {
     "Netflix": "Netflix", "Disney+": "Disney+", "Apple TV+": "Apple TV+",
     "Amazon": "Amazon Prime Video", "HBO": "HBO", "Viki": "Viki",
     "tvN": "tvN", "JTBC": "JTBC", "SBS": "SBS", "KBS": "KBS", "MBC": "MBC"
+}
+
+# 🌟 TMDB 官方为这些平台分配的 ID
+CN_NETWORKS = {
+    1335: "爱奇艺",
+    1336: "腾讯视频",
+    1337: "优酷",
+    1338: "芒果TV",
+    1339: "搜狐视频",
+    1605: "哔哩哔哩"
 }
 
 def _api_key() -> str:
@@ -51,9 +62,28 @@ def discover(language: str, date_from: str, date_to: str, origin_country: list[s
         page += 1
     return results
 
+# 🌟 新增：直接查询特定平台（如爱奇艺、腾讯）未来定档的剧
+def discover_by_network(network_id: int, date_from: str, date_to: str) -> list[dict]:
+    results = []
+    page = 1
+    while page <= 5:
+        params = {
+            "with_networks": network_id,
+            "first_air_date.gte": date_from,
+            "first_air_date.lte": date_to,
+            "with_status": "0|1|2|3",
+            "sort_by": "first_air_date.asc",
+            "page": page,
+        }
+        data = _get("/discover/tv", params)
+        results.extend(data.get("results", []))
+        if page >= data.get("total_pages", 1):
+            break
+        page += 1
+    return results
+
 def fetch_details(tv_id: int) -> dict:
     data = _get(f"/tv/{tv_id}", {"append_to_response": "aggregate_credits"})
-
     if not data.get("overview"):
         data = _get(f"/tv/{tv_id}", {"append_to_response": "aggregate_credits", "language": "en-US"})
 
@@ -65,7 +95,6 @@ def fetch_details(tv_id: int) -> dict:
             cast.append(zhconv.convert(name, 'zh-cn'))
 
     poster_path = data.get("poster_path") or ""
-    
     networks = data.get("networks", [])
     raw_platform = networks[0].get("name", "暂无数据") if networks else "暂无数据"
     platform = PLATFORM_MAP.get(raw_platform, zhconv.convert(raw_platform, 'zh-cn'))
@@ -77,9 +106,7 @@ def fetch_details(tv_id: int) -> dict:
 
     show_name = data.get("name") or data.get("original_name") or ""
     show_name = zhconv.convert(show_name, 'zh-cn')
-    
-    summary = data.get("overview") or ""
-    summary = zhconv.convert(summary, 'zh-cn')[:400]
+    summary = zhconv.convert(data.get("overview") or "", 'zh-cn')[:400]
 
     release_date = data.get("first_air_date") or ""
     if not release_date:
@@ -93,13 +120,7 @@ def fetch_details(tv_id: int) -> dict:
             if valid_dates:
                 release_date = sorted(valid_dates)[0]
 
-    total_episodes = data.get("number_of_episodes", 0)
-    status = data.get("status", "")
-    last_air_date = data.get("last_air_date", "")
-    
     last_ep = data.get("last_episode_to_air") or {}
-    last_ep_num = last_ep.get("episode_number", 0)
-    last_ep_date = last_ep.get("air_date", "")
 
     return {
         "tmdb_id": tv_id,
@@ -113,9 +134,9 @@ def fetch_details(tv_id: int) -> dict:
         "country": country,
         "origin_country_codes": origin_countries,
         "original_language": data.get("original_language", ""),
-        "total_episodes": total_episodes,
-        "status": status,
-        "last_air_date": last_air_date,
-        "last_ep_num": last_ep_num,
-        "last_ep_date": last_ep_date
+        "total_episodes": data.get("number_of_episodes", 0),
+        "status": data.get("status", ""),
+        "last_air_date": data.get("last_air_date", ""),
+        "last_ep_num": last_ep.get("episode_number", 0),
+        "last_ep_date": last_ep.get("air_date", "")
     }
