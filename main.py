@@ -14,7 +14,6 @@ from notifier import send_notification, send_finish_notification
 STATE_FILE = "state.json"
 ICS_FILE = "dramas.ics"
 
-# 🌟 严格限制为纯视频网站（无卫视）
 MAINSTREAM_CN_PLATFORMS = {
     "爱奇艺", "腾讯视频", "腾讯视频(海外版)", "优酷", "芒果TV", "搜狐视频", "哔哩哔哩", "央视频"
 }
@@ -136,6 +135,7 @@ def main():
     
     today = date.today()
     today_str = today.isoformat()
+    yesterday_str = (today - timedelta(days=1)).isoformat()
     past_60_days = (today - timedelta(days=60)).isoformat()
     date_to_str = (today + timedelta(days=window_days)).isoformat()
 
@@ -158,6 +158,7 @@ def main():
             is_finished = False
             final_air_date = ""
             
+            # 只有 TMDB 状态完结，或者集数播完，才算完结
             if detail.get("status") == "Ended":
                 is_finished = True
                 final_air_date = detail.get("last_air_date") or detail.get("last_ep_date")
@@ -165,6 +166,7 @@ def main():
                 is_finished = True
                 final_air_date = detail.get("last_ep_date")
             
+            # 豆瓣补漏校验
             if not is_finished and drama_name:
                 db_result = check_douban_finished(drama_name)
                 if db_result["is_finished"]:
@@ -174,16 +176,20 @@ def main():
 
             if is_finished:
                 detail["last_air_date"] = final_air_date
-                if final_air_date and final_air_date >= past_60_days:
+                # 🌟 核心修复：只在今天或昨天完结的剧，才会推给你
+                if final_air_date in [today_str, yesterday_str]:
                     if detail.get("poster_path"):
                         detail["poster_url"] = process_image_url(detail["poster_path"], "w500")
                     detail["kind"] = "kr" if detail.get("original_language") == "ko" else "cn"
                     finished_entries.append(detail)
+                # 完结了就不进追踪池了
             else:
-                current_tracking[key] = {
-                    "tmdb_id": tv_id,
-                    "name": drama_name
-                }
+                # 只有开播时间在 60 天内的，才继续追踪，防止池子无限膨胀
+                if detail.get("release_date") and detail["release_date"] >= past_60_days:
+                    current_tracking[key] = {
+                        "tmdb_id": tv_id,
+                        "name": drama_name
+                    }
         except Exception as e:
             print(f"  [tracking error] {key}: {e}", file=sys.stderr)
             current_tracking[key] = track_data 
@@ -205,7 +211,11 @@ def main():
                     if "台湾" in detail.get("country", "") or "香港" in detail.get("country", ""): continue
                     if lang == "zh" and "CN" not in origin_codes: continue
                     if lang == "ko" and "KR" not in origin_codes: continue
-                    if lang == "zh" and detail.get("platform") not in MAINSTREAM_CN_PLATFORMS: continue
+                    
+                    # 🌟 核心修复：国产剧如果 TMDB 没写平台（暂无数据），放行；写了不是主流的，拦截
+                    platform = detail.get("platform", "")
+                    if lang == "zh" and platform not in MAINSTREAM_CN_PLATFORMS and platform != "暂无数据": 
+                        continue
                     
                     if detail.get("poster_path"):
                         detail["poster_url"] = process_image_url(detail["poster_path"], "w500")
@@ -238,7 +248,9 @@ def main():
             origin_codes = detail.get("origin_country_codes", [])
             if detail.get("original_language") == "ja" or "JP" in origin_codes: continue
             if "CN" not in origin_codes or "台湾" in detail.get("country", "") or "香港" in detail.get("country", ""): continue
-            if detail.get("platform") not in MAINSTREAM_CN_PLATFORMS: continue
+            
+            platform = detail.get("platform", "")
+            if platform not in MAINSTREAM_CN_PLATFORMS and platform != "暂无数据": continue
             
             first_air = detail.get("release_date", "")
             if not first_air or first_air < today_str or first_air > date_to_str: continue
