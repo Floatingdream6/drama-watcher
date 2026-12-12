@@ -14,10 +14,7 @@ from notifier import send_notification, send_finish_notification
 STATE_FILE = "state.json"
 ICS_FILE = "dramas.ics"
 
-MAINSTREAM_CN_PLATFORMS = {
-    "爱奇艺", "腾讯视频", "腾讯视频(海外版)", "优酷", "芒果TV", "搜狐视频", "哔哩哔哩", "央视频"
-}
-
+MAINSTREAM_KEYWORDS = ["爱奇艺", "腾讯", "优酷", "芒果", "搜狐", "哔哩", "B站", "央视频"]
 IMG_CACHE = {}
 
 def load_state() -> dict:
@@ -158,7 +155,6 @@ def main():
             is_finished = False
             final_air_date = ""
             
-            # 只有 TMDB 状态完结，或者集数播完，才算完结
             if detail.get("status") == "Ended":
                 is_finished = True
                 final_air_date = detail.get("last_air_date") or detail.get("last_ep_date")
@@ -166,7 +162,6 @@ def main():
                 is_finished = True
                 final_air_date = detail.get("last_ep_date")
             
-            # 豆瓣补漏校验
             if not is_finished and drama_name:
                 db_result = check_douban_finished(drama_name)
                 if db_result["is_finished"]:
@@ -176,28 +171,22 @@ def main():
 
             if is_finished:
                 detail["last_air_date"] = final_air_date
-                # 🌟 核心修复：只在今天或昨天完结的剧，才会推给你
                 if final_air_date in [today_str, yesterday_str]:
                     if detail.get("poster_path"):
                         detail["poster_url"] = process_image_url(detail["poster_path"], "w500")
                     detail["kind"] = "kr" if detail.get("original_language") == "ko" else "cn"
                     finished_entries.append(detail)
-                # 完结了就不进追踪池了
             else:
-                # 只有开播时间在 60 天内的，才继续追踪，防止池子无限膨胀
                 if detail.get("release_date") and detail["release_date"] >= past_60_days:
-                    current_tracking[key] = {
-                        "tmdb_id": tv_id,
-                        "name": drama_name
-                    }
+                    current_tracking[key] = {"tmdb_id": tv_id, "name": drama_name}
         except Exception as e:
-            print(f"  [tracking error] {key}: {e}", file=sys.stderr)
             current_tracking[key] = track_data 
 
     # ================= 2. TMDB 新剧扫描 =================
     for lang in ["ko", "zh"]:
         try:
             items = discover(lang, past_60_days, date_to_str, disc.get("origin_country"))
+            print(f"[TMDB] lang={lang} 检索到 {len(items)} 部", file=sys.stderr) # 🌟 打印 TMDB 检索数量
             for item in items:
                 tv_id = item.get("id")
                 first_air = (item.get("first_air_date") or "")[:10]
@@ -212,10 +201,11 @@ def main():
                     if lang == "zh" and "CN" not in origin_codes: continue
                     if lang == "ko" and "KR" not in origin_codes: continue
                     
-                    # 🌟 核心修复：国产剧如果 TMDB 没写平台（暂无数据），放行；写了不是主流的，拦截
                     platform = detail.get("platform", "")
-                    if lang == "zh" and platform not in MAINSTREAM_CN_PLATFORMS and platform != "暂无数据": 
-                        continue
+                    if lang == "zh" and platform != "暂无数据":
+                        if not any(k in platform for k in MAINSTREAM_KEYWORDS):
+                            print(f"  [skip TMDB] 非主流平台: {detail['name']} ({platform})", file=sys.stderr)
+                            continue
                     
                     if detail.get("poster_path"):
                         detail["poster_url"] = process_image_url(detail["poster_path"], "w500")
@@ -227,19 +217,19 @@ def main():
                     current_entries[key] = {"first_air_date": first_air, "detail": detail}
                 elif first_air < today_str:
                     if f"tmdb:{tv_id}" not in current_tracking:
-                        current_tracking[f"tmdb:{tv_id}"] = {
-                            "tmdb_id": tv_id,
-                            "name": item.get("name")
-                        }
+                        current_tracking[f"tmdb:{tv_id}"] = {"tmdb_id": tv_id, "name": item.get("name")}
         except Exception as e:
             print(f"  TMDB fetch error: {e}", file=sys.stderr)
 
-    # ================= 3. 豆瓣雷达补漏 (全天候开启) =================
+    # ================= 3. 豆瓣雷达补漏 =================
     print("[douban] 启动豆瓣雷达扫描...", file=sys.stderr)
     douban_titles = get_douban_pending()
+    print(f"[douban] 豆瓣返回了 {len(douban_titles)} 部待播剧", file=sys.stderr)
+    
     for db_name in douban_titles:
         tmdb_id = search_tmdb_by_name(db_name)
-        if not tmdb_id: continue
+        if not tmdb_id: 
+            continue # TMDB 搜不到，不打印了，太刷屏
         key = f"tmdb:{tmdb_id}"
         if key in current_entries or key in current_tracking: continue
         try:
@@ -250,7 +240,9 @@ def main():
             if "CN" not in origin_codes or "台湾" in detail.get("country", "") or "香港" in detail.get("country", ""): continue
             
             platform = detail.get("platform", "")
-            if platform not in MAINSTREAM_CN_PLATFORMS and platform != "暂无数据": continue
+            if platform != "暂无数据" and not any(k in platform for k in MAINSTREAM_KEYWORDS): 
+                print(f"  [skip Douban] 非主流平台: {detail['name']} ({platform})", file=sys.stderr)
+                continue
             
             first_air = detail.get("release_date", "")
             if not first_air or first_air < today_str or first_air > date_to_str: continue
@@ -262,6 +254,7 @@ def main():
             is_new = not old_notified.get(key) or old_notified.get(key, {}).get("first_air_date") != first_air
             detail["is_new"] = is_new
             current_entries[key] = {"first_air_date": first_air, "detail": detail}
+            print(f"  + [豆瓣捕获] {detail['name']} ({first_air})", file=sys.stderr)
         except Exception: continue
 
     # ================= 4. 保存与推送 =================
@@ -272,11 +265,7 @@ def main():
 
     generate_ics(final_entries)
     
-    save_state({
-        "_initialized": True, 
-        "notified": final_entries,
-        "tracking": current_tracking
-    })
+    save_state({"_initialized": True, "notified": final_entries, "tracking": current_tracking})
 
     if final_entries:
         entries_list = [v["detail"] for k, v in final_entries.items()]
