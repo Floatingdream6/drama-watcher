@@ -313,7 +313,7 @@
         "last_ep_date": "",
         "poster_url": "https://image.tmdb.org/t/p/w500/6HCNWi92y93WmqjfvcQ5B7HsoT8.jpg",
         "kind": "cn",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:344182": {
@@ -342,7 +342,7 @@
         "last_ep_date": "",
         "poster_url": "https://image.tmdb.org/t/p/w500/AaEFlNuart5s1M6qQXfMuv7i5KZ.jpg",
         "kind": "cn",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:284200": {
@@ -373,7 +373,7 @@
         "last_ep_date": "",
         "poster_url": "https://image.tmdb.org/t/p/w500/dng0wh3j1DgTc6YCdCnNd4oxnmu.jpg",
         "kind": "cn",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:233970": {
@@ -405,7 +405,7 @@
         "last_ep_date": "",
         "poster_url": "https://image.tmdb.org/t/p/w500/wui5KRLYkY7vyfF0cvl1fCawoWd.jpg",
         "kind": "cn",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:297921": {
@@ -433,7 +433,7 @@
         "last_ep_date": "",
         "poster_url": "https://image.tmdb.org/t/p/w500/tS8QYFKNwToAd56FxJWfqptPHZJ.jpg",
         "kind": "cn",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:279405": {
@@ -465,7 +465,7 @@
         "last_ep_date": "",
         "poster_url": "https://image.tmdb.org/t/p/w500/QrcLVcq7WgcmHbqoAXzyZ3ai7o.jpg",
         "kind": "cn",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:327266": {
@@ -496,7 +496,7 @@
         "last_ep_date": "",
         "poster_url": "https://image.tmdb.org/t/p/w500/7DY5Ud5SbmDDNFMT4E3yvm25Ngt.jpg",
         "kind": "cn",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:342259": {
@@ -527,7 +527,7 @@
         "last_ep_num": 0,
         "last_ep_date": "",
         "kind": "cn",
-        "is_new": true
+        "is_new": false
       }
     }
   },
@@ -795,6 +795,138 @@
     "tmdb:343909": {
       "tmdb_id": 343909,
       "name": "长姐一癫，全家翻天"
+    },
+    "tmdb:345454": {
+      "tmdb_id": 345454,
+      "name": "七零签到，我成首个万元户"
+    },
+    "tmdb:342135": {
+      "tmdb_id": 342135,
+      "name": "岁岁沉香"
+    },
+    "tmdb:344173": {
+      "tmdb_id": 344173,
+      "name": "天启之门"
+    },
+    "tmdb:343600": {
+      "tmdb_id": 343600,
+      "name": "百草追凶"
+    },
+    "tmdb:342590": {
+      "tmdb_id": 342590,
+      "name": "妈祖在人间"
+    },
+    "tmdb:345357": {
+      "tmdb_id": 345357,
+      "name": "迟来的月光也皎洁"
+    },
+    "tmdb:325519": {
+      "tmdb_id": 325519,
+      "name": "心機"
+    },
+    "tmdb:344255": {
+      "tmdb_id": 344255,
+      "name": "非比寻偿"
+    },
+    "tmdb:344392": {
+      "tmdb_id": 344392,
+      "name": "亲哥宠我也叫吃软饭？"
+    },
+    "tmdb:345438": {
+      "tmdb_id": 345438,
+      "name": "穿书七零：我靠签到系统在七零吃瓜"
+    },
+    "tmdb:344401": {
+      "tmdb_id": 344401,
+      "name": "安遇春风"
+    },
+    "tmdb:344010": {
+      "tmdb_id": 344010,
+      "name": "重生之绝世仙帝"
+    },
+    "tmdb:343845": {
+      "tmdb_id": 343845,
+      "name": "反诈对决"
+    },
+    "tmdb:293142": {
+      "tmdb_id": 293142,
+      "name": "有爱我们床上谈"
+    },
+    "tmdb:274660": {
+      "tmdb_id": 274660,
+      "name": "古乐风华录"
+    },
+    "tmdb:344189": {
+      "tmdb_id": 344189,
+      "name": "雅姝的小镇生活"
+    },
+    "tmdb:343852": {
+      "tmdb_id": 343852,
+      "name": "从邪恶中拯救我"
+    },
+    "tmdb:344378": {
+      "tmdb_id": 344378,
+      "name": "婆家恭迎我重生"
+    },
+    "tmdb:262960": {
+      "tmdb_id": 262960,
+      "name": "第五名发家"
+    },
+    "tmdb:335739": {
+      "tmdb_id": 335739,
+      "name": "你好，我是警察"
+    },
+    "tmdb:304083": {
+      "tmdb_id": 304083,
+      "name": "此刻的生活"
+    },
+    "tmdb:342823": {
+      "tmdb_id": 342823,
+      "name": "许你向阳"
+    },
+    "tmdb:344704": {
+      "tmdb_id": 344704,
+      "name": "天命在我手"
+    },
+    "tmdb:340658": {
+      "tmdb_id": 340658,
+      "name": "櫻笋"
+    },
+    "tmdb:261305": {
+      "tmdb_id": 261305,
+      "name": "火旺"
+    },
+    "tmdb:290789": {
+      "tmdb_id": 290789,
+      "name": "微醺大饭店1980s"
+    },
+    "tmdb:343233": {
+      "tmdb_id": 343233,
+      "name": "拔刺"
+    },
+    "tmdb:344702": {
+      "tmdb_id": 344702,
+      "name": "月隐传说"
+    },
+    "tmdb:344410": {
+      "tmdb_id": 344410,
+      "name": "夜玲珑"
+    },
+    "tmdb:310818": {
+      "tmdb_id": 310818,
+      "name": "云初令"
+    },
+    "tmdb:325866": {
+      "tmdb_id": 325866,
+      "name": "胜意昭华"
+    },
+    "tmdb:319022": {
+      "tmdb_id": 319022,
+      "name": "刺灯"
+    },
+    "tmdb:254480": {
+      "tmdb_id": 254480,
+      "name": "火场追凶"
     },
     "tmdb:338678": {
       "tmdb_id": 338678,
@@ -1732,29 +1864,9 @@
       "tmdb_id": 203483,
       "name": "两京十五日"
     },
-    "tmdb:345454": {
-      "tmdb_id": 345454,
-      "name": "七零签到，我成首个万元户"
-    },
     "tmdb:344740": {
       "tmdb_id": 344740,
       "name": "闪婚老公大十岁"
-    },
-    "tmdb:342135": {
-      "tmdb_id": 342135,
-      "name": "岁岁沉香"
-    },
-    "tmdb:344173": {
-      "tmdb_id": 344173,
-      "name": "天启之门"
-    },
-    "tmdb:343600": {
-      "tmdb_id": 343600,
-      "name": "百草追凶"
-    },
-    "tmdb:342590": {
-      "tmdb_id": 342590,
-      "name": "妈祖在人间"
     },
     "tmdb:342038": {
       "tmdb_id": 342038,
@@ -1764,25 +1876,13 @@
       "tmdb_id": 341693,
       "name": "你为谁诉讼"
     },
-    "tmdb:345357": {
-      "tmdb_id": 345357,
-      "name": "迟来的月光也皎洁"
-    },
     "tmdb:342429": {
       "tmdb_id": 342429,
       "name": "天地男儿"
     },
-    "tmdb:325519": {
-      "tmdb_id": 325519,
-      "name": "心機"
-    },
     "tmdb:344842": {
       "tmdb_id": 344842,
       "name": "春山不眠"
-    },
-    "tmdb:344255": {
-      "tmdb_id": 344255,
-      "name": "非比寻偿"
     },
     "tmdb:344067": {
       "tmdb_id": 344067,
@@ -1804,10 +1904,6 @@
       "tmdb_id": 345298,
       "name": "神手皇子"
     },
-    "tmdb:344392": {
-      "tmdb_id": 344392,
-      "name": "亲哥宠我也叫吃软饭？"
-    },
     "tmdb:343849": {
       "tmdb_id": 343849,
       "name": "追捕"
@@ -1824,61 +1920,21 @@
       "tmdb_id": 333220,
       "name": "笑探太平镇"
     },
-    "tmdb:345438": {
-      "tmdb_id": 345438,
-      "name": "穿书七零：我靠签到系统在七零吃瓜"
-    },
-    "tmdb:344401": {
-      "tmdb_id": 344401,
-      "name": "安遇春风"
-    },
-    "tmdb:344010": {
-      "tmdb_id": 344010,
-      "name": "重生之绝世仙帝"
-    },
     "tmdb:343957": {
       "tmdb_id": 343957,
       "name": "好好生活"
-    },
-    "tmdb:343845": {
-      "tmdb_id": 343845,
-      "name": "反诈对决"
-    },
-    "tmdb:293142": {
-      "tmdb_id": 293142,
-      "name": "有爱我们床上谈"
     },
     "tmdb:344659": {
       "tmdb_id": 344659,
       "name": "他的第二人格先爱我"
     },
-    "tmdb:274660": {
-      "tmdb_id": 274660,
-      "name": "古乐风华录"
-    },
-    "tmdb:344189": {
-      "tmdb_id": 344189,
-      "name": "雅姝的小镇生活"
-    },
     "tmdb:344188": {
       "tmdb_id": 344188,
       "name": "变废为宝：大佬哥哥们抢着捡垃圾"
     },
-    "tmdb:343852": {
-      "tmdb_id": 343852,
-      "name": "从邪恶中拯救我"
-    },
-    "tmdb:344378": {
-      "tmdb_id": 344378,
-      "name": "婆家恭迎我重生"
-    },
     "tmdb:319087": {
       "tmdb_id": 319087,
       "name": "她似巫山"
-    },
-    "tmdb:262960": {
-      "tmdb_id": 262960,
-      "name": "第五名发家"
     },
     "tmdb:344517": {
       "tmdb_id": 344517,
@@ -1896,17 +1952,9 @@
       "tmdb_id": 345101,
       "name": "告白前规则"
     },
-    "tmdb:335739": {
-      "tmdb_id": 335739,
-      "name": "你好，我是警察"
-    },
     "tmdb:335339": {
       "tmdb_id": 335339,
       "name": "我们的蓝调时光"
-    },
-    "tmdb:304083": {
-      "tmdb_id": 304083,
-      "name": "此刻的生活"
     },
     "tmdb:345239": {
       "tmdb_id": 345239,
@@ -1924,10 +1972,6 @@
       "tmdb_id": 343851,
       "name": "考试游戏"
     },
-    "tmdb:342823": {
-      "tmdb_id": 342823,
-      "name": "许你向阳"
-    },
     "tmdb:342678": {
       "tmdb_id": 342678,
       "name": "偶然回来的一天"
@@ -1944,18 +1988,6 @@
       "tmdb_id": 344768,
       "name": "2026爱奇艺尖叫之夜"
     },
-    "tmdb:344704": {
-      "tmdb_id": 344704,
-      "name": "天命在我手"
-    },
-    "tmdb:340658": {
-      "tmdb_id": 340658,
-      "name": "櫻笋"
-    },
-    "tmdb:261305": {
-      "tmdb_id": 261305,
-      "name": "火旺"
-    },
     "tmdb:344830": {
       "tmdb_id": 344830,
       "name": "折金枝"
@@ -1963,14 +1995,6 @@
     "tmdb:344809": {
       "tmdb_id": 344809,
       "name": "哈哈哈哈哈·特别篇"
-    },
-    "tmdb:290789": {
-      "tmdb_id": 290789,
-      "name": "微醺大饭店1980s"
-    },
-    "tmdb:343233": {
-      "tmdb_id": 343233,
-      "name": "拔刺"
     },
     "tmdb:345498": {
       "tmdb_id": 345498,
@@ -1980,33 +2004,9 @@
       "tmdb_id": 345379,
       "name": "单程博弈法"
     },
-    "tmdb:344702": {
-      "tmdb_id": 344702,
-      "name": "月隐传说"
-    },
-    "tmdb:344410": {
-      "tmdb_id": 344410,
-      "name": "夜玲珑"
-    },
-    "tmdb:310818": {
-      "tmdb_id": 310818,
-      "name": "云初令"
-    },
     "tmdb:345449": {
       "tmdb_id": 345449,
       "name": "失控"
-    },
-    "tmdb:325866": {
-      "tmdb_id": 325866,
-      "name": "胜意昭华"
-    },
-    "tmdb:319022": {
-      "tmdb_id": 319022,
-      "name": "刺灯"
-    },
-    "tmdb:254480": {
-      "tmdb_id": 254480,
-      "name": "火场追凶"
     }
   }
 }
