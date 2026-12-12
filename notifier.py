@@ -20,8 +20,6 @@ def _build_markdown(entries: list) -> str:
     blocks = []
     for e in entries:
         new_tag = " 🔥 [今日新定档]" if e.get("is_new") else ""
-        
-        # 🌟 核心修改：把 h3 换成 h2，并加上 font-size 样式，让剧名更大更醒目
         block = f"<div align=\"center\"><h2 style=\"font-size: 24px; margin-bottom: 10px;\">🎬 《{e['name']}》{new_tag}</h2></div>\n\n"
         
         if e.get("poster_url"):
@@ -49,18 +47,16 @@ def _send_batch(entries: list, group_name: str):
     total_count = len(entries)
     new_count = sum(1 for e in entries if e.get("is_new"))
     now_bj = datetime.now(ZoneInfo("Asia/Shanghai"))
-    date_str = now_bj.strftime("%Y年%m月%d日")
+    date_str = now_bj.strftime("%m月%d日") # 🌟 短日期，防止标题太长被截断
     
+    # 🌟 核心修改：把日期直接拼在微信通知/网页顶部的主标题里
     if new_count > 0:
-        sub_title = f"🎬 {group_name}（待播{total_count}部，新定档{new_count}部）"
-        title = f"🎬 {group_name}（新定档{new_count}部）"
+        title = f"📅 {date_str} | 🎬 {group_name}（新定档{new_count}部）"
     else:
-        sub_title = f"🎬 {group_name}（待播{total_count}部）"
-        title = f"🎬 {group_name}（待播{total_count}部）"
+        title = f"📅 {date_str} | 🎬 {group_name}（待播{total_count}部）"
         
-    header_md = f"<div align=\"center\"><h3>📅 {date_str} | {sub_title}</h3></div>\n\n"
-        
-    content = header_md + _build_markdown(entries)
+    # 🌟 正文直接上剧集，彻底删掉重复的日期标题
+    content = _build_markdown(entries)
     
     try:
         requests.post(push_url, json={"title": title, "content": content}, timeout=20)
@@ -82,8 +78,6 @@ def send_finish_notification(entries: list):
     blocks = []
     for e in entries:
         kind_label = "韩剧" if e.get("kind") == "kr" else "国产剧"
-        
-        # 🌟 完结播报的标题也同步放大
         block = f"<div align=\"center\"><h2 style=\"font-size: 24px; margin-bottom: 10px;\">🏁 《{e['name']}》全剧终（{kind_label}）</h2></div>\n\n"
         
         if e.get("poster_url"):
@@ -93,9 +87,16 @@ def send_finish_notification(entries: list):
         if e.get("source_url"): block += f"**[👉 前往 TMDB 查看完整详情]({e.get('source_url')})**\n\n"
         blocks.append(block)
         
-    content = f"<div align=\"center\"><h2>🎉 今日追剧完结播报</h2></div>\n\n" + "\n\n<div style=\"text-align:center; color:#ccc;\">──────── ✦ ────────</div>\n\n".join(blocks)
+    # 完结通知也把日期放到主标题
+    now_bj = datetime.now(ZoneInfo("Asia/Shanghai"))
+    date_str = now_bj.strftime("%m月%d日")
+    title = f"📅 {date_str} | 🏁 剧集完结提醒（{len(entries)} 部）"
+    
+    separator = "\n\n<div style=\"text-align:center; color:#ccc;\">──────── ✦ ────────</div>\n\n"
+    content = separator.join(blocks)
+    
     try:
-        requests.post(push_url, json={"title": f"🏁 剧集完结提醒（{len(entries)} 部）", "content": content}, timeout=20)
+        requests.post(push_url, json={"title": title, "content": content}, timeout=20)
         print(f"[notify] ShowDoc 成功推送完结通知", file=sys.stderr)
     except Exception as e:
         print(f"[notify error] 完结推送失败: {e}", file=sys.stderr)
