@@ -49,13 +49,11 @@ def _send_batch(entries: list, group_name: str):
     now_bj = datetime.now(ZoneInfo("Asia/Shanghai"))
     date_str = now_bj.strftime("%Y年%m月%d日") 
     
-    # 🌟 修改 1：顶部蓝色大标题只保留分类和数量
     if new_count > 0:
         title = f"🎬 {group_name}（待播{total_count}部，新定档{new_count}部）"
     else:
         title = f"🎬 {group_name}（待播{total_count}部）"
         
-    # 🌟 修改 2：正文最开头，加一行居中的日期
     header_md = f"<div align=\"center\"><h2>📅 {date_str}</h2></div>\n\n"
         
     content = header_md + _build_markdown(entries)
@@ -91,11 +89,9 @@ def send_finish_notification(entries: list):
         
     now_bj = datetime.now(ZoneInfo("Asia/Shanghai"))
     date_str = now_bj.strftime("%Y年%m月%d日")
-    
     title = f"🏁 剧集完结提醒（{len(entries)} 部）"
-    
-    # 完结通知的正文最上方，也居中显示日期
     header_md = f"<div align=\"center\"><h2>📅 {date_str}</h2></div>\n\n"
+    
     separator = "\n\n<div style=\"text-align:center; color:#ccc;\">──────── ✦ ────────</div>\n\n"
     content = header_md + separator.join(blocks)
     
