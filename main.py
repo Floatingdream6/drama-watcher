@@ -18,7 +18,7 @@ POSTER_DIR = "posters"
 GITHUB_USER = "Floatingdream6"
 GITHUB_REPO = "drama-watcher"
 
-MAINSTREAM_KEYWORDS = ["爱奇艺", "腾讯", "优酷", "芒果", "搜狐", "哔哩", "B站", "央视频", "CCTV", "卫视"]
+MAINSTREAM_KEYWORDS = ["爱奇艺", "腾讯", "优酷", "芒果", "搜狐", "哔哩", "B站", "央视频"]
 
 def load_state() -> dict:
     if os.path.exists(STATE_FILE):
@@ -107,8 +107,6 @@ def generate_ics(notified: dict, old_notified: dict):
             detail = data.get("detail")
             if not detail or not detail.get("release_date"): continue
             kind_label = "韩剧" if detail.get("kind") == "kr" else "国产剧"
-            
-            # 🌟 核心修复：把之前奇葩的 chr 拼接改回正常的 get("name")
             drama_name = detail.get("name", "未知剧集")
             
             lines.extend([
@@ -144,7 +142,7 @@ def main():
     current_tracking = {}
     finished_entries = []
     
-    check_db_finish = datetime.now(ZoneInfo("Asia/Shanghai")).hour >= 18
+    # 取消时间限制，全天候运行
     for key, track_data in old_tracking.items():
         tv_id = track_data.get("tmdb_id")
         drama_name = track_data.get("name")
@@ -158,7 +156,7 @@ def main():
             elif detail.get("total_episodes", 0) > 0 and detail.get("last_ep_num") == detail.get("total_episodes"):
                 is_finished, final_air_date = True, detail.get("last_ep_date")
             
-            if not is_finished and drama_name and check_db_finish:
+            if not is_finished and drama_name:
                 db_result = check_douban_finished(drama_name)
                 if db_result["is_finished"]:
                     is_finished, final_air_date = True, db_result["last_date"]
