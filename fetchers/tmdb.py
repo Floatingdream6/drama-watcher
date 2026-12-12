@@ -33,13 +33,12 @@ def _get(path: str, params: dict | None = None) -> dict:
 def discover(language: str, date_from: str, date_to: str, origin_country: list[str] | None = None) -> list[dict]:
     results = []
     page = 1
-    # 🌟 修复：页数上限拉大，确保尽可能多地抓取
-    while page <= 15:
+    while page <= 10:
         params = {
             "with_original_language": language,
             "first_air_date.gte": date_from,
             "first_air_date.lte": date_to,
-            "with_status": "0|1|2|3", # 0=回归, 1=计划中, 2=制作中, 3=完结
+            "with_status": "0|1|2|3", 
             "sort_by": "first_air_date.asc",
             "page": page,
         }
@@ -78,6 +77,7 @@ def fetch_details(tv_id: int) -> dict:
     show_name = zhconv.convert(show_name, 'zh-cn')
     summary = zhconv.convert(data.get("overview") or "", 'zh-cn')[:400]
 
+    # 🌟 兜底修复 1：多重查找首播日期
     release_date = data.get("first_air_date") or ""
     if not release_date:
         seasons = data.get("seasons", [])
@@ -89,6 +89,14 @@ def fetch_details(tv_id: int) -> dict:
             valid_dates = [s.get("air_date") for s in seasons if s.get("air_date")]
             if valid_dates:
                 release_date = sorted(valid_dates)[0]
+                
+    # 如果还是空，去查“下一集”或“最后一集”
+    if not release_date:
+        next_ep = data.get("next_episode_to_air") or {}
+        release_date = next_ep.get("air_date") or ""
+    if not release_date:
+        last_ep = data.get("last_episode_to_air") or {}
+        release_date = last_ep.get("air_date") or ""
 
     last_ep = data.get("last_episode_to_air") or {}
 
