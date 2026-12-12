@@ -8,22 +8,25 @@ HEADERS = {
 }
 
 def get_douban_pending():
-    url = "https://m.douban.com/rexxar/api/v2/tv/recommend?type=tv&tag=待播&sort=recommend&page_limit=100&page_start=0"
+    # 🌟 终极修复：换用官方最精准的待播剧集榜单
+    url = "https://m.douban.com/rexxar/api/v2/subject_collection/tv_waiting/items?start=0&count=100"
     try:
-        resp = requests.get(url, headers=HEADERS, timeout=10)
+        resp = requests.get(url, headers=HEADERS, timeout=15)
+        print(f"  [douban API] HTTP Status: {resp.status_code}", file=sys.stderr)
         resp.raise_for_status()
         data = resp.json()
         titles = []
-        for item in data.get("items", []):
+        # 榜单的数据结构在 subject_collection_items 里
+        for item in data.get("subject_collection_items", []):
             title = item.get("title")
-            if title: titles.append(title)
+            if title: 
+                titles.append(title)
         return titles
     except Exception as e:
-        print(f"  [douban API error] 获取豆瓣待播数据失败: {e}", file=sys.stderr)
+        print(f"  [douban API error] 获取豆瓣数据失败: {e}", file=sys.stderr)
         return []
 
 def check_douban_finished(drama_name: str) -> dict:
-    # 超时时间从 10 缩短到 5
     try:
         search_url = f"https://m.douban.com/rexxar/api/v2/search?q={requests.utils.quote(drama_name)}"
         resp = requests.get(search_url, headers=HEADERS, timeout=5)
