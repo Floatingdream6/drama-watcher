@@ -6,7 +6,6 @@ BASE = "https://api.themoviedb.org/3"
 IMG_BASE = "https://image.tmdb.org/t/p/w500"
 TIMEOUT = 30
 
-# 主流平台名称映射
 PLATFORM_MAP = {
     "iQiyi": "爱奇艺", "iQIYI": "爱奇艺",
     "Tencent Video": "腾讯视频", "WeTV": "腾讯视频(海外版)",
@@ -15,16 +14,6 @@ PLATFORM_MAP = {
     "Netflix": "Netflix", "Disney+": "Disney+", "Apple TV+": "Apple TV+",
     "Amazon": "Amazon Prime Video", "HBO": "HBO", "Viki": "Viki",
     "tvN": "tvN", "JTBC": "JTBC", "SBS": "SBS", "KBS": "KBS", "MBC": "MBC"
-}
-
-# 🌟 TMDB 官方为这些平台分配的 ID
-CN_NETWORKS = {
-    1335: "爱奇艺",
-    1336: "腾讯视频",
-    1337: "优酷",
-    1338: "芒果TV",
-    1339: "搜狐视频",
-    1605: "哔哩哔哩"
 }
 
 def _api_key() -> str:
@@ -44,37 +33,18 @@ def _get(path: str, params: dict | None = None) -> dict:
 def discover(language: str, date_from: str, date_to: str, origin_country: list[str] | None = None) -> list[dict]:
     results = []
     page = 1
-    while page <= 10:
+    # 🌟 修复：页数上限拉大，确保尽可能多地抓取
+    while page <= 15:
         params = {
             "with_original_language": language,
             "first_air_date.gte": date_from,
             "first_air_date.lte": date_to,
-            "with_status": "0|1|2|3", 
+            "with_status": "0|1|2|3", # 0=回归, 1=计划中, 2=制作中, 3=完结
             "sort_by": "first_air_date.asc",
             "page": page,
         }
         if origin_country:
             params["with_origin_country"] = "|".join(origin_country)
-        data = _get("/discover/tv", params)
-        results.extend(data.get("results", []))
-        if page >= data.get("total_pages", 1):
-            break
-        page += 1
-    return results
-
-# 🌟 新增：直接查询特定平台（如爱奇艺、腾讯）未来定档的剧
-def discover_by_network(network_id: int, date_from: str, date_to: str) -> list[dict]:
-    results = []
-    page = 1
-    while page <= 5:
-        params = {
-            "with_networks": network_id,
-            "first_air_date.gte": date_from,
-            "first_air_date.lte": date_to,
-            "with_status": "0|1|2|3",
-            "sort_by": "first_air_date.asc",
-            "page": page,
-        }
         data = _get("/discover/tv", params)
         results.extend(data.get("results", []))
         if page >= data.get("total_pages", 1):
