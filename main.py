@@ -14,7 +14,6 @@ from notifier import send_notification, send_finish_notification
 STATE_FILE = "state.json"
 ICS_FILE = "dramas.ics"
 
-# 只要包含这些字，就判定为国内平台（放宽了标准）
 MAINSTREAM_KEYWORDS = ["爱奇艺", "腾讯", "优酷", "芒果", "搜狐", "哔哩", "B站", "央视频", "CCTV", "卫视"]
 IMG_CACHE = {}
 
@@ -69,7 +68,8 @@ def process_image_url(path, size="w500"):
     except Exception:
         return tmdb_url
 
-def generate_ics(notified: dict):
+# 🌟 核心修复：增加了 old_notified 参数，用于给旧剧发“死亡通知书”
+def generate_ics(notified: dict, old_notified: dict):
     lines = [
         "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Drama Watcher//CN",
         "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "X-WR-CALNAME:新剧定档追踪",
@@ -77,6 +77,8 @@ def generate_ics(notified: dict):
         "REFRESH-INTERVAL;VALUE=DURATION:PT1H",
         "X-PUBLISHED-TTL:PT1H"
     ]
+    
+    # 1. 生成今天及未来的剧
     for key, data in notified.items():
         detail = data.get("detail")
         if not detail or not detail.get("release_date"): continue
@@ -108,6 +110,30 @@ def generate_ics(notified: dict):
             "END:VEVENT"
         ]
         lines.extend(event_lines)
+        
+    # 🌟 2. 核心清理：找出今天之前开播的剧，发给 iOS 强制删除
+    for key, data in old_notified.items():
+        if key not in notified:
+            detail = data.get("detail")
+            if not detail or not detail.get("release_date"): continue
+            
+            # 将过期剧的时间设置为 1970 年，并打上 CANCELLED 标签
+            old_date_str = "19700101"
+            kind_label = "韩剧" if detail.get("kind") == "kr" else "国产剧"
+            summary_text = f"[{kind_label}] {detail['name']} (已开播)"
+            
+            lines.extend([
+                "BEGIN:VEVENT", 
+                f"UID:{key}-{detail['release_date'].replace('-','')}@drama-watcher",
+                f"DTSTAMP:{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}",
+                "SEQUENCE:2",
+                "STATUS:CANCELLED",
+                f"DTSTART;TZID=Asia/Shanghai:{old_date_str}T200000",
+                f"DTEND;TZID=Asia/Shanghai:{old_date_str}T220000",
+                fold_line(f"SUMMARY:{escape_ical_text(summary_text)}"),
+                "END:VEVENT"
+            ])
+
     lines.append("END:VCALENDAR")
     with open(ICS_FILE, "w", encoding="utf-8", newline='') as f:
         f.write("\r\n".join(lines))
@@ -173,10 +199,9 @@ def main():
         except Exception:
             current_tracking[key] = track_data 
 
-    # ================= 2. TMDB 全量扫描 (修复盲区) =================
+    # ================= 2. TMDB 全量扫描 =================
     for lang in ["ko", "zh"]:
         try:
-            # 窗口从过去60天到未来30天
             items = discover(lang, past_60_days, date_to_str, disc.get("origin_country"))
             print(f"[TMDB] lang={lang} 检索到 {len(items)} 部", file=sys.stderr)
             for item in items:
@@ -189,18 +214,15 @@ def main():
                     detail = fetch_details(tv_id)
                     origin_codes = detail.get("origin_country_codes", [])
                     
-                    # 🌟 严格过滤韩剧，绝不让韩剧混入国剧
                     if lang == "zh":
                         if detail.get("original_language") != "zh": continue
                         if "CN" not in origin_codes: continue
                     if lang == "ko":
                         if "KR" not in origin_codes: continue
                     
-                    # 🌟 极其宽松的平台白名单（防止漏剧）
                     platform = detail.get("platform", "")
                     if lang == "zh" and platform != "暂无数据":
                         if not any(k in platform for k in MAINSTREAM_KEYWORDS):
-                            print(f"  [skip] 未知平台: {detail['name']} ({platform})", file=sys.stderr)
                             continue
                     
                     if detail.get("poster_path"):
@@ -224,7 +246,9 @@ def main():
         if v["first_air_date"] >= today_str:
             final_entries[k] = v
 
-    generate_ics(final_entries)
+    # 🌟 将旧的推送数据传给生成器，用于彻底干掉昨天的幽灵剧
+    generate_ics(final_entries, old_notified)
+    
     save_state({"_initialized": True, "notified": final_entries, "tracking": current_tracking})
 
     if final_entries:
