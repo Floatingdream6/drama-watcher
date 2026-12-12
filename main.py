@@ -107,12 +107,16 @@ def generate_ics(notified: dict, old_notified: dict):
             detail = data.get("detail")
             if not detail or not detail.get("release_date"): continue
             kind_label = "韩剧" if detail.get("kind") == "kr" else "国产剧"
+            
+            # 🌟 核心修复：把之前奇葩的 chr 拼接改回正常的 get("name")
+            drama_name = detail.get("name", "未知剧集")
+            
             lines.extend([
                 "BEGIN:VEVENT", f"UID:{key}-{detail['release_date'].replace('-','')}@drama-watcher",
                 f"DTSTAMP:{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}",
                 "SEQUENCE:2", "STATUS:CANCELLED",
                 f"DTSTART;TZID=Asia/Shanghai:19700101T200000", f"DTEND;TZID=Asia/Shanghai:19700101T220000",
-                fold_line(f"SUMMARY:{escape_ical_text(f'[{kind_label}] {detail[chr(39)+chr(110)+chr(97)+chr(109)+chr(101)+chr(39)]} (已开播)')}"),
+                fold_line(f"SUMMARY:{escape_ical_text(f'[{kind_label}] {drama_name} (已开播)')}"),
                 "END:VEVENT"
             ])
 
@@ -188,7 +192,6 @@ def main():
                     platform = detail.get("platform", "")
                     if lang == "zh" and platform != "暂无数据" and not any(k in platform for k in MAINSTREAM_KEYWORDS): continue
                     
-                    # 🌟 兜底修复 2：如果详情接口没拿到日期，强行用列表里的 first_air 填补！
                     if not detail.get("release_date"):
                         detail["release_date"] = first_air
 
