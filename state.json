@@ -284,6 +284,34 @@
         "kind": "kr",
         "is_new": false
       }
+    },
+    "tmdb:336620": {
+      "first_air_date": "2026-12-30",
+      "detail": {
+        "tmdb_id": 336620,
+        "name": "闽都侠仙传之靖姑",
+        "release_date": "2026-12-30",
+        "cast": [
+          "季冠霖"
+        ],
+        "summary": "古代闽地妖邪横行，百姓饱受疾苦。女侠陈靖姑师从正一道许真君，收灵虎江峦儿为义妹，破解蜘蛛精的“缠丝登仙阵”；助石夹二妖摆脱雷击之苦，通过“捉迷藏”游戏化解角山霸的执念。陈靖姑“持大道济苍生”，为追求正道奉献了自己的一生。",
+        "poster_path": "/kNzNXqlijr1QbeOKmDSo6oMalK3.jpg",
+        "source_url": "https://www.themoviedb.org/tv/336620?language=zh-CN",
+        "platform": "哔哩哔哩",
+        "country": "中国大陆",
+        "origin_country_codes": [
+          "CN"
+        ],
+        "original_language": "zh",
+        "total_episodes": 15,
+        "status": "Returning Series",
+        "last_air_date": null,
+        "last_ep_num": 0,
+        "last_ep_date": "",
+        "kind": "cn",
+        "poster_url": "https://image.tmdb.org/t/p/w500/kNzNXqlijr1QbeOKmDSo6oMalK3.jpg",
+        "is_new": true
+      }
     }
   },
   "tracking": {
