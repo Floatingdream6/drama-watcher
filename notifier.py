@@ -47,17 +47,18 @@ def _send_batch(entries: list, group_name: str):
     total_count = len(entries)
     new_count = sum(1 for e in entries if e.get("is_new"))
     now_bj = datetime.now(ZoneInfo("Asia/Shanghai"))
-    
-    # 🌟 核心修改 1：加上完整年份
     date_str = now_bj.strftime("%Y年%m月%d日") 
     
-    # 🌟 核心修改 2：使用全角竖线 ｜ 并在两边加宽空格，区分度极高
+    # 🌟 修改 1：顶部蓝色大标题只保留分类和数量
     if new_count > 0:
-        title = f"📅 {date_str}  ｜  🎬 {group_name}（新定档{new_count}部）"
+        title = f"🎬 {group_name}（待播{total_count}部，新定档{new_count}部）"
     else:
-        title = f"📅 {date_str}  ｜  🎬 {group_name}（待播{total_count}部）"
+        title = f"🎬 {group_name}（待播{total_count}部）"
         
-    content = _build_markdown(entries)
+    # 🌟 修改 2：正文最开头，加一行居中的日期
+    header_md = f"<div align=\"center\"><h2>📅 {date_str}</h2></div>\n\n"
+        
+    content = header_md + _build_markdown(entries)
     
     try:
         requests.post(push_url, json={"title": title, "content": content}, timeout=20)
@@ -91,11 +92,12 @@ def send_finish_notification(entries: list):
     now_bj = datetime.now(ZoneInfo("Asia/Shanghai"))
     date_str = now_bj.strftime("%Y年%m月%d日")
     
-    # 🌟 完结通知的标题同步修改
-    title = f"📅 {date_str}  ｜  🏁 剧集完结提醒（{len(entries)} 部）"
+    title = f"🏁 剧集完结提醒（{len(entries)} 部）"
     
+    # 完结通知的正文最上方，也居中显示日期
+    header_md = f"<div align=\"center\"><h2>📅 {date_str}</h2></div>\n\n"
     separator = "\n\n<div style=\"text-align:center; color:#ccc;\">──────── ✦ ────────</div>\n\n"
-    content = separator.join(blocks)
+    content = header_md + separator.join(blocks)
     
     try:
         requests.post(push_url, json={"title": title, "content": content}, timeout=20)
