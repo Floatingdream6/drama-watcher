@@ -13,9 +13,12 @@ from notifier import send_notification, send_finish_notification
 
 STATE_FILE = "state.json"
 ICS_FILE = "dramas.ics"
+POSTER_DIR = "posters"
+
+GITHUB_USER = "Floatingdream6"
+GITHUB_REPO = "drama-watcher"
 
 MAINSTREAM_KEYWORDS = ["爱奇艺", "腾讯", "优酷", "芒果", "搜狐", "哔哩", "B站", "央视频", "CCTV", "卫视"]
-IMG_CACHE = {}
 
 def load_state() -> dict:
     if os.path.exists(STATE_FILE):
@@ -50,33 +53,32 @@ def fold_line(line: str) -> str:
     if current_line: result.append(current_line)
     return "\r\n".join(result)
 
-def process_image_url(path, size="w500"):
+def process_image_url(path):
     if not path: return ""
-    if path in IMG_CACHE: return IMG_CACHE[path]
-    tmdb_url = f"https://image.tmdb.org/t/p/{size}{path}"
-    try:
-        img_resp = requests.get(tmdb_url, timeout=10)
-        if img_resp.status_code != 200: return tmdb_url
-        files = {'smfile': img_resp.content}
-        up_resp = requests.post('https://sm.ms/api/v2/upload', files=files, timeout=15)
-        up_data = up_resp.json()
-        if up_data.get("success"): url = up_data["data"]["url"]
-        elif up_data.get("code") == "image_repeated": url = up_data["images"]
-        else: url = tmdb_url
-        IMG_CACHE[path] = url
-        return url
-    except Exception:
-        return tmdb_url
+    os.makedirs(POSTER_DIR, exist_ok=True)
+    clean_path = path.lstrip('/')
+    local_file = os.path.join(POSTER_DIR, clean_path)
+    
+    if not os.path.exists(local_file):
+        try:
+            tmdb_url = f"https://image.tmdb.org/t/p/w500{path}"
+            resp = requests.get(tmdb_url, timeout=15)
+            if resp.status_code == 200:
+                with open(local_file, "wb") as f:
+                    f.write(resp.content)
+        except Exception as e:
+            print(f"  [img download error] {e}", file=sys.stderr)
+            
+    # 🌟 加上 &t= 动态时间戳强制刷新缓存，避免 CDN 拿旧图
+    ts = int(datetime.now().timestamp())
+    return f"https://fastly.jsdelivr.net/gh/{GITHUB_USER}/{GITHUB_REPO}@main/{POSTER_DIR}/{clean_path}?t={ts}"
 
 def generate_ics(notified: dict, old_notified: dict):
     lines = [
         "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Drama Watcher//CN",
         "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "X-WR-CALNAME:新剧定档追踪",
-        "X-WR-TIMEZONE:Asia/Shanghai",
-        "REFRESH-INTERVAL;VALUE=DURATION:PT1H",
-        "X-PUBLISHED-TTL:PT1H"
+        "X-WR-TIMEZONE:Asia/Shanghai", "REFRESH-INTERVAL;VALUE=DURATION:PT1H", "X-PUBLISHED-TTL:PT1H"
     ]
-    
     for key, data in notified.items():
         detail = data.get("detail")
         if not detail or not detail.get("release_date"): continue
@@ -87,47 +89,31 @@ def generate_ics(notified: dict, old_notified: dict):
         summary_text = f"[{kind_label}] {detail['name']} 首播"
         
         desc_parts = [
-            f"🏷️ 类型：{kind_label}（{country}）",
-            f"📺 平台：{detail.get('platform', '未知')}",
-            f"📚 集数：全 {detail.get('total_episodes', 0)} 集",
-            f"🎭 演员：{', '.join(detail.get('cast', []))}",
-            "",
-            f"📝 简介：\n{detail.get('summary', '暂无')}"
+            f"🏷️ 类型：{kind_label}（{country}）", f"📺 平台：{detail.get('platform', '未知')}",
+            f"📚 集数：全 {detail.get('total_episodes', 0)} 集", f"🎭 演员：{', '.join(detail.get('cast', []))}",
+            "", f"📝 简介：\n{detail.get('summary', '暂无')}"
         ]
         if source_url: desc_parts.append(f"\n🔗 详情链接：{source_url}")
-        desc = "\n".join(desc_parts)
-        unique_uid = f"{key}-{date_str}@drama-watcher"
         
-        event_lines = [
-            "BEGIN:VEVENT", f"UID:{unique_uid}",
+        lines.extend([
+            "BEGIN:VEVENT", f"UID:{key}-{date_str}@drama-watcher",
             f"DTSTAMP:{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}",
-            f"DTSTART;TZID=Asia/Shanghai:{date_str}T200000",
-            f"DTEND;TZID=Asia/Shanghai:{date_str}T220000",
-            fold_line(f"SUMMARY:{escape_ical_text(summary_text)}"),
-            fold_line(f"DESCRIPTION:{escape_ical_text(desc)}"),
+            f"DTSTART;TZID=Asia/Shanghai:{date_str}T200000", f"DTEND;TZID=Asia/Shanghai:{date_str}T220000",
+            fold_line(f"SUMMARY:{escape_ical_text(summary_text)}"), fold_line(f"DESCRIPTION:{escape_ical_text(chr(10).join(desc_parts))}"),
             "END:VEVENT"
-        ]
-        lines.extend(event_lines)
+        ])
         
-    # 清理昨天的过期剧
     for key, data in old_notified.items():
         if key not in notified:
             detail = data.get("detail")
             if not detail or not detail.get("release_date"): continue
-            
-            old_date_str = "19700101"
             kind_label = "韩剧" if detail.get("kind") == "kr" else "国产剧"
-            summary_text = f"[{kind_label}] {detail['name']} (已开播)"
-            
             lines.extend([
-                "BEGIN:VEVENT", 
-                f"UID:{key}-{detail['release_date'].replace('-','')}@drama-watcher",
+                "BEGIN:VEVENT", f"UID:{key}-{detail['release_date'].replace('-','')}@drama-watcher",
                 f"DTSTAMP:{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}",
-                "SEQUENCE:2",
-                "STATUS:CANCELLED",
-                f"DTSTART;TZID=Asia/Shanghai:{old_date_str}T200000",
-                f"DTEND;TZID=Asia/Shanghai:{old_date_str}T220000",
-                fold_line(f"SUMMARY:{escape_ical_text(summary_text)}"),
+                "SEQUENCE:2", "STATUS:CANCELLED",
+                f"DTSTART;TZID=Asia/Shanghai:19700101T200000", f"DTEND;TZID=Asia/Shanghai:19700101T220000",
+                fold_line(f"SUMMARY:{escape_ical_text(f'[{kind_label}] {detail[chr(39)+chr(110)+chr(97)+chr(109)+chr(101)+chr(39)]} (已开播)')}"),
                 "END:VEVENT"
             ])
 
@@ -155,39 +141,30 @@ def main():
     current_tracking = {}
     finished_entries = []
     
-    # ================= 1. 完结监测池扫描 =================
-    print("[tracking] 扫描在播剧完结状态...", file=sys.stderr)
     check_db_finish = datetime.now(ZoneInfo("Asia/Shanghai")).hour >= 18
-
     for key, track_data in old_tracking.items():
         tv_id = track_data.get("tmdb_id")
         drama_name = track_data.get("name")
         if not tv_id: continue
         try:
             detail = fetch_details(tv_id)
-            is_finished = False
-            final_air_date = ""
+            is_finished, final_air_date = False, ""
             
             if detail.get("status") == "Ended":
-                is_finished = True
-                final_air_date = detail.get("last_air_date") or detail.get("last_ep_date")
+                is_finished, final_air_date = True, detail.get("last_air_date") or detail.get("last_ep_date")
             elif detail.get("total_episodes", 0) > 0 and detail.get("last_ep_num") == detail.get("total_episodes"):
-                is_finished = True
-                final_air_date = detail.get("last_ep_date")
+                is_finished, final_air_date = True, detail.get("last_ep_date")
             
             if not is_finished and drama_name and check_db_finish:
                 db_result = check_douban_finished(drama_name)
                 if db_result["is_finished"]:
-                    is_finished = True
-                    final_air_date = db_result["last_date"]
+                    is_finished, final_air_date = True, db_result["last_date"]
                     detail["platform"] = detail.get("platform") or "国内平台"
 
             if is_finished:
                 detail["last_air_date"] = final_air_date
-                # 🌟 核心修复：只判断是不是今天
                 if final_air_date == today_str:
-                    if detail.get("poster_path"):
-                        detail["poster_url"] = process_image_url(detail["poster_path"], "w500")
+                    if detail.get("poster_path"): detail["poster_url"] = process_image_url(detail["poster_path"])
                     detail["kind"] = "kr" if detail.get("original_language") == "ko" else "cn"
                     finished_entries.append(detail)
             else:
@@ -196,59 +173,47 @@ def main():
         except Exception:
             current_tracking[key] = track_data 
 
-    # ================= 2. TMDB 全量扫描 =================
     for lang in ["ko", "zh"]:
         try:
             items = discover(lang, past_60_days, date_to_str, disc.get("origin_country"))
             for item in items:
                 tv_id = item.get("id")
                 first_air = (item.get("first_air_date") or "")[:10]
-                if not tv_id or not first_air: continue
-                if item.get("status") == "Ended": continue
+                if not tv_id or not first_air or item.get("status") == "Ended": continue
                 
                 if first_air >= today_str:
                     detail = fetch_details(tv_id)
                     origin_codes = detail.get("origin_country_codes", [])
-                    
-                    if lang == "zh":
-                        if detail.get("original_language") != "zh": continue
-                        if "CN" not in origin_codes: continue
-                    if lang == "ko":
-                        if "KR" not in origin_codes: continue
-                    
+                    if lang == "zh" and (detail.get("original_language") != "zh" or "CN" not in origin_codes): continue
+                    if lang == "ko" and "KR" not in origin_codes: continue
                     platform = detail.get("platform", "")
-                    if lang == "zh" and platform != "暂无数据":
-                        if not any(k in platform for k in MAINSTREAM_KEYWORDS): continue
+                    if lang == "zh" and platform != "暂无数据" and not any(k in platform for k in MAINSTREAM_KEYWORDS): continue
                     
-                    if detail.get("poster_path"):
-                        detail["poster_url"] = process_image_url(detail["poster_path"], "w500")
+                    if detail.get("poster_path"): detail["poster_url"] = process_image_url(detail["poster_path"])
                     
                     detail["kind"] = "kr" if lang == "ko" else "cn"
                     key = f"tmdb:{tv_id}"
-                    is_new = not old_notified.get(key) or old_notified.get(key, {}).get("first_air_date") != first_air
-                    detail["is_new"] = is_new
+                    detail["is_new"] = not old_notified.get(key) or old_notified.get(key, {}).get("first_air_date") != first_air
                     current_entries[key] = {"first_air_date": first_air, "detail": detail}
                 elif first_air < today_str:
                     if f"tmdb:{tv_id}" not in current_tracking:
                         current_tracking[f"tmdb:{tv_id}"] = {"tmdb_id": tv_id, "name": item.get("name")}
-        except Exception as e:
-            pass
+        except Exception: pass
 
-    # ================= 3. 保存与推送 =================
-    final_entries = {}
-    for k, v in current_entries.items():
-        if v["first_air_date"] >= today_str:
-            final_entries[k] = v
+    final_entries = {k: v for k, v in current_entries.items() if v["first_air_date"] >= today_str}
+
+    if os.path.exists(POSTER_DIR):
+        valid = set(v["detail"].get("poster_path", "").lstrip('/') for v in final_entries.values() if v["detail"].get("poster_path"))
+        valid.update(k.get("poster_path", "").lstrip('/') for k in finished_entries if k.get("poster_path"))
+        for filename in os.listdir(POSTER_DIR):
+            if filename not in valid:
+                os.remove(os.path.join(POSTER_DIR, filename))
 
     generate_ics(final_entries, old_notified)
     save_state({"_initialized": True, "notified": final_entries, "tracking": current_tracking})
 
-    if final_entries:
-        entries_list = [v["detail"] for k, v in final_entries.items()]
-        send_notification(entries_list)
-
-    if finished_entries:
-        send_finish_notification(finished_entries)
+    if final_entries: send_notification([v["detail"] for k, v in final_entries.items()])
+    if finished_entries: send_finish_notification(finished_entries)
 
 if __name__ == "__main__":
     main()
