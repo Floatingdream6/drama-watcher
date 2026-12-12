@@ -47,15 +47,16 @@ def _send_batch(entries: list, group_name: str):
     total_count = len(entries)
     new_count = sum(1 for e in entries if e.get("is_new"))
     now_bj = datetime.now(ZoneInfo("Asia/Shanghai"))
-    date_str = now_bj.strftime("%m月%d日") # 🌟 短日期，防止标题太长被截断
     
-    # 🌟 核心修改：把日期直接拼在微信通知/网页顶部的主标题里
+    # 🌟 核心修改 1：加上完整年份
+    date_str = now_bj.strftime("%Y年%m月%d日") 
+    
+    # 🌟 核心修改 2：使用全角竖线 ｜ 并在两边加宽空格，区分度极高
     if new_count > 0:
-        title = f"📅 {date_str} | 🎬 {group_name}（新定档{new_count}部）"
+        title = f"📅 {date_str}  ｜  🎬 {group_name}（新定档{new_count}部）"
     else:
-        title = f"📅 {date_str} | 🎬 {group_name}（待播{total_count}部）"
+        title = f"📅 {date_str}  ｜  🎬 {group_name}（待播{total_count}部）"
         
-    # 🌟 正文直接上剧集，彻底删掉重复的日期标题
     content = _build_markdown(entries)
     
     try:
@@ -87,10 +88,11 @@ def send_finish_notification(entries: list):
         if e.get("source_url"): block += f"**[👉 前往 TMDB 查看完整详情]({e.get('source_url')})**\n\n"
         blocks.append(block)
         
-    # 完结通知也把日期放到主标题
     now_bj = datetime.now(ZoneInfo("Asia/Shanghai"))
-    date_str = now_bj.strftime("%m月%d日")
-    title = f"📅 {date_str} | 🏁 剧集完结提醒（{len(entries)} 部）"
+    date_str = now_bj.strftime("%Y年%m月%d日")
+    
+    # 🌟 完结通知的标题同步修改
+    title = f"📅 {date_str}  ｜  🏁 剧集完结提醒（{len(entries)} 部）"
     
     separator = "\n\n<div style=\"text-align:center; color:#ccc;\">──────── ✦ ────────</div>\n\n"
     content = separator.join(blocks)
