@@ -7,13 +7,15 @@ import requests
 
 import yaml
 
-from fetchers.tmdb import discover, discover_by_network, fetch_details, _get, CN_NETWORKS
+from fetchers.tmdb import discover, fetch_details, _get
 from fetchers.douban import check_douban_finished
 from notifier import send_notification, send_finish_notification
 
 STATE_FILE = "state.json"
 ICS_FILE = "dramas.ics"
 
+# 只要包含这些字，就判定为国内平台（放宽了标准）
+MAINSTREAM_KEYWORDS = ["爱奇艺", "腾讯", "优酷", "芒果", "搜狐", "哔哩", "B站", "央视频", "CCTV", "卫视"]
 IMG_CACHE = {}
 
 def load_state() -> dict:
@@ -171,11 +173,12 @@ def main():
         except Exception:
             current_tracking[key] = track_data 
 
-    # ================= 2. TMDB 韩国 + 华语常规扫描 =================
-    # 严格校验：华语必须是 original_language == zh 且 origin_country 包含 CN
+    # ================= 2. TMDB 全量扫描 (修复盲区) =================
     for lang in ["ko", "zh"]:
         try:
+            # 窗口从过去60天到未来30天
             items = discover(lang, past_60_days, date_to_str, disc.get("origin_country"))
+            print(f"[TMDB] lang={lang} 检索到 {len(items)} 部", file=sys.stderr)
             for item in items:
                 tv_id = item.get("id")
                 first_air = (item.get("first_air_date") or "")[:10]
@@ -186,15 +189,20 @@ def main():
                     detail = fetch_details(tv_id)
                     origin_codes = detail.get("origin_country_codes", [])
                     
+                    # 🌟 严格过滤韩剧，绝不让韩剧混入国剧
                     if lang == "zh":
-                        # 过滤掉被错误标记为 zh 的韩剧/日剧
-                        if detail.get("original_language") != "zh" and "ko" not in origin_codes and "ja" not in origin_codes:
-                            pass
                         if detail.get("original_language") != "zh": continue
                         if "CN" not in origin_codes: continue
+                    if lang == "ko":
+                        if "KR" not in origin_codes: continue
                     
-                    if lang == "ko" and "KR" not in origin_codes: continue
-
+                    # 🌟 极其宽松的平台白名单（防止漏剧）
+                    platform = detail.get("platform", "")
+                    if lang == "zh" and platform != "暂无数据":
+                        if not any(k in platform for k in MAINSTREAM_KEYWORDS):
+                            print(f"  [skip] 未知平台: {detail['name']} ({platform})", file=sys.stderr)
+                            continue
+                    
                     if detail.get("poster_path"):
                         detail["poster_url"] = process_image_url(detail["poster_path"], "w500")
                     
@@ -208,39 +216,9 @@ def main():
                     if f"tmdb:{tv_id}" not in current_tracking:
                         current_tracking[f"tmdb:{tv_id}"] = {"tmdb_id": tv_id, "name": item.get("name")}
         except Exception as e:
-            pass
+            print(f"  TMDB fetch error: {e}", file=sys.stderr)
 
-    # ================= 3. TMDB 主流平台精准扫荡 (替代豆瓣) =================
-    print("[Network] 启动国内主流平台扫荡...", file=sys.stderr)
-    for nid, nname in CN_NETWORKS.items():
-        try:
-            # 直接查主流平台未来 30 天要播的剧
-            items = discover_by_network(nid, today_str, date_to_str)
-            print(f"  [Network] {nname} 返回了 {len(items)} 部", file=sys.stderr)
-            for item in items:
-                tv_id = item.get("id")
-                first_air = (item.get("first_air_date") or "")[:10]
-                if not tv_id or not first_air or first_air < today_str: continue
-                
-                key = f"tmdb:{tv_id}"
-                if key in current_entries: continue
-                
-                detail = fetch_details(tv_id)
-                # 强制覆盖平台名称
-                detail["platform"] = nname
-                detail["kind"] = "cn"
-                
-                if detail.get("poster_path"):
-                    detail["poster_url"] = process_image_url(detail["poster_path"], "w500")
-                    
-                is_new = not old_notified.get(key) or old_notified.get(key, {}).get("first_air_date") != first_air
-                detail["is_new"] = is_new
-                current_entries[key] = {"first_air_date": first_air, "detail": detail}
-                print(f"  + [{nname}捕获] {detail['name']} ({first_air})", file=sys.stderr)
-        except Exception as e:
-            print(f"  [Network error] {nname}: {e}", file=sys.stderr)
-
-    # ================= 4. 保存与推送 =================
+    # ================= 3. 保存与推送 =================
     final_entries = {}
     for k, v in current_entries.items():
         if v["first_air_date"] >= today_str:
