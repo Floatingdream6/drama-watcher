@@ -19,10 +19,11 @@ def get_platform_badge(platform_name: str) -> str:
 def _build_markdown(entries: list) -> str:
     blocks = []
     for e in entries:
-        new_tag = " 🔥 **[今日新定档]**" if e.get("is_new") else ""
-        block = f"### 🎬 《{e['name']}》{new_tag}\n\n"
+        new_tag = " 🔥 [今日新定档]" if e.get("is_new") else ""
         
-        # 🌟 加上 referrerpolicy 绕过防盗链
+        # 🌟 核心修改 1：剧集标题居中 + 加大字号 (使用 h3)
+        block = f"<div align=\"center\"><h3>🎬 《{e['name']}》{new_tag}</h3></div>\n\n"
+        
         if e.get("poster_url"):
              block += f"<p align=\"center\"><img src=\"{e['poster_url']}\" width=\"220\" style=\"border-radius: 6px;\" referrerpolicy=\"no-referrer\" /></p>\n\n"
 
@@ -47,10 +48,18 @@ def _send_batch(entries: list, group_name: str):
 
     total_count = len(entries)
     new_count = sum(1 for e in entries if e.get("is_new"))
-    date_str = datetime.now(ZoneInfo("Asia/Shanghai")).strftime("%Y年%m月%d日")
-    title = f"🎬 {group_name}（待播{total_count}部，新定档{new_count}部）" if new_count > 0 else f"🎬 {group_name}（待播{total_count}部）"
+    now_bj = datetime.now(ZoneInfo("Asia/Shanghai"))
+    date_str = now_bj.strftime("%Y年%m月%d日")
+    
+    if new_count > 0:
+        title = f"🎬 {group_name}（待播{total_count}部，新定档{new_count}部）"
+    else:
+        title = f"🎬 {group_name}（待播{total_count}部）"
         
-    content = f"## 📅 {date_str}\n\n" + _build_markdown(entries)
+    # 🌟 核心修改 2：日期标题居中 + 加大字号 (使用 h2)
+    header_md = f"<div align=\"center\"><h2>📅 {date_str}</h2></div>\n\n"
+        
+    content = header_md + _build_markdown(entries)
     
     try:
         requests.post(push_url, json={"title": title, "content": content}, timeout=20)
@@ -72,16 +81,18 @@ def send_finish_notification(entries: list):
     blocks = []
     for e in entries:
         kind_label = "韩剧" if e.get("kind") == "kr" else "国产剧"
-        block = f"### 🏁 《{e['name']}》全剧终（{kind_label}）\n\n"
+        
+        # 🌟 核心修改 3：完结播报的剧名也居中放大
+        block = f"<div align=\"center\"><h3>🏁 《{e['name']}》全剧终（{kind_label}）</h3></div>\n\n"
+        
         if e.get("poster_url"):
-            # 🌟 加上 referrerpolicy 绕过防盗链
             block += f"<p align=\"center\"><img src=\"{e['poster_url']}\" width=\"180\" style=\"border-radius: 6px;\" referrerpolicy=\"no-referrer\" /></p>\n\n"
             
         block += "> " + f"🏷️ **类型**：{kind_label}  \n> 🔗 **平台**：{get_platform_badge(e.get('platform', ''))}  \n> 📚 **总集数**：全 {e.get('total_episodes', '未知')} 集  \n> ⏰ **完结时间**：{e.get('last_air_date', '未知')}\n\n"
         if e.get("source_url"): block += f"**[👉 前往 TMDB 查看完整详情]({e.get('source_url')})**\n\n"
         blocks.append(block)
         
-    content = f"## 🎉 今日追剧完结播报\n\n" + "\n\n<div style=\"text-align:center; color:#ccc;\">──────── ✦ ────────</div>\n\n".join(blocks)
+    content = f"<div align=\"center\"><h2>🎉 今日追剧完结播报</h2></div>\n\n" + "\n\n<div style=\"text-align:center; color:#ccc;\">──────── ✦ ────────</div>\n\n".join(blocks)
     try:
         requests.post(push_url, json={"title": f"🏁 剧集完结提醒（{len(entries)} 部）", "content": content}, timeout=20)
         print(f"[notify] ShowDoc 成功推送完结通知", file=sys.stderr)
