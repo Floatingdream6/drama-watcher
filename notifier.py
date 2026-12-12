@@ -61,18 +61,14 @@ def _send_batch(entries: list, group_name: str):
     now_bj = datetime.now(ZoneInfo("Asia/Shanghai"))
     date_str = now_bj.strftime("%Y年%m月%d日")
     
-    # 🌟 核心修改：微信通知栏标题，改成“待播X部，新定档Y部”
+    # 微信通知栏标题保留，方便折叠时查看
     if new_count > 0:
         title = f"🎬 {group_name}（待播{total_count}部，新定档{new_count}部）"
     else:
         title = f"🎬 {group_name}（待播{total_count}部）"
         
-    # 🌟 核心修改：正文里的标题同步修改
+    # 🌟 核心修改：正文里只保留日期大标题，删掉“韩剧定档”这个二级标题
     header_md = f"## 📅 {date_str}\n\n"
-    if new_count > 0:
-        header_md += f"### 🎬 {group_name}（待播{total_count}部，今日新定档{new_count}部）\n\n"
-    else:
-        header_md += f"### 🎬 {group_name}（待播{total_count}部）\n\n"
         
     content = header_md + _build_markdown(entries)
     
@@ -84,7 +80,6 @@ def _send_batch(entries: list, group_name: str):
         print(f"[notify error] 推送失败: {e}", file=sys.stderr)
 
 def send_notification(entries: list):
-    # 排序：新定档的排前面，其余的按首播日期
     entries.sort(key=lambda x: (not x.get("is_new", False), x.get("release_date", "")))
     
     kr_entries = [e for e in entries if e.get("kind") == "kr"]
