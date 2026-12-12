@@ -1,40 +1,6 @@
 {
   "_initialized": true,
   "notified": {
-    "tmdb:256726": {
-      "first_air_date": "2026-12-11",
-      "detail": {
-        "tmdb_id": 256726,
-        "name": "梦响年代",
-        "release_date": "2026-12-11",
-        "cast": [
-          "宋慧乔",
-          "孔刘",
-          "金雪炫",
-          "车胜元",
-          "李荷妮",
-          "罗文姬",
-          "金正宇"
-        ],
-        "summary": "《梦响年代》以 20 世纪 60 至 80 年代那个肆无忌惮又冷酷无情的韩国娱乐圈为背景，刻画了一群几乎一无所有的人如何孤注一掷，为实现功成名就的梦想而不懈追逐。",
-        "poster_path": "/gkWetqp6No0ADqS8hHN4fTpgZul.jpg",
-        "source_url": "https://www.themoviedb.org/tv/256726?language=zh-CN",
-        "platform": "Netflix",
-        "country": "韩国",
-        "origin_country_codes": [
-          "KR"
-        ],
-        "original_language": "ko",
-        "total_episodes": 22,
-        "status": "Returning Series",
-        "last_air_date": null,
-        "last_ep_num": 0,
-        "last_ep_date": "",
-        "poster_url": "https://image.tmdb.org/t/p/w500/gkWetqp6No0ADqS8hHN4fTpgZul.jpg",
-        "kind": "kr",
-        "is_new": false
-      }
-    },
     "tmdb:322884": {
       "first_air_date": "2026-12-12",
       "detail": {
@@ -561,6 +527,18 @@
       "tmdb_id": 342697,
       "name": "继续营业中"
     },
+    "tmdb:341962": {
+      "tmdb_id": 341962,
+      "name": "驯服我，让我做你唯一的女主角"
+    },
+    "tmdb:345461": {
+      "tmdb_id": 345461,
+      "name": "七零团宠：西水有佳彦-"
+    },
+    "tmdb:345458": {
+      "tmdb_id": 345458,
+      "name": "七零签到旺家：大院痞哥被我拿捏住了"
+    },
     "tmdb:338678": {
       "tmdb_id": 338678,
       "name": "거장항준"
@@ -865,29 +843,13 @@
       "tmdb_id": 345097,
       "name": "두번째 시그널"
     },
-    "tmdb:341962": {
-      "tmdb_id": 341962,
-      "name": "驯服我，让我做你唯一的女主角"
-    },
     "tmdb:340019": {
       "tmdb_id": 340019,
       "name": "沉睡的公主和做梦的恶魔"
     },
-    "tmdb:341316": {
-      "tmdb_id": 341316,
-      "name": "万水千山"
-    },
-    "tmdb:338227": {
-      "tmdb_id": 338227,
-      "name": "我家隔壁盘丝洞"
-    },
-    "tmdb:338103": {
-      "tmdb_id": 338103,
-      "name": "好一个乖乖女"
-    },
-    "tmdb:304452": {
-      "tmdb_id": 304452,
-      "name": "玉簟秋"
+    "tmdb:256726": {
+      "tmdb_id": 256726,
+      "name": "梦响年代"
     },
     "tmdb:344847": {
       "tmdb_id": 344847,
@@ -1377,10 +1339,6 @@
       "tmdb_id": 302951,
       "name": "幸存者"
     },
-    "tmdb:345461": {
-      "tmdb_id": 345461,
-      "name": "七零团宠：西水有佳彦-"
-    },
     "tmdb:344351": {
       "tmdb_id": 344351,
       "name": "咕咕嘎嘎安全管理"
@@ -1404,10 +1362,6 @@
     "tmdb:341436": {
       "tmdb_id": 341436,
       "name": "晚秋寄情"
-    },
-    "tmdb:345458": {
-      "tmdb_id": 345458,
-      "name": "七零签到旺家：大院痞哥被我拿捏住了"
     },
     "tmdb:343977": {
       "tmdb_id": 343977,
@@ -1516,6 +1470,22 @@
     "tmdb:342431": {
       "tmdb_id": 342431,
       "name": "知音难觅"
+    },
+    "tmdb:342677": {
+      "tmdb_id": 342677,
+      "name": "每天英语课"
+    },
+    "tmdb:270429": {
+      "tmdb_id": 270429,
+      "name": "无声的回响"
+    },
+    "tmdb:203483": {
+      "tmdb_id": 203483,
+      "name": "两京十五日"
+    },
+    "tmdb:343909": {
+      "tmdb_id": 343909,
+      "name": "长姐一癫，全家翻天"
     }
   }
 }
