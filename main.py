@@ -67,9 +67,8 @@ def process_image_url(path):
                 with open(local_file, "wb") as f:
                     f.write(resp.content)
         except Exception as e:
-            print(f"  [img download error] {e}", file=sys.stderr)
+            pass
             
-    # 🌟 加上 &t= 动态时间戳强制刷新缓存，避免 CDN 拿旧图
     ts = int(datetime.now().timestamp())
     return f"https://fastly.jsdelivr.net/gh/{GITHUB_USER}/{GITHUB_REPO}@main/{POSTER_DIR}/{clean_path}?t={ts}"
 
@@ -189,6 +188,10 @@ def main():
                     platform = detail.get("platform", "")
                     if lang == "zh" and platform != "暂无数据" and not any(k in platform for k in MAINSTREAM_KEYWORDS): continue
                     
+                    # 🌟 兜底修复 2：如果详情接口没拿到日期，强行用列表里的 first_air 填补！
+                    if not detail.get("release_date"):
+                        detail["release_date"] = first_air
+
                     if detail.get("poster_path"): detail["poster_url"] = process_image_url(detail["poster_path"])
                     
                     detail["kind"] = "kr" if lang == "ko" else "cn"
