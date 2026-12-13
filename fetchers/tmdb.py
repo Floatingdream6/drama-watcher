@@ -64,9 +64,13 @@ def fetch_details(tv_id: int) -> dict:
             cast.append(zhconv.convert(name, 'zh-cn'))
 
     poster_path = data.get("poster_path") or ""
+    
     networks = data.get("networks", [])
     raw_platform = networks[0].get("name", "暂无数据") if networks else "暂无数据"
     platform = PLATFORM_MAP.get(raw_platform, zhconv.convert(raw_platform, 'zh-cn'))
+    
+    # 🌟 提取平台的 logo 路径
+    platform_logo_path = networks[0].get("logo_path") if networks else ""
 
     origin_countries = data.get("origin_country", [])
     country_map = {"CN": "中国大陆", "TW": "中国台湾", "HK": "中国香港", "KR": "韩国", "JP": "日本"}
@@ -77,7 +81,6 @@ def fetch_details(tv_id: int) -> dict:
     show_name = zhconv.convert(show_name, 'zh-cn')
     summary = zhconv.convert(data.get("overview") or "", 'zh-cn')[:400]
 
-    # 🌟 兜底修复 1：多重查找首播日期
     release_date = data.get("first_air_date") or ""
     if not release_date:
         seasons = data.get("seasons", [])
@@ -89,14 +92,6 @@ def fetch_details(tv_id: int) -> dict:
             valid_dates = [s.get("air_date") for s in seasons if s.get("air_date")]
             if valid_dates:
                 release_date = sorted(valid_dates)[0]
-                
-    # 如果还是空，去查“下一集”或“最后一集”
-    if not release_date:
-        next_ep = data.get("next_episode_to_air") or {}
-        release_date = next_ep.get("air_date") or ""
-    if not release_date:
-        last_ep = data.get("last_episode_to_air") or {}
-        release_date = last_ep.get("air_date") or ""
 
     last_ep = data.get("last_episode_to_air") or {}
 
@@ -107,6 +102,7 @@ def fetch_details(tv_id: int) -> dict:
         "cast": list(dict.fromkeys(cast))[:20],
         "summary": summary,
         "poster_path": poster_path,
+        "platform_logo_path": platform_logo_path, # 返回 logo 路径
         "source_url": f"https://www.themoviedb.org/tv/{tv_id}?language=zh-CN",
         "platform": platform,
         "country": country,
