@@ -14,20 +14,21 @@ def _build_html_content(entries: list, show_platform: bool = True) -> str:
     for e in entries:
         new_tag = " 🔥 <span style='color: #e74c3c; font-size: 16px;'>[今日新定档]</span>" if e.get("is_new") else ""
         
-        # 1. 剧名标题（强制深色）
+        # 1. 剧名标题
         block = f"<div style='text-align: center; margin-bottom: 15px;'>"
         block += f"<h2 style='color: #111 !important; margin: 0; font-size: 24px;'>🎬 《{e['name']}》{new_tag}</h2>"
         block += f"</div>"
 
-        # 2. 海报（🌟 核心修复：使用 display: block; margin: 0 auto; 强制居中）
+        # 2. 海报
         if e.get("poster_url"):
              block += f"<img src='{e['poster_url']}' width='220' style='display: block; margin: 0 auto 20px auto; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);' referrerpolicy='no-referrer' />"
 
-        # 3. 信息框（不用 > 语法了，直接画一个漂亮的浅灰框）
+        # 3. 信息框
         platform_html = ""
         if show_platform:
             if e.get("platform_logo_url"):
-                platform_html = f"<img src='{e['platform_logo_url']}' style='display: inline-block; width: 80px !important; height: 20px !important; object-fit: contain; vertical-align: middle; margin-bottom: 3px;' />"
+                # 🌟 韩剧平台：HTML属性(width/height) + CSS(max-width/max-height) 双重锁死
+                platform_html = f"<img src='{e['platform_logo_url']}' width='80' height='24' style='max-width: 80px !important; max-height: 24px !important; object-fit: contain; vertical-align: middle; margin-bottom: 3px;' />"
             elif e.get("platform"):
                 platform_html = get_platform_name(e.get('platform'))
         
@@ -38,7 +39,7 @@ def _build_html_content(entries: list, show_platform: bool = True) -> str:
         block += f"<div>⏰ <b>首播</b>：{e['release_date']}</div>"
         block += f"</div>"
 
-        # 4. 演员与简介（强制深色）
+        # 4. 演员与简介
         if e.get("cast"): 
             block += f"<p style='color: #333 !important; font-size: 15px; margin: 10px 0;'><b>🎭 主演</b>：{'、'.join(e['cast'][:8])}</p>"
         if e.get("summary"): 
@@ -88,7 +89,8 @@ def _send_batch(entries: list, group_name: str, is_grouped: bool = False):
             group_logo_url = p_entries[0].get("platform_logo_url", "") if p_name != "暂无数据" else ""
             
             if group_logo_url:
-                block_title = f"<div style='text-align: left; margin: 20px 0 15px 0; border-bottom: 2px solid #eee; padding-bottom: 10px;'><img src='{group_logo_url}' style='width: 140px !important; height: 40px !important; object-fit: contain;' /></div>"
+                # 🌟 国产剧专区：HTML属性写死 140x40，绝对防撑爆
+                block_title = f"<div style='text-align: left; margin: 20px 0 15px 0; border-bottom: 2px solid #eee; padding-bottom: 10px;'><img src='{group_logo_url}' width='140' height='40' style='max-width: 140px !important; max-height: 40px !important; object-fit: contain;' /></div>"
             else:
                 block_title = f"<h2 style='text-align: left; margin: 20px 0 15px 0; color: #111 !important; border-bottom: 2px solid #eee; padding-bottom: 10px;'>{nav_name}</h2>"
                 
@@ -100,7 +102,6 @@ def _send_batch(entries: list, group_name: str, is_grouped: bool = False):
     else:
         content = header_md + _build_html_content(entries, show_platform=True)
     
-    # 最外层套一个纯白色的背景卡片
     wrapped_content = f"<div style='background-color: #ffffff; padding: 24px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.05);'>\n\n{content}\n\n</div>"
 
     try:
@@ -125,13 +126,12 @@ def send_finish_notification(entries: list):
         kind_label = "韩剧" if e.get("kind") == "kr" else "国产剧"
         block = f"<div style='text-align: center; margin-bottom: 15px;'><h2 style='color: #111 !important; margin: 0;'>🏁 《{e['name']}》全剧终（{kind_label}）</h2></div>"
         
-        # 🌟 完结通知的海报也强制居中
         if e.get("poster_url"):
             block += f"<img src='{e['poster_url']}' width='180' style='display: block; margin: 0 auto 20px auto; border-radius: 8px;' referrerpolicy='no-referrer' />"
             
         platform_html = ""
         if e.get("platform_logo_url"):
-            platform_html = f"<img src='{e['platform_logo_url']}' style='display: inline-block; width: 80px !important; height: 20px !important; object-fit: contain; vertical-align: middle; margin-bottom: 3px;' />"
+            platform_html = f"<img src='{e['platform_logo_url']}' width='80' height='24' style='max-width: 80px !important; max-height: 24px !important; object-fit: contain; vertical-align: middle; margin-bottom: 3px;' />"
         elif e.get("platform"):
             platform_html = get_platform_name(e.get("platform"))
             
