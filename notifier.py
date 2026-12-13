@@ -68,32 +68,27 @@ def _send_batch(entries: list, group_name: str, is_grouped: bool = False):
         p_keys = list(platform_groups.keys())
         p_keys.sort(key=lambda x: (x == "暂无数据", x)) 
         
-        nav_links = []
+        nav_names = []
         content_blocks = []
         
         for idx, p_name in enumerate(p_keys):
             p_entries = platform_groups[p_name]
             p_entries.sort(key=lambda x: (not x.get("is_new", False), x.get("release_date", "")))
             
-            # 生成锚点ID，避免中文导致链接失效
-            anchor_id = f"group_{idx}"
-            
-            # 顶部导航链接
             nav_name = get_platform_name(p_name)
-            nav_links.append(f"[{nav_name}](#{anchor_id})")
+            nav_names.append(nav_name)
             
             # 专区标题（隐藏“暂无数据”的Logo）
             group_logo_url = p_entries[0].get("platform_logo_url", "") if p_name != "暂无数据" else ""
             logo_html = f"<img src='{group_logo_url}' height='24' style='vertical-align: middle; margin-right: 6px; margin-bottom: 4px;' />" if group_logo_url else ""
             
-            # 加上 <a id="xxx"></a> 锚点，实现跳转
-            block_title = f"<a id=\"{anchor_id}\"></a>\n# {logo_html}{nav_name}\n\n"
-            
+            block_title = f"# {logo_html}{nav_name}\n\n"
             block_content = block_title + _build_markdown(p_entries, show_platform=False)
             content_blocks.append(block_content)
             
-        # 拼接快速导航
-        nav_bar = " > 🧭 **快速导航**：\n> " + " &nbsp; | &nbsp; ".join(nav_links) + "\n\n---\n\n"
+        # 🌟 核心修复：去掉 Markdown 链接，改为纯文本目录，防止点击黑屏
+        nav_text = " &nbsp;|&nbsp; ".join(nav_names)
+        nav_bar = f"> 🧭 **本期内容**：\n> {nav_text}\n\n---\n\n"
         
         big_separator = "\n\n<br/>\n\n# ════════════════\n\n<br/>\n\n"
         content = header_md + nav_bar + big_separator.join(content_blocks)
@@ -114,7 +109,6 @@ def send_notification(entries: list):
     if kr_entries: _send_batch(kr_entries, "韩剧定档", is_grouped=False)
 
 def send_finish_notification(entries: list):
-    # 完结通知保持不变
     push_url = os.environ.get("SHOWDOC_PUSH_URL", "").strip()
     if not push_url or not entries: return
     
