@@ -21,13 +21,17 @@ def _build_markdown(entries: list, show_platform: bool = True) -> str:
         info_lines = []
         if e.get("country"): info_lines.append(f"📍 **地区**：{e['country']}")
         
-        # 🌟 韩剧平台：彻底去掉“平台”二字，只留强制宽度的 Logo
+        # 🌟 韩剧平台：去掉丑陋的 🔗，改为 📺，并且强制缩小尺寸
         if show_platform:
+            platform_html = ""
             if e.get("platform_logo_url"):
-                platform_html = f"<img src='{e['platform_logo_url']}' width='80' height='20' style='vertical-align: middle; object-fit: contain;' />"
-                info_lines.append(f"🔗 {platform_html}")
+                # 宽度限制 80，高度自适应，跟文字垂直居中对齐
+                platform_html = f"<img src='{e['platform_logo_url']}' height='18' style='vertical-align: middle; margin-bottom: 2px;' />"
             elif e.get("platform"):
-                info_lines.append(f"🔗 {get_platform_name(e.get('platform'))}")
+                platform_html = get_platform_name(e.get('platform'))
+                
+            if platform_html:
+                info_lines.append(f"📺 **平台**：{platform_html}")
             
         if e.get("total_episodes"): info_lines.append(f"📚 **集数**：全 {e['total_episodes']} 集")
         info_lines.append(f"⏰ **首播**：{e['release_date']}")
@@ -80,12 +84,11 @@ def _send_batch(entries: list, group_name: str, is_grouped: bool = False):
             
             group_logo_url = p_entries[0].get("platform_logo_url", "") if p_name != "暂无数据" else ""
             
-            # 🌟 国产剧专区：彻底去掉文字，只居中显示强制宽度的 Logo
+            # 🌟 国产剧专区：靠左对齐，图标放大到 140px
             if group_logo_url:
-                # 专区 Logo 宽度限制 120，高度自适应
-                block_title = f"<div align=\"center\" style=\"margin: 20px 0;\"><img src='{group_logo_url}' width='120' style='object-fit: contain;' /></div>\n\n"
+                block_title = f"<div style=\"text-align: left; margin: 20px 0 15px 0;\"><img src='{group_logo_url}' width='140' style='object-fit: contain;' /></div>\n\n"
             else:
-                block_title = f"<h2 align=\"center\">{nav_name}</h2>\n\n"
+                block_title = f"<h2 style=\"text-align: left; margin: 20px 0 15px 0;\">{nav_name}</h2>\n\n"
                 
             block_content = block_title + _build_markdown(p_entries, show_platform=False)
             content_blocks.append(block_content)
@@ -93,7 +96,9 @@ def _send_batch(entries: list, group_name: str, is_grouped: bool = False):
         nav_text = " &nbsp;|&nbsp; ".join(nav_names)
         nav_bar = f"> 🧭 **本期内容**：\n> {nav_text}\n\n---\n\n"
         
-        big_separator = "\n\n<br/>\n\n# ════════════════\n\n<br/>\n\n"
+        # 🌟 核心修复：使用 HTML 渐变分割线替换粗糙的字符线
+        big_separator = "\n\n<hr style=\"border: 0; height: 1px; background-image: linear-gradient(to right, rgba(255,255,255,0), rgba(255,255,255,0.3), rgba(255,255,255,0)); margin: 40px 0;\">\n\n"
+        
         content = header_md + nav_bar + big_separator.join(content_blocks)
     else:
         content = header_md + _build_markdown(entries, show_platform=True)
@@ -112,6 +117,7 @@ def send_notification(entries: list):
     if kr_entries: _send_batch(kr_entries, "韩剧定档", is_grouped=False)
 
 def send_finish_notification(entries: list):
+    # 完结通知保持极度清爽
     push_url = os.environ.get("SHOWDOC_PUSH_URL", "").strip()
     if not push_url or not entries: return
     
@@ -123,12 +129,13 @@ def send_finish_notification(entries: list):
         if e.get("poster_url"):
             block += f"<p align=\"center\"><img src=\"{e['poster_url']}\" width=\"180\" style=\"border-radius: 6px;\" referrerpolicy=\"no-referrer\" /></p>\n\n"
             
+        platform_html = ""
         if e.get("platform_logo_url"):
-            platform_html = f"<img src='{e['platform_logo_url']}' width='80' height='20' style='vertical-align: middle; object-fit: contain;' />"
-        else:
-            platform_html = get_platform_name(e.get("platform", ""))
+            platform_html = f"<img src='{e['platform_logo_url']}' height='18' style='vertical-align: middle; margin-bottom: 2px;' />"
+        elif e.get("platform"):
+            platform_html = get_platform_name(e.get("platform"))
             
-        block += "> " + f"🏷️ **类型**：{kind_label}  \n> 🔗 {platform_html}  \n> 📚 **总集数**：全 {e.get('total_episodes', '未知')} 集  \n> ⏰ **完结时间**：{e.get('last_air_date', '未知')}\n\n"
+        block += "> " + f"🏷️ **类型**：{kind_label}  \n> 📺 **平台**：{platform_html}  \n> 📚 **总集数**：全 {e.get('total_episodes', '未知')} 集  \n> ⏰ **完结时间**：{e.get('last_air_date', '未知')}\n\n"
         if e.get("source_url"): block += f"**[👉 前往 TMDB 查看完整详情]({e.get('source_url')})**\n\n"
         blocks.append(block)
         
