@@ -23,9 +23,11 @@ def _build_markdown(entries: list, show_platform: bool = True) -> str:
         if e.get("country"): info_lines.append(f"📍 **地区**：{e['country']}")
         
         if show_platform and e.get("platform"):
-            platform_html = get_platform_name(e.get("platform", ""))
+            # 🌟 核心修改：如果有 Logo，就只显示 Logo，去掉文字，且高度调整为 16
             if e.get("platform_logo_url"):
-                platform_html = f"<img src='{e['platform_logo_url']}' height='20' style='vertical-align: middle; margin-right: 4px; margin-bottom: 2px;' /> {platform_html}"
+                platform_html = f"<img src='{e['platform_logo_url']}' height='16' style='vertical-align: middle; margin-bottom: 2px;' title='{get_platform_name(e.get('platform'))}' />"
+            else:
+                platform_html = get_platform_name(e.get("platform", ""))
             info_lines.append(f"🔗 **平台**：{platform_html}")
             
         if e.get("total_episodes"): info_lines.append(f"📚 **集数**：全 {e['total_episodes']} 集")
@@ -64,7 +66,6 @@ def _send_batch(entries: list, group_name: str, is_grouped: bool = False):
                 platform_groups[p] = []
             platform_groups[p].append(e)
             
-        # 将“暂无数据”排到最后，其余平台按首字母/拼音排序
         p_keys = list(platform_groups.keys())
         p_keys.sort(key=lambda x: (x == "暂无数据", x)) 
         
@@ -78,7 +79,6 @@ def _send_batch(entries: list, group_name: str, is_grouped: bool = False):
             nav_name = get_platform_name(p_name)
             nav_names.append(nav_name)
             
-            # 专区标题（隐藏“暂无数据”的Logo）
             group_logo_url = p_entries[0].get("platform_logo_url", "") if p_name != "暂无数据" else ""
             logo_html = f"<img src='{group_logo_url}' height='24' style='vertical-align: middle; margin-right: 6px; margin-bottom: 4px;' />" if group_logo_url else ""
             
@@ -86,7 +86,6 @@ def _send_batch(entries: list, group_name: str, is_grouped: bool = False):
             block_content = block_title + _build_markdown(p_entries, show_platform=False)
             content_blocks.append(block_content)
             
-        # 🌟 核心修复：去掉 Markdown 链接，改为纯文本目录，防止点击黑屏
         nav_text = " &nbsp;|&nbsp; ".join(nav_names)
         nav_bar = f"> 🧭 **本期内容**：\n> {nav_text}\n\n---\n\n"
         
@@ -120,9 +119,11 @@ def send_finish_notification(entries: list):
         if e.get("poster_url"):
             block += f"<p align=\"center\"><img src=\"{e['poster_url']}\" width=\"180\" style=\"border-radius: 6px;\" referrerpolicy=\"no-referrer\" /></p>\n\n"
             
-        platform_html = get_platform_name(e.get("platform", ""))
+        # 🌟 完结通知里的平台也同步改成只显示缩小版 Logo
         if e.get("platform_logo_url"):
-            platform_html = f"<img src='{e['platform_logo_url']}' height='20' style='vertical-align: middle; margin-right: 4px; margin-bottom: 2px;' /> {platform_html}"
+            platform_html = f"<img src='{e['platform_logo_url']}' height='16' style='vertical-align: middle; margin-bottom: 2px;' title='{get_platform_name(e.get('platform'))}' />"
+        else:
+            platform_html = get_platform_name(e.get("platform", ""))
             
         block += "> " + f"🏷️ **类型**：{kind_label}  \n> 🔗 **平台**：{platform_html}  \n> 📚 **总集数**：全 {e.get('total_episodes', '未知')} 集  \n> ⏰ **完结时间**：{e.get('last_air_date', '未知')}\n\n"
         if e.get("source_url"): block += f"**[👉 前往 TMDB 查看完整详情]({e.get('source_url')})**\n\n"
