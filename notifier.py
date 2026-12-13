@@ -21,12 +21,11 @@ def _build_markdown(entries: list, show_platform: bool = True) -> str:
         info_lines = []
         if e.get("country"): info_lines.append(f"📍 **地区**：{e['country']}")
         
-        # 🌟 韩剧平台：去掉丑陋的 🔗，改为 📺，并且强制缩小尺寸
+        # 🌟 韩剧/未分区内容的平台展示：强制同行
         if show_platform:
             platform_html = ""
             if e.get("platform_logo_url"):
-                # 宽度限制 80，高度自适应，跟文字垂直居中对齐
-                platform_html = f"<img src='{e['platform_logo_url']}' height='18' style='vertical-align: middle; margin-bottom: 2px;' />"
+                platform_html = f"<img src='{e['platform_logo_url']}' style='display: inline-block; width: 80px; height: 20px; object-fit: contain; vertical-align: middle; margin-bottom: 3px;' />"
             elif e.get("platform"):
                 platform_html = get_platform_name(e.get('platform'))
                 
@@ -96,7 +95,7 @@ def _send_batch(entries: list, group_name: str, is_grouped: bool = False):
         nav_text = " &nbsp;|&nbsp; ".join(nav_names)
         nav_bar = f"> 🧭 **本期内容**：\n> {nav_text}\n\n---\n\n"
         
-        # 🌟 核心修复：使用 HTML 渐变分割线替换粗糙的字符线
+        # 🌟 顶级渐变分割线
         big_separator = "\n\n<hr style=\"border: 0; height: 1px; background-image: linear-gradient(to right, rgba(255,255,255,0), rgba(255,255,255,0.3), rgba(255,255,255,0)); margin: 40px 0;\">\n\n"
         
         content = header_md + nav_bar + big_separator.join(content_blocks)
@@ -117,7 +116,6 @@ def send_notification(entries: list):
     if kr_entries: _send_batch(kr_entries, "韩剧定档", is_grouped=False)
 
 def send_finish_notification(entries: list):
-    # 完结通知保持极度清爽
     push_url = os.environ.get("SHOWDOC_PUSH_URL", "").strip()
     if not push_url or not entries: return
     
@@ -129,9 +127,10 @@ def send_finish_notification(entries: list):
         if e.get("poster_url"):
             block += f"<p align=\"center\"><img src=\"{e['poster_url']}\" width=\"180\" style=\"border-radius: 6px;\" referrerpolicy=\"no-referrer\" /></p>\n\n"
             
+        # 🌟 完结通知里的平台也强制同行
         platform_html = ""
         if e.get("platform_logo_url"):
-            platform_html = f"<img src='{e['platform_logo_url']}' height='18' style='vertical-align: middle; margin-bottom: 2px;' />"
+            platform_html = f"<img src='{e['platform_logo_url']}' style='display: inline-block; width: 80px; height: 20px; object-fit: contain; vertical-align: middle; margin-bottom: 3px;' />"
         elif e.get("platform"):
             platform_html = get_platform_name(e.get("platform"))
             
