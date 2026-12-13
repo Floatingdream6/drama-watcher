@@ -83,8 +83,10 @@ def generate_ics(notified: dict, old_notified: dict):
         if not detail or not detail.get("release_date"): continue
         date_str = detail["release_date"].replace("-", "")
         source_url = detail.get("source_url", "")
+        country = detail.get("country", "未知")
+        kind_label = "韩剧" if detail.get("kind") == "kr" else "国产剧"
+        summary_text = f"[{kind_label}] {detail['name']} 首播"
         
-        # 🌟 核心修改 1：删掉了 🏷️ 类型，因为标题 [国产剧] 已经说明了一切
         desc_parts = [
             f"📺 平台：{detail.get('platform', '未知')}",
             f"📚 集数：全 {detail.get('total_episodes', 0)} 集",
@@ -98,12 +100,11 @@ def generate_ics(notified: dict, old_notified: dict):
             "BEGIN:VEVENT", f"UID:{key}-{date_str}@drama-watcher",
             f"DTSTAMP:{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}",
             f"DTSTART;TZID=Asia/Shanghai:{date_str}T200000", f"DTEND;TZID=Asia/Shanghai:{date_str}T220000",
-            fold_line(f"SUMMARY:{escape_ical_text(summary_text)}") if 'summary_text' in locals() else f"SUMMARY:[{detail.get('kind')}] {detail['name']} 首播",
+            fold_line(f"SUMMARY:{escape_ical_text(summary_text)}"),
             fold_line(f"DESCRIPTION:{escape_ical_text(chr(10).join(desc_parts))}"),
             "END:VEVENT"
         ])
         
-    # 清理已开播旧剧的逻辑
     for key, data in old_notified.items():
         if key not in notified:
             detail = data.get("detail")
@@ -144,7 +145,6 @@ def main():
     current_tracking = {}
     finished_entries = []
     
-    # 🌟 核心修改 2：完全放开时间限制，无论白天黑夜都查豆瓣
     print("[tracking] 扫描在播剧完结状态...")
     for key, track_data in old_tracking.items():
         tv_id = track_data.get("tmdb_id")
@@ -189,12 +189,21 @@ def main():
                 if first_air >= today_str:
                     detail = fetch_details(tv_id)
                     origin_codes = detail.get("origin_country_codes", [])
-                    if lang == "zh" and (detail.get("original_language") != "zh" or "CN" not in origin_codes): continue
-                    if lang == "ko" and "KR" not in origin_codes: continue
-                    platform = detail.get("platform", "")
-                    if lang == "zh" and platform != "暂无数据" and not any(k in platform for k in MAINSTREAM_KEYWORDS): continue
                     
-                    if not detail.get("release_date"): detail["release_date"] = first_air
+                    # 🌟 核心修复：放宽了 zh 的过滤，不要一刀切死
+                    if lang == "zh":
+                        # 只要有中文，或者地区带 CN/TW/HK 都算
+                        is_chinese = (detail.get("original_language") == "zh") or any(c in origin_codes for c in ["CN", "TW", "HK"])
+                        if not is_chinese: continue
+                    if lang == "ko" and "KR" not in origin_codes: continue
+                    
+                    platform = detail.get("platform", "")
+                    # 🌟 平台过滤也放宽：如果是"暂无数据"，直接放行
+                    if lang == "zh" and platform != "暂无数据" and not any(k in platform for k in MAINSTREAM_KEYWORDS): 
+                        continue
+                    
+                    if not detail.get("release_date"):
+                        detail["release_date"] = first_air
 
                     if detail.get("poster_path"): detail["poster_url"] = process_image_url(detail["poster_path"])
                     
@@ -202,13 +211,14 @@ def main():
                     key = f"tmdb:{tv_id}"
                     detail["is_new"] = not old_notified.get(key) or old_notified.get(key, {}).get("first_air_date") != first_air
                     current_entries[key] = {"first_air_date": first_air, "detail": detail}
+                    print(f"  + [TMDB 捕获] {detail['name']} ({first_air})")
                 elif first_air < today_str:
                     if f"tmdb:{tv_id}" not in current_tracking:
                         current_tracking[f"tmdb:{tv_id}"] = {"tmdb_id": tv_id, "name": item.get("name")}
         except Exception as e:
             print(f"[TMDB] 请求出错: {e}")
 
-    # ================= 豆瓣雷达补漏 (完全覆盖 TMDB) =================
+    # 豆瓣雷达补漏
     print("[douban] 启动豆瓣雷达扫描...")
     douban_titles = get_douban_pending()
     print(f"[douban] 豆瓣返回了 {len(douban_titles)} 部待播剧")
@@ -217,14 +227,12 @@ def main():
         tmdb_id = search_tmdb_by_name(db_name)
         if not tmdb_id: continue
         key = f"tmdb:{tmdb_id}"
-        
-        # 🌟 核心修改 3：去掉了 if key in current_entries 判断，允许豆瓣数据直接覆盖 TMDB 漏网或不准的剧！
         try:
             detail = fetch_details(tmdb_id)
             if detail.get("status") == "Ended": continue
             origin_codes = detail.get("origin_country_codes", [])
             if detail.get("original_language") == "ja" or "JP" in origin_codes: continue
-            if "CN" not in origin_codes or "台湾" in detail.get("country", "") or "香港" in detail.get("country", ""): continue
+            if "CN" not in origin_codes and "TW" not in origin_codes and "HK" not in origin_codes: continue
             
             platform = detail.get("platform", "")
             if platform != "暂无数据" and not any(k in platform for k in MAINSTREAM_KEYWORDS): continue
@@ -236,10 +244,8 @@ def main():
                 
             detail["kind"] = "cn"
             detail["is_new"] = not old_notified.get(key) or old_notified.get(key, {}).get("first_air_date") != first_air
-            
-            # 强行覆盖或写入
             current_entries[key] = {"first_air_date": first_air, "detail": detail}
-            print(f"  + [豆瓣捕获并覆盖] {detail['name']} ({first_air})")
+            print(f"  + [豆瓣捕获] {detail['name']} ({first_air})")
         except Exception: 
             continue
 
