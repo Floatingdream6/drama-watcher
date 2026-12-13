@@ -2,9 +2,7 @@ name: Drama Premiere Watcher
 
 on:
   schedule:
-    # UTC 2:10 = 北京时间 10:10 (主抓韩剧、TMDB早间数据)
     - cron: "10 2 * * *"
-    # UTC 13:00 = 北京时间 21:00 (豆瓣雷达全开，主抓全天国产剧)
     - cron: "0 13 * * *"
   workflow_dispatch:
 
@@ -37,4 +35,7 @@ jobs:
           git add .
           git diff --cached --quiet && echo "no change" || \
             git commit -m "chore: auto update state, calendar and posters [skip ci]"
+          
+          # 🌟 核心修复：在 push 之前，先拉取最新的代码并合并
+          git pull origin main --rebase
           git push
