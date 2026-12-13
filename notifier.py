@@ -13,8 +13,6 @@ def _build_markdown(entries: list, show_platform: bool = True) -> str:
     blocks = []
     for e in entries:
         new_tag = " 🔥 [今日新定档]" if e.get("is_new") else ""
-        
-        # 🌟 标题：颜色调深，适配浅色背景
         block = f"<div align=\"center\"><h2 style=\"font-size: 24px; margin-bottom: 10px; color: #333;\">🎬 《{e['name']}》{new_tag}</h2></div>\n\n"
         
         if e.get("poster_url"):
@@ -26,7 +24,6 @@ def _build_markdown(entries: list, show_platform: bool = True) -> str:
         if show_platform:
             platform_html = ""
             if e.get("platform_logo_url"):
-                # 🌟 强制锁死宽高，保证极高清晰度和绝不变形
                 platform_html = f"<img src='{e['platform_logo_url']}' style='display: inline-block; width: 80px !important; height: 24px !important; object-fit: contain; vertical-align: middle; margin-bottom: 3px;' />"
             elif e.get("platform"):
                 platform_html = get_platform_name(e.get('platform'))
@@ -60,7 +57,6 @@ def _send_batch(entries: list, group_name: str, is_grouped: bool = False):
     else:
         title = f"🎬 {group_name}（待播{total_count}部）"
         
-    # 🌟 日期标题颜色变深
     header_md = f"<div align=\"center\"><h2 style=\"color: #333;\">📅 {date_str}</h2></div>\n\n"
     
     if is_grouped:
@@ -74,7 +70,6 @@ def _send_batch(entries: list, group_name: str, is_grouped: bool = False):
         p_keys = list(platform_groups.keys())
         p_keys.sort(key=lambda x: (x == "暂无数据", x)) 
         
-        nav_names = []
         content_blocks = []
         
         for idx, p_name in enumerate(p_keys):
@@ -82,11 +77,8 @@ def _send_batch(entries: list, group_name: str, is_grouped: bool = False):
             p_entries.sort(key=lambda x: (not x.get("is_new", False), x.get("release_date", "")))
             
             nav_name = get_platform_name(p_name)
-            nav_names.append(nav_name)
-            
             group_logo_url = p_entries[0].get("platform_logo_url", "") if p_name != "暂无数据" else ""
             
-            # 🌟 国产剧专区：靠左，高清放大到 140x40，强制锁定
             if group_logo_url:
                 block_title = f"<div style=\"text-align: left; margin: 20px 0 15px 0;\"><img src='{group_logo_url}' style='width: 140px !important; height: 40px !important; object-fit: contain;' /></div>\n\n"
             else:
@@ -95,17 +87,13 @@ def _send_batch(entries: list, group_name: str, is_grouped: bool = False):
             block_content = block_title + _build_markdown(p_entries, show_platform=False)
             content_blocks.append(block_content)
             
-        nav_text = " &nbsp;|&nbsp; ".join(nav_names)
-        nav_bar = f"> 🧭 **本期内容**：\n> {nav_text}\n\n---\n\n"
-        
-        # 🌟 浅色背景下的渐变线
+        # 🌟 核心修改：彻底删掉了顶部的导航栏 nav_bar
         big_separator = "\n\n<hr style=\"border: 0; height: 1px; background-image: linear-gradient(to right, rgba(0,0,0,0), rgba(0,0,0,0.2), rgba(0,0,0,0)); margin: 40px 0;\">\n\n"
         
-        content = header_md + nav_bar + big_separator.join(content_blocks)
+        content = header_md + big_separator.join(content_blocks)
     else:
         content = header_md + _build_markdown(entries, show_platform=True)
     
-    # 🌟 核心换肤：套一个浅灰偏白的卡片背景，加圆角和内边距
     wrapped_content = f"<div style=\"background-color: #f7f9fc; color: #333; padding: 20px; border-radius: 12px; font-size: 15px; line-height: 1.6;\">\n\n{content}\n\n</div>"
 
     try:
@@ -151,7 +139,6 @@ def send_finish_notification(entries: list):
     separator = "\n\n<div style=\"text-align:center; color:#999;\">──────── ✦ ────────</div>\n\n"
     content = header_md + separator.join(blocks)
     
-    # 🌟 同样套用浅色背景
     wrapped_content = f"<div style=\"background-color: #f7f9fc; color: #333; padding: 20px; border-radius: 12px; font-size: 15px; line-height: 1.6;\">\n\n{content}\n\n</div>"
 
     try:
