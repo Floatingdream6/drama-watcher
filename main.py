@@ -18,7 +18,6 @@ POSTER_DIR = "posters"
 GITHUB_USER = "Floatingdream6"
 GITHUB_REPO = "drama-watcher"
 
-# 🌟 核心白名单：只有包含这些字的平台，才算主流
 MAINSTREAM_KEYWORDS = ["爱奇艺", "腾讯", "优酷", "芒果", "搜狐", "哔哩", "B站", "央视频", "CCTV"]
 
 def load_state() -> dict:
@@ -183,47 +182,52 @@ def main():
             for item in items:
                 tv_id = item.get("id")
                 first_air = (item.get("first_air_date") or "")[:10]
+                
                 if not tv_id: continue
                 if item.get("status") == "Ended": continue
                 
-                if first_air >= today_str:
-                    detail = fetch_details(tv_id)
-                    origin_codes = detail.get("origin_country_codes", [])
+                # 🌟 核心修改：把没有日期或者日期已经过去的剧，死因全部打印出来！
+                if not first_air:
+                    print(f"  [skip] 无首播日期: {item.get('name')}")
+                    continue
                     
-                    # 韩剧校验
-                    if lang == "ko" and "KR" not in origin_codes: 
-                        continue
-                    
-                    # 🌟 核心恢复：国产剧主流平台白名单校验
-                    platform = detail.get("platform", "")
-                    if lang == "zh":
-                        # 语言和地区校验
-                        is_chinese = (detail.get("original_language") == "zh") or any(c in origin_codes for c in ["CN", "TW", "HK"])
-                        if not is_chinese: 
-                            print(f"  [skip] 非中文剧: {detail['name']} - {detail.get('original_language')}")
-                            continue
-                            
-                        # 平台校验：如果有平台名字，且不符合白名单，直接杀掉！
-                        if platform and platform != "暂无数据":
-                            if not any(k in platform for k in MAINSTREAM_KEYWORDS): 
-                                print(f"  [skip] 非主流平台: {detail['name']} - {platform}")
-                                continue
-
-                    if not detail.get("release_date"):
-                        detail["release_date"] = first_air
-
-                    if detail.get("poster_path"): detail["poster_url"] = process_image_url(detail["poster_path"])
-                    
-                    detail["kind"] = "kr" if lang == "ko" else "cn"
-                    key = f"tmdb:{tv_id}"
-                    detail["is_new"] = not old_notified.get(key) or old_notified.get(key, {}).get("first_air_date") != first_air
-                    
-                    current_entries[key] = {"first_air_date": detail["release_date"], "detail": detail}
-                    print(f"  + [TMDB 捕获] {detail['name']} ({detail['release_date']}) - 平台:{platform}")
-                    
-                elif first_air < today_str:
+                if first_air < today_str:
+                    print(f"  [skip] 已开播旧剧({first_air}): {item.get('name')}")
                     if f"tmdb:{tv_id}" not in current_tracking:
                         current_tracking[f"tmdb:{tv_id}"] = {"tmdb_id": tv_id, "name": item.get("name")}
+                    continue
+                    
+                # 未来的剧，抓取详情
+                detail = fetch_details(tv_id)
+                origin_codes = detail.get("origin_country_codes", [])
+                
+                if lang == "ko" and "KR" not in origin_codes: 
+                    print(f"  [skip] 非韩国剧: {detail['name']}")
+                    continue
+                
+                platform = detail.get("platform", "")
+                if lang == "zh":
+                    is_chinese = (detail.get("original_language") == "zh") or any(c in origin_codes for c in ["CN", "TW", "HK"])
+                    if not is_chinese: 
+                        print(f"  [skip] 非中文剧({detail.get('original_language')}): {detail['name']}")
+                        continue
+                    if platform and platform != "暂无数据":
+                        if not any(k in platform for k in MAINSTREAM_KEYWORDS): 
+                            print(f"  [skip] 非主流平台({platform}): {detail['name']}")
+                            continue
+
+                if not detail.get("release_date"):
+                    detail["release_date"] = first_air
+
+                if detail.get("poster_path"): detail["poster_url"] = process_image_url(detail["poster_path"])
+                
+                detail["kind"] = "kr" if lang == "ko" else "cn"
+                key = f"tmdb:{tv_id}"
+                detail["is_new"] = not old_notified.get(key) or old_notified.get(key, {}).get("first_air_date") != first_air
+                
+                current_entries[key] = {"first_air_date": detail["release_date"], "detail": detail}
+                print(f"  + [TMDB 捕获] {detail['name']} ({detail['release_date']}) - 平台:{platform}")
+                    
         except Exception as e:
             print(f"[TMDB] 请求出错: {e}")
 
@@ -245,7 +249,6 @@ def main():
             if "CN" not in origin_codes and "TW" not in origin_codes and "HK" not in origin_codes: continue
             
             platform = detail.get("platform", "")
-            # 豆瓣抓来的同样严格查白名单
             if platform and platform != "暂无数据" and not any(k in platform for k in MAINSTREAM_KEYWORDS): 
                 print(f"  [skip] 豆瓣非主流平台: {detail['name']} - {platform}")
                 continue
