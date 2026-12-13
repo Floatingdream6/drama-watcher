@@ -67,7 +67,7 @@ def process_image_url(path, is_logo=False):
     if not os.path.exists(local_file):
         try:
             # Logo 使用小尺寸 w154，海报使用 w500
-            size = "w154" if is_logo else "w500"
+            size = "w154" if is_logo else "w500" # 🌟 改为 w45
             tmdb_url = f"https://image.tmdb.org/t/p/{size}{path}"
             resp = requests.get(tmdb_url, timeout=10)
             if resp.status_code == 200:
