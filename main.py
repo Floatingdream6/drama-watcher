@@ -19,7 +19,7 @@ LOGO_DIR = "logos" # 🌟 新增：存放平台 Logo 的文件夹
 GITHUB_USER = "Floatingdream6"
 GITHUB_REPO = "drama-watcher"
 
-MAINSTREAM_KEYWORDS = ["爱奇艺", "腾讯", "优酷", "芒果", "搜狐", "哔哩", "B站", "央视频", "CCTV"]
+MAINSTREAM_KEYWORDS = ["爱奇艺", "腾讯", "优酷", "芒果", "搜狐", "哔哩", "B站", "央视频"]
 
 def load_state() -> dict:
     if os.path.exists(STATE_FILE):
