@@ -14,20 +14,12 @@ from notifier import send_notification, send_finish_notification
 STATE_FILE = "state.json"
 ICS_FILE = "dramas.ics"
 POSTER_DIR = "posters"
+LOGO_DIR = "logos" # 🌟 新增：存放平台 Logo 的文件夹
 
 GITHUB_USER = "Floatingdream6"
 GITHUB_REPO = "drama-watcher"
 
-# 🌟 核心升级：中英双语白名单，只要命中一个就放行！
-MAINSTREAM_KEYWORDS = [
-    "爱奇艺", "iqiyi", 
-    "腾讯", "tencent", "we tv", "wetv", 
-    "优酷", "youku", 
-    "芒果", "mango", 
-    "搜狐", "sohu", 
-    "哔哩", "bilibili", "b站", 
-    "央视频", "cctv"
-]
+MAINSTREAM_KEYWORDS = ["爱奇艺", "腾讯", "优酷", "芒果", "搜狐", "哔哩", "B站", "央视频", "CCTV"]
 
 def load_state() -> dict:
     if os.path.exists(STATE_FILE):
@@ -62,15 +54,21 @@ def fold_line(line: str) -> str:
     if current_line: result.append(current_line)
     return "\r\n".join(result)
 
-def process_image_url(path):
+def process_image_url(path, is_logo=False):
     if not path: return ""
-    os.makedirs(POSTER_DIR, exist_ok=True)
+    
+    # 区分海报和Logo的存储目录
+    folder = LOGO_DIR if is_logo else POSTER_DIR
+    os.makedirs(folder, exist_ok=True)
+    
     clean_path = path.lstrip('/')
-    local_file = os.path.join(POSTER_DIR, clean_path)
+    local_file = os.path.join(folder, clean_path)
     
     if not os.path.exists(local_file):
         try:
-            tmdb_url = f"https://image.tmdb.org/t/p/w500{path}"
+            # Logo 使用小尺寸 w154，海报使用 w500
+            size = "w154" if is_logo else "w500"
+            tmdb_url = f"https://image.tmdb.org/t/p/{size}{path}"
             resp = requests.get(tmdb_url, timeout=10)
             if resp.status_code == 200:
                 with open(local_file, "wb") as f:
@@ -79,7 +77,7 @@ def process_image_url(path):
             pass
             
     ts = int(datetime.now().timestamp())
-    return f"https://fastly.jsdelivr.net/gh/{GITHUB_USER}/{GITHUB_REPO}@main/{POSTER_DIR}/{clean_path}?t={ts}"
+    return f"https://fastly.jsdelivr.net/gh/{GITHUB_USER}/{GITHUB_REPO}@main/{folder}/{clean_path}?t={ts}"
 
 def generate_ics(notified: dict, old_notified: dict):
     lines = [
@@ -151,7 +149,6 @@ def main():
     current_tracking = {}
     finished_entries = []
     
-    # ================= 1. 完结监测 =================
     print("[tracking] 扫描在播剧完结状态...")
     for key, track_data in old_tracking.items():
         tv_id = track_data.get("tmdb_id")
@@ -175,7 +172,8 @@ def main():
             if is_finished:
                 detail["last_air_date"] = final_air_date
                 if final_air_date == today_str:
-                    if detail.get("poster_path"): detail["poster_url"] = process_image_url(detail["poster_path"])
+                    if detail.get("poster_path"): detail["poster_url"] = process_image_url(detail["poster_path"], is_logo=False)
+                    if detail.get("platform_logo_path"): detail["platform_logo_url"] = process_image_url(detail["platform_logo_path"], is_logo=True)
                     detail["kind"] = "kr" if detail.get("original_language") == "ko" else "cn"
                     finished_entries.append(detail)
             else:
@@ -183,7 +181,6 @@ def main():
         except Exception:
             current_tracking[key] = track_data 
 
-    # ================= 2. TMDB 扫描（只看未来新剧） =================
     for lang in ["ko", "zh"]:
         try:
             items = discover(lang, today_str, date_to_str, disc.get("origin_country"))
@@ -202,7 +199,6 @@ def main():
                 
                 platform = detail.get("platform", "")
                 
-                # 🌟 核心逻辑：国产剧只要平台匹配（中英文），或者没写平台，直接放行！
                 if lang == "zh":
                     is_chinese = (detail.get("original_language") == "zh") or any(c in origin_codes for c in ["CN", "TW", "HK"])
                     if not is_chinese: 
@@ -210,7 +206,6 @@ def main():
                         continue
                         
                     if platform and platform != "暂无数据":
-                        # 忽略大小写匹配
                         platform_lower = platform.lower()
                         if not any(k.lower() in platform_lower for k in MAINSTREAM_KEYWORDS): 
                             print(f"  [skip] 非主流平台({platform}): {detail['name']}")
@@ -219,7 +214,8 @@ def main():
                 if not detail.get("release_date"):
                     detail["release_date"] = first_air
 
-                if detail.get("poster_path"): detail["poster_url"] = process_image_url(detail["poster_path"])
+                if detail.get("poster_path"): detail["poster_url"] = process_image_url(detail["poster_path"], is_logo=False)
+                if detail.get("platform_logo_path"): detail["platform_logo_url"] = process_image_url(detail["platform_logo_path"], is_logo=True)
                 
                 detail["kind"] = "kr" if lang == "ko" else "cn"
                 key = f"tmdb:{tv_id}"
@@ -231,7 +227,6 @@ def main():
         except Exception as e:
             print(f"[TMDB] 请求出错: {e}")
 
-    # ================= 3. 豆瓣兜底 =================
     print("[douban] 启动豆瓣雷达扫描...")
     douban_titles = get_douban_pending()
     print(f"[douban] 豆瓣返回了 {len(douban_titles)} 部待播剧")
@@ -257,7 +252,8 @@ def main():
             first_air = detail.get("release_date", "")
             if not first_air or first_air < today_str or first_air > date_to_str: continue
             
-            if detail.get("poster_path"): detail["poster_url"] = process_image_url(detail["poster_path"])
+            if detail.get("poster_path"): detail["poster_url"] = process_image_url(detail["poster_path"], is_logo=False)
+            if detail.get("platform_logo_path"): detail["platform_logo_url"] = process_image_url(detail["platform_logo_path"], is_logo=True)
                 
             detail["kind"] = "cn"
             detail["is_new"] = True
@@ -268,12 +264,15 @@ def main():
 
     final_entries = current_entries
 
+    # 清理废图（海报和Logo分开清理）
     if os.path.exists(POSTER_DIR):
-        valid = set(v["detail"].get("poster_path", "").lstrip('/') for v in final_entries.values() if v["detail"].get("poster_path"))
-        valid.update(k.get("poster_path", "").lstrip('/') for k in finished_entries if k.get("poster_path"))
+        valid_p = set(v["detail"].get("poster_path", "").lstrip('/') for v in final_entries.values() if v["detail"].get("poster_path"))
+        valid_p.update(k.get("poster_path", "").lstrip('/') for k in finished_entries if k.get("poster_path"))
         for filename in os.listdir(POSTER_DIR):
-            if filename not in valid:
+            if filename not in valid_p:
                 os.remove(os.path.join(POSTER_DIR, filename))
+                
+    # 注意：Logo 是长期共用的，不需要清理，省得每天都重新下载
 
     generate_ics(final_entries, old_notified)
     save_state({"_initialized": True, "notified": final_entries, "tracking": current_tracking})
