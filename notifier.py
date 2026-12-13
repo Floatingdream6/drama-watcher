@@ -6,10 +6,10 @@ from zoneinfo import ZoneInfo
 
 def get_platform_name(platform_name: str) -> str:
     if not platform_name or platform_name == "暂无数据": 
-        return "暂无数据" 
+        return "平台待定" 
     return platform_name
 
-# 🌟 修改 1：给 _build_markdown 加上 show_platform 开关
+# show_platform 默认为 True，在分专区显示时传 False 隐藏平台字段
 def _build_markdown(entries: list, show_platform: bool = True) -> str:
     blocks = []
     for e in entries:
@@ -22,7 +22,6 @@ def _build_markdown(entries: list, show_platform: bool = True) -> str:
         info_lines = []
         if e.get("country"): info_lines.append(f"📍 **地区**：{e['country']}")
         
-        # 🌟 修改 2：如果是分区内，不显示平台字段（因为已经在标题里了）
         if show_platform and e.get("platform"):
             platform_html = get_platform_name(e.get("platform", ""))
             if e.get("platform_logo_url"):
@@ -65,28 +64,40 @@ def _send_batch(entries: list, group_name: str, is_grouped: bool = False):
                 platform_groups[p] = []
             platform_groups[p].append(e)
             
-        # 🌟 修改 3：将“暂无数据”的排序放到最后面
+        # 将“暂无数据”排到最后，其余平台按首字母/拼音排序
         p_keys = list(platform_groups.keys())
-        p_keys.sort(key=lambda x: (x == "暂无数据", x)) # True(暂无数据)排后面，其余按字母拼音排
+        p_keys.sort(key=lambda x: (x == "暂无数据", x)) 
         
+        nav_links = []
         content_blocks = []
-        for p_name in p_keys:
+        
+        for idx, p_name in enumerate(p_keys):
             p_entries = platform_groups[p_name]
             p_entries.sort(key=lambda x: (not x.get("is_new", False), x.get("release_date", "")))
             
-            group_logo_url = p_entries[0].get("platform_logo_url", "")
+            # 生成锚点ID，避免中文导致链接失效
+            anchor_id = f"group_{idx}"
+            
+            # 顶部导航链接
+            nav_name = get_platform_name(p_name)
+            nav_links.append(f"[{nav_name}](#{anchor_id})")
+            
+            # 专区标题（隐藏“暂无数据”的Logo）
+            group_logo_url = p_entries[0].get("platform_logo_url", "") if p_name != "暂无数据" else ""
             logo_html = f"<img src='{group_logo_url}' height='24' style='vertical-align: middle; margin-right: 6px; margin-bottom: 4px;' />" if group_logo_url else ""
             
-            block_title = f"# {logo_html} {get_platform_name(p_name)} 专区\n\n"
+            # 加上 <a id="xxx"></a> 锚点，实现跳转
+            block_title = f"<a id=\"{anchor_id}\"></a>\n# {logo_html}{nav_name}\n\n"
             
-            # 🌟 修改 4：传入 show_platform=False，让各剧里不再重复显示平台
             block_content = block_title + _build_markdown(p_entries, show_platform=False)
             content_blocks.append(block_content)
             
+        # 拼接快速导航
+        nav_bar = " > 🧭 **快速导航**：\n> " + " &nbsp; | &nbsp; ".join(nav_links) + "\n\n---\n\n"
+        
         big_separator = "\n\n<br/>\n\n# ════════════════\n\n<br/>\n\n"
-        content = header_md + big_separator.join(content_blocks)
+        content = header_md + nav_bar + big_separator.join(content_blocks)
     else:
-        # 韩剧不分区，正常显示平台
         content = header_md + _build_markdown(entries, show_platform=True)
     
     try:
@@ -103,6 +114,7 @@ def send_notification(entries: list):
     if kr_entries: _send_batch(kr_entries, "韩剧定档", is_grouped=False)
 
 def send_finish_notification(entries: list):
+    # 完结通知保持不变
     push_url = os.environ.get("SHOWDOC_PUSH_URL", "").strip()
     if not push_url or not entries: return
     
