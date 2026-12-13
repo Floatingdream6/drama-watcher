@@ -66,11 +66,27 @@ def fetch_details(tv_id: int) -> dict:
     poster_path = data.get("poster_path") or ""
     
     networks = data.get("networks", [])
-    raw_platform = networks[0].get("name", "暂无数据") if networks else "暂无数据"
-    platform = PLATFORM_MAP.get(raw_platform, zhconv.convert(raw_platform, 'zh-cn'))
+    raw_platform = "暂无数据"
+    platform_logo_path = ""
     
-    # 🌟 提取平台的 logo 路径
-    platform_logo_path = networks[0].get("logo_path") if networks else ""
+    # 🌟 核心修复：寻找主流的网络平台，无视 CCTV 等电视台
+    preferred_networks = ["爱奇艺", "腾讯", "优酷", "芒果", "哔哩", "iqiyi", "tencent", "youku", "we tv", "mango"]
+    
+    for net in networks:
+        net_name = net.get("name", "")
+        net_name_zh = zhconv.convert(net_name, 'zh-cn')
+        # 如果包含网络平台关键字，直接选定
+        if any(k.lower() in net_name.lower() or k.lower() in net_name_zh.lower() for k in preferred_networks):
+            raw_platform = net_name
+            platform_logo_path = net.get("logo_path", "")
+            break
+            
+    # 如果没有网络平台，兜底取第一个（比如纯韩剧的 SBS，或者只有 CCTV 的剧）
+    if raw_platform == "暂无数据" and networks:
+        raw_platform = networks[0].get("name", "暂无数据")
+        platform_logo_path = networks[0].get("logo_path", "")
+
+    platform = PLATFORM_MAP.get(raw_platform, zhconv.convert(raw_platform, 'zh-cn'))
 
     origin_countries = data.get("origin_country", [])
     country_map = {"CN": "中国大陆", "TW": "中国台湾", "HK": "中国香港", "KR": "韩国", "JP": "日本"}
@@ -102,7 +118,7 @@ def fetch_details(tv_id: int) -> dict:
         "cast": list(dict.fromkeys(cast))[:20],
         "summary": summary,
         "poster_path": poster_path,
-        "platform_logo_path": platform_logo_path, # 返回 logo 路径
+        "platform_logo_path": platform_logo_path,
         "source_url": f"https://www.themoviedb.org/tv/{tv_id}?language=zh-CN",
         "platform": platform,
         "country": country,
