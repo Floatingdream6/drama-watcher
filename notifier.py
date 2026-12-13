@@ -4,13 +4,13 @@ import sys
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
-# 🌟 极简字典，只做基础映射（如果有平台漏了，直接显示原名）
 def get_platform_name(platform_name: str) -> str:
     if not platform_name or platform_name == "暂无数据": 
         return "暂无数据" 
     return platform_name
 
-def _build_markdown(entries: list) -> str:
+# 🌟 修改 1：给 _build_markdown 加上 show_platform 开关
+def _build_markdown(entries: list, show_platform: bool = True) -> str:
     blocks = []
     for e in entries:
         new_tag = " 🔥 [今日新定档]" if e.get("is_new") else ""
@@ -22,12 +22,13 @@ def _build_markdown(entries: list) -> str:
         info_lines = []
         if e.get("country"): info_lines.append(f"📍 **地区**：{e['country']}")
         
-        # 正文中的平台，如果有本地 Logo，就渲染图片
-        platform_html = get_platform_name(e.get("platform", ""))
-        if e.get("platform_logo_url"):
-            platform_html = f"<img src='{e['platform_logo_url']}' height='20' style='vertical-align: middle; margin-right: 4px; margin-bottom: 2px;' /> {platform_html}"
+        # 🌟 修改 2：如果是分区内，不显示平台字段（因为已经在标题里了）
+        if show_platform and e.get("platform"):
+            platform_html = get_platform_name(e.get("platform", ""))
+            if e.get("platform_logo_url"):
+                platform_html = f"<img src='{e['platform_logo_url']}' height='20' style='vertical-align: middle; margin-right: 4px; margin-bottom: 2px;' /> {platform_html}"
+            info_lines.append(f"🔗 **平台**：{platform_html}")
             
-        if e.get("platform"): info_lines.append(f"🔗 **平台**：{platform_html}")
         if e.get("total_episodes"): info_lines.append(f"📚 **集数**：全 {e['total_episodes']} 集")
         info_lines.append(f"⏰ **首播**：{e['release_date']}")
         block += "> " + "  \n> ".join(info_lines) + "\n\n"
@@ -64,24 +65,29 @@ def _send_batch(entries: list, group_name: str, is_grouped: bool = False):
                 platform_groups[p] = []
             platform_groups[p].append(e)
             
+        # 🌟 修改 3：将“暂无数据”的排序放到最后面
+        p_keys = list(platform_groups.keys())
+        p_keys.sort(key=lambda x: (x == "暂无数据", x)) # True(暂无数据)排后面，其余按字母拼音排
+        
         content_blocks = []
-        for p_name, p_entries in platform_groups.items():
+        for p_name in p_keys:
+            p_entries = platform_groups[p_name]
             p_entries.sort(key=lambda x: (not x.get("is_new", False), x.get("release_date", "")))
             
-            # 🌟 核心修改 1：去掉 📺
-            # 🌟 核心修改 2：如果组内第一部剧有平台 logo，提取出来放在专区标题
             group_logo_url = p_entries[0].get("platform_logo_url", "")
             logo_html = f"<img src='{group_logo_url}' height='24' style='vertical-align: middle; margin-right: 6px; margin-bottom: 4px;' />" if group_logo_url else ""
             
             block_title = f"# {logo_html} {get_platform_name(p_name)} 专区\n\n"
             
-            block_content = block_title + _build_markdown(p_entries)
+            # 🌟 修改 4：传入 show_platform=False，让各剧里不再重复显示平台
+            block_content = block_title + _build_markdown(p_entries, show_platform=False)
             content_blocks.append(block_content)
             
         big_separator = "\n\n<br/>\n\n# ════════════════\n\n<br/>\n\n"
         content = header_md + big_separator.join(content_blocks)
     else:
-        content = header_md + _build_markdown(entries)
+        # 韩剧不分区，正常显示平台
+        content = header_md + _build_markdown(entries, show_platform=True)
     
     try:
         requests.post(push_url, json={"title": title, "content": content}, timeout=20)
