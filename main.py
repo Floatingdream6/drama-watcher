@@ -18,7 +18,16 @@ POSTER_DIR = "posters"
 GITHUB_USER = "Floatingdream6"
 GITHUB_REPO = "drama-watcher"
 
-MAINSTREAM_KEYWORDS = ["爱奇艺", "腾讯", "优酷", "芒果", "搜狐", "哔哩", "B站", "央视频", "CCTV"]
+# 🌟 核心升级：中英双语白名单，只要命中一个就放行！
+MAINSTREAM_KEYWORDS = [
+    "爱奇艺", "iqiyi", 
+    "腾讯", "tencent", "we tv", "wetv", 
+    "优酷", "youku", 
+    "芒果", "mango", 
+    "搜狐", "sohu", 
+    "哔哩", "bilibili", "b站", 
+    "央视频", "cctv"
+]
 
 def load_state() -> dict:
     if os.path.exists(STATE_FILE):
@@ -132,7 +141,6 @@ def main():
     
     today = date.today()
     today_str = today.isoformat()
-    past_60_days = (today - timedelta(days=60)).isoformat()
     date_to_str = (today + timedelta(days=window_days)).isoformat()
 
     old_state = load_state()
@@ -143,6 +151,7 @@ def main():
     current_tracking = {}
     finished_entries = []
     
+    # ================= 1. 完结监测 =================
     print("[tracking] 扫描在播剧完结状态...")
     for key, track_data in old_tracking.items():
         tv_id = track_data.get("tmdb_id")
@@ -170,49 +179,40 @@ def main():
                     detail["kind"] = "kr" if detail.get("original_language") == "ko" else "cn"
                     finished_entries.append(detail)
             else:
-                if detail.get("release_date") and detail["release_date"] >= past_60_days:
-                    current_tracking[key] = {"tmdb_id": tv_id, "name": drama_name}
+                current_tracking[key] = {"tmdb_id": tv_id, "name": drama_name}
         except Exception:
             current_tracking[key] = track_data 
 
+    # ================= 2. TMDB 扫描（只看未来新剧） =================
     for lang in ["ko", "zh"]:
         try:
-            items = discover(lang, past_60_days, date_to_str, disc.get("origin_country"))
-            print(f"[TMDB] lang={lang} 检索到 {len(items)} 部")
+            items = discover(lang, today_str, date_to_str, disc.get("origin_country"))
+            print(f"[TMDB] lang={lang} 检索到 {len(items)} 部未来新剧")
             for item in items:
                 tv_id = item.get("id")
                 first_air = (item.get("first_air_date") or "")[:10]
-                
-                if not tv_id: continue
+                if not tv_id or not first_air: continue
                 if item.get("status") == "Ended": continue
                 
-                # 🌟 核心修改：把没有日期或者日期已经过去的剧，死因全部打印出来！
-                if not first_air:
-                    print(f"  [skip] 无首播日期: {item.get('name')}")
-                    continue
-                    
-                if first_air < today_str:
-                    print(f"  [skip] 已开播旧剧({first_air}): {item.get('name')}")
-                    if f"tmdb:{tv_id}" not in current_tracking:
-                        current_tracking[f"tmdb:{tv_id}"] = {"tmdb_id": tv_id, "name": item.get("name")}
-                    continue
-                    
-                # 未来的剧，抓取详情
                 detail = fetch_details(tv_id)
                 origin_codes = detail.get("origin_country_codes", [])
                 
                 if lang == "ko" and "KR" not in origin_codes: 
-                    print(f"  [skip] 非韩国剧: {detail['name']}")
                     continue
                 
                 platform = detail.get("platform", "")
+                
+                # 🌟 核心逻辑：国产剧只要平台匹配（中英文），或者没写平台，直接放行！
                 if lang == "zh":
                     is_chinese = (detail.get("original_language") == "zh") or any(c in origin_codes for c in ["CN", "TW", "HK"])
                     if not is_chinese: 
                         print(f"  [skip] 非中文剧({detail.get('original_language')}): {detail['name']}")
                         continue
+                        
                     if platform and platform != "暂无数据":
-                        if not any(k in platform for k in MAINSTREAM_KEYWORDS): 
+                        # 忽略大小写匹配
+                        platform_lower = platform.lower()
+                        if not any(k.lower() in platform_lower for k in MAINSTREAM_KEYWORDS): 
                             print(f"  [skip] 非主流平台({platform}): {detail['name']}")
                             continue
 
@@ -231,16 +231,16 @@ def main():
         except Exception as e:
             print(f"[TMDB] 请求出错: {e}")
 
+    # ================= 3. 豆瓣兜底 =================
     print("[douban] 启动豆瓣雷达扫描...")
     douban_titles = get_douban_pending()
     print(f"[douban] 豆瓣返回了 {len(douban_titles)} 部待播剧")
     
     for db_name in douban_titles:
         tmdb_id = search_tmdb_by_name(db_name)
-        if not tmdb_id: 
-            print(f"  [skip] 豆瓣搜不到: {db_name}")
-            continue
+        if not tmdb_id: continue
         key = f"tmdb:{tmdb_id}"
+        if key in current_entries: continue
         try:
             detail = fetch_details(tmdb_id)
             if detail.get("status") == "Ended": continue
@@ -249,9 +249,10 @@ def main():
             if "CN" not in origin_codes and "TW" not in origin_codes and "HK" not in origin_codes: continue
             
             platform = detail.get("platform", "")
-            if platform and platform != "暂无数据" and not any(k in platform for k in MAINSTREAM_KEYWORDS): 
-                print(f"  [skip] 豆瓣非主流平台: {detail['name']} - {platform}")
-                continue
+            if platform and platform != "暂无数据":
+                platform_lower = platform.lower()
+                if not any(k.lower() in platform_lower for k in MAINSTREAM_KEYWORDS): 
+                    continue
             
             first_air = detail.get("release_date", "")
             if not first_air or first_air < today_str or first_air > date_to_str: continue
@@ -259,7 +260,7 @@ def main():
             if detail.get("poster_path"): detail["poster_url"] = process_image_url(detail["poster_path"])
                 
             detail["kind"] = "cn"
-            detail["is_new"] = not old_notified.get(key) or old_notified.get(key, {}).get("first_air_date") != first_air
+            detail["is_new"] = True
             current_entries[key] = {"first_air_date": first_air, "detail": detail}
             print(f"  + [豆瓣捕获] {detail['name']} ({first_air})")
         except Exception: 
