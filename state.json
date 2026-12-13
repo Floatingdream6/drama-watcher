@@ -1,37 +1,6 @@
 {
   "_initialized": true,
   "notified": {
-    "tmdb:322884": {
-      "first_air_date": "2026-12-12",
-      "detail": {
-        "tmdb_id": 322884,
-        "name": "各位老板，禁止办公室恋情",
-        "release_date": "2026-12-12",
-        "cast": [
-          "尹智贤",
-          "池允宰",
-          "郭建熙",
-          "林政奎"
-        ],
-        "summary": "各自经营着自己事业的四位老板聚集在了一间共享办公室里，要想在一起工作，他们必须遵守一条规则。这四位老板的工作方式和表达情感的方式都截然不同，他们究竟能否将“禁止办公室恋情”这一规则坚守到最后呢？",
-        "poster_path": "/9X09NhiEDfVnfNUuuavUMGSfaaV.jpg",
-        "source_url": "https://www.themoviedb.org/tv/322884?language=zh-CN",
-        "platform": "暂无数据",
-        "country": "韩国",
-        "origin_country_codes": [
-          "KR"
-        ],
-        "original_language": "ko",
-        "total_episodes": 2,
-        "status": "Returning Series",
-        "last_air_date": null,
-        "last_ep_num": 0,
-        "last_ep_date": "",
-        "poster_url": "https://fastly.jsdelivr.net/gh/Floatingdream6/drama-watcher@main/posters/9X09NhiEDfVnfNUuuavUMGSfaaV.jpg?t=1797094213",
-        "kind": "kr",
-        "is_new": false
-      }
-    },
     "tmdb:345176": {
       "first_air_date": "2026-12-16",
       "detail": {
@@ -59,7 +28,7 @@
         "last_air_date": null,
         "last_ep_num": 0,
         "last_ep_date": "",
-        "poster_url": "https://fastly.jsdelivr.net/gh/Floatingdream6/drama-watcher@main/posters/prnKJsdtHtWEnzL5vylFWYjLXPg.jpg?t=1797094213",
+        "poster_url": "https://fastly.jsdelivr.net/gh/Floatingdream6/drama-watcher@main/posters/prnKJsdtHtWEnzL5vylFWYjLXPg.jpg?t=1797133942",
         "kind": "kr",
         "is_new": false
       }
@@ -91,7 +60,7 @@
         "last_air_date": null,
         "last_ep_num": 0,
         "last_ep_date": "",
-        "poster_url": "https://fastly.jsdelivr.net/gh/Floatingdream6/drama-watcher@main/posters/6JixcljbMeL6WOdMQNfThGWHjri.jpg?t=1797094213",
+        "poster_url": "https://fastly.jsdelivr.net/gh/Floatingdream6/drama-watcher@main/posters/6JixcljbMeL6WOdMQNfThGWHjri.jpg?t=1797133942",
         "kind": "kr",
         "is_new": false
       }
@@ -117,7 +86,7 @@
         "last_air_date": null,
         "last_ep_num": 0,
         "last_ep_date": "",
-        "poster_url": "https://fastly.jsdelivr.net/gh/Floatingdream6/drama-watcher@main/posters/ySyOMpZZeJL4xuznFk5zdIPOxzM.jpg?t=1797094214",
+        "poster_url": "https://fastly.jsdelivr.net/gh/Floatingdream6/drama-watcher@main/posters/ySyOMpZZeJL4xuznFk5zdIPOxzM.jpg?t=1797133942",
         "kind": "kr",
         "is_new": false
       }
@@ -157,7 +126,7 @@
         "last_air_date": null,
         "last_ep_num": 0,
         "last_ep_date": "",
-        "poster_url": "https://fastly.jsdelivr.net/gh/Floatingdream6/drama-watcher@main/posters/bpB6Mui3NGdbWBRryQJDwxU5mXz.jpg?t=1797094214",
+        "poster_url": "https://fastly.jsdelivr.net/gh/Floatingdream6/drama-watcher@main/posters/bpB6Mui3NGdbWBRryQJDwxU5mXz.jpg?t=1797133942",
         "kind": "kr",
         "is_new": false
       }
@@ -183,7 +152,7 @@
         "last_air_date": null,
         "last_ep_num": 0,
         "last_ep_date": "",
-        "poster_url": "https://fastly.jsdelivr.net/gh/Floatingdream6/drama-watcher@main/posters/qdAaZ50hRAmOtxfAuusm6z1div3.jpg?t=1797094214",
+        "poster_url": "https://fastly.jsdelivr.net/gh/Floatingdream6/drama-watcher@main/posters/qdAaZ50hRAmOtxfAuusm6z1div3.jpg?t=1797133943",
         "kind": "kr",
         "is_new": false
       }
@@ -216,7 +185,7 @@
         "last_air_date": null,
         "last_ep_num": 0,
         "last_ep_date": "",
-        "poster_url": "https://fastly.jsdelivr.net/gh/Floatingdream6/drama-watcher@main/posters/zTEwG3AuF8tBuIMUyZsEuSeeWrD.jpg?t=1797094214",
+        "poster_url": "https://fastly.jsdelivr.net/gh/Floatingdream6/drama-watcher@main/posters/zTEwG3AuF8tBuIMUyZsEuSeeWrD.jpg?t=1797133943",
         "kind": "kr",
         "is_new": false
       }
@@ -248,7 +217,7 @@
         "last_air_date": null,
         "last_ep_num": 0,
         "last_ep_date": "",
-        "poster_url": "https://fastly.jsdelivr.net/gh/Floatingdream6/drama-watcher@main/posters/35Z5juExxGCC3Bi2dPDOmyAGgsr.jpg?t=1797094214",
+        "poster_url": "https://fastly.jsdelivr.net/gh/Floatingdream6/drama-watcher@main/posters/35Z5juExxGCC3Bi2dPDOmyAGgsr.jpg?t=1797133943",
         "kind": "kr",
         "is_new": false
       }
@@ -280,7 +249,7 @@
         "last_air_date": null,
         "last_ep_num": 0,
         "last_ep_date": "",
-        "poster_url": "https://fastly.jsdelivr.net/gh/Floatingdream6/drama-watcher@main/posters/mOfM7WxNOAPyZPvVaD9aqtMaD8V.jpg?t=1797094214",
+        "poster_url": "https://fastly.jsdelivr.net/gh/Floatingdream6/drama-watcher@main/posters/mOfM7WxNOAPyZPvVaD9aqtMaD8V.jpg?t=1797133943",
         "kind": "kr",
         "is_new": false
       }
@@ -312,7 +281,7 @@
         "last_ep_num": 0,
         "last_ep_date": "",
         "kind": "kr",
-        "is_new": true
+        "is_new": false
       }
     }
   },
@@ -400,10 +369,6 @@
     "tmdb:344812": {
       "tmdb_id": 344812,
       "name": "我们的小秘密"
-    },
-    "tmdb:342480": {
-      "tmdb_id": 342480,
-      "name": "学法律的玄学大师，很常见吗"
     },
     "tmdb:339905": {
       "tmdb_id": 339905,
@@ -709,10 +674,6 @@
       "tmdb_id": 254480,
       "name": "火场追凶"
     },
-    "tmdb:318902": {
-      "tmdb_id": 318902,
-      "name": "北境往事"
-    },
     "tmdb:344351": {
       "tmdb_id": 344351,
       "name": "咕咕嘎嘎安全管理"
@@ -764,6 +725,10 @@
     "tmdb:339429": {
       "tmdb_id": 339429,
       "name": "2026 NINGNING B-day PARTY ['02/ECHOES]"
+    },
+    "tmdb:345556": {
+      "tmdb_id": 345556,
+      "name": "캠퍼스크러시"
     },
     "tmdb:339904": {
       "tmdb_id": 339904,
@@ -1033,29 +998,9 @@
       "tmdb_id": 345508,
       "name": "미스 & 미스터 불타는 금요일"
     },
-    "tmdb:344847": {
-      "tmdb_id": 344847,
-      "name": "雾锁情迷"
-    },
-    "tmdb:340146": {
-      "tmdb_id": 340146,
-      "name": "进个城，就和大佬闪婚了"
-    },
-    "tmdb:338987": {
-      "tmdb_id": 338987,
-      "name": "穿成农家小霸王，我靠医术成团宠"
-    },
-    "tmdb:338890": {
-      "tmdb_id": 338890,
-      "name": "全民转职：机甲改装纪元"
-    },
-    "tmdb:338751": {
-      "tmdb_id": 338751,
-      "name": "说我是反派：我成了气运克星者！"
-    },
-    "tmdb:336197": {
-      "tmdb_id": 336197,
-      "name": "替罪"
+    "tmdb:322884": {
+      "tmdb_id": 322884,
+      "name": "各位老板，禁止办公室恋情"
     },
     "tmdb:339320": {
       "tmdb_id": 339320,
@@ -1377,6 +1322,10 @@
       "tmdb_id": 328852,
       "name": "回来找你是真的"
     },
+    "tmdb:318902": {
+      "tmdb_id": 318902,
+      "name": "北境往事"
+    },
     "tmdb:343611": {
       "tmdb_id": 343611,
       "name": "丑狐"
@@ -1656,6 +1605,10 @@
     "tmdb:203483": {
       "tmdb_id": 203483,
       "name": "两京十五日"
+    },
+    "tmdb:344740": {
+      "tmdb_id": 344740,
+      "name": "闪婚老公大十岁"
     }
   }
 }
