@@ -19,9 +19,9 @@ def _build_html_content(entries: list, show_platform: bool = True) -> str:
         block += f"<h2 style='color: #111 !important; margin: 0; font-size: 24px;'>🎬 《{e['name']}》{new_tag}</h2>"
         block += f"</div>"
 
-        # 2. 海报
+        # 2. 海报（🌟 核心修复：使用 display: block; margin: 0 auto; 强制居中）
         if e.get("poster_url"):
-             block += f"<div style='text-align: center; margin-bottom: 20px;'><img src='{e['poster_url']}' width='220' style='border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);' referrerpolicy='no-referrer' /></div>"
+             block += f"<img src='{e['poster_url']}' width='220' style='display: block; margin: 0 auto 20px auto; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);' referrerpolicy='no-referrer' />"
 
         # 3. 信息框（不用 > 语法了，直接画一个漂亮的浅灰框）
         platform_html = ""
@@ -125,8 +125,9 @@ def send_finish_notification(entries: list):
         kind_label = "韩剧" if e.get("kind") == "kr" else "国产剧"
         block = f"<div style='text-align: center; margin-bottom: 15px;'><h2 style='color: #111 !important; margin: 0;'>🏁 《{e['name']}》全剧终（{kind_label}）</h2></div>"
         
+        # 🌟 完结通知的海报也强制居中
         if e.get("poster_url"):
-            block += f"<div style='text-align: center; margin-bottom: 20px;'><img src='{e['poster_url']}' width='180' style='border-radius: 8px;' referrerpolicy='no-referrer' /></div>"
+            block += f"<img src='{e['poster_url']}' width='180' style='display: block; margin: 0 auto 20px auto; border-radius: 8px;' referrerpolicy='no-referrer' />"
             
         platform_html = ""
         if e.get("platform_logo_url"):
