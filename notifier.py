@@ -21,13 +21,13 @@ def _build_markdown(entries: list, show_platform: bool = True) -> str:
         info_lines = []
         if e.get("country"): info_lines.append(f"📍 **地区**：{e['country']}")
         
-        if show_platform and e.get("platform"):
-            # 🌟 核心修改：去掉小字，变成空的中括号
+        # 🌟 韩剧平台：彻底去掉“平台”二字，只留强制宽度的 Logo
+        if show_platform:
             if e.get("platform_logo_url"):
-                platform_html = f"![]({e['platform_logo_url']})"
-            else:
-                platform_html = get_platform_name(e.get("platform", ""))
-            info_lines.append(f"🔗 **平台**：{platform_html}")
+                platform_html = f"<img src='{e['platform_logo_url']}' width='80' height='20' style='vertical-align: middle; object-fit: contain;' />"
+                info_lines.append(f"🔗 {platform_html}")
+            elif e.get("platform"):
+                info_lines.append(f"🔗 {get_platform_name(e.get('platform'))}")
             
         if e.get("total_episodes"): info_lines.append(f"📚 **集数**：全 {e['total_episodes']} 集")
         info_lines.append(f"⏰ **首播**：{e['release_date']}")
@@ -79,10 +79,14 @@ def _send_batch(entries: list, group_name: str, is_grouped: bool = False):
             nav_names.append(nav_name)
             
             group_logo_url = p_entries[0].get("platform_logo_url", "") if p_name != "暂无数据" else ""
-            # 🌟 核心修改：分区标题也去掉小字
-            logo_html = f"![]({group_logo_url}) " if group_logo_url else ""
             
-            block_title = f"# {logo_html}{nav_name}\n\n"
+            # 🌟 国产剧专区：彻底去掉文字，只居中显示强制宽度的 Logo
+            if group_logo_url:
+                # 专区 Logo 宽度限制 120，高度自适应
+                block_title = f"<div align=\"center\" style=\"margin: 20px 0;\"><img src='{group_logo_url}' width='120' style='object-fit: contain;' /></div>\n\n"
+            else:
+                block_title = f"<h2 align=\"center\">{nav_name}</h2>\n\n"
+                
             block_content = block_title + _build_markdown(p_entries, show_platform=False)
             content_blocks.append(block_content)
             
@@ -119,13 +123,12 @@ def send_finish_notification(entries: list):
         if e.get("poster_url"):
             block += f"<p align=\"center\"><img src=\"{e['poster_url']}\" width=\"180\" style=\"border-radius: 6px;\" referrerpolicy=\"no-referrer\" /></p>\n\n"
             
-        # 🌟 核心修改：完结通知也去掉小字
         if e.get("platform_logo_url"):
-            platform_html = f"![]({e['platform_logo_url']})"
+            platform_html = f"<img src='{e['platform_logo_url']}' width='80' height='20' style='vertical-align: middle; object-fit: contain;' />"
         else:
             platform_html = get_platform_name(e.get("platform", ""))
             
-        block += "> " + f"🏷️ **类型**：{kind_label}  \n> 🔗 **平台**：{platform_html}  \n> 📚 **总集数**：全 {e.get('total_episodes', '未知')} 集  \n> ⏰ **完结时间**：{e.get('last_air_date', '未知')}\n\n"
+        block += "> " + f"🏷️ **类型**：{kind_label}  \n> 🔗 {platform_html}  \n> 📚 **总集数**：全 {e.get('total_episodes', '未知')} 集  \n> ⏰ **完结时间**：{e.get('last_air_date', '未知')}\n\n"
         if e.get("source_url"): block += f"**[👉 前往 TMDB 查看完整详情]({e.get('source_url')})**\n\n"
         blocks.append(block)
         
