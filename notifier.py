@@ -9,7 +9,6 @@ def get_platform_name(platform_name: str) -> str:
         return "平台待定" 
     return platform_name
 
-# show_platform 默认为 True，在分专区显示时传 False 隐藏平台字段
 def _build_markdown(entries: list, show_platform: bool = True) -> str:
     blocks = []
     for e in entries:
@@ -23,9 +22,9 @@ def _build_markdown(entries: list, show_platform: bool = True) -> str:
         if e.get("country"): info_lines.append(f"📍 **地区**：{e['country']}")
         
         if show_platform and e.get("platform"):
-            # 🌟 核心修改：如果有 Logo，就只显示 Logo，去掉文字，且高度调整为 16
+            # 🌟 核心修改：如果下载的是 w45 的小图，直接用标准的 Markdown 语法显示即可
             if e.get("platform_logo_url"):
-                platform_html = f"<img src='{e['platform_logo_url']}' height='16' style='vertical-align: middle; margin-bottom: 2px;' title='{get_platform_name(e.get('platform'))}' />"
+                platform_html = f"![logo]({e['platform_logo_url']})"
             else:
                 platform_html = get_platform_name(e.get("platform", ""))
             info_lines.append(f"🔗 **平台**：{platform_html}")
@@ -80,7 +79,8 @@ def _send_batch(entries: list, group_name: str, is_grouped: bool = False):
             nav_names.append(nav_name)
             
             group_logo_url = p_entries[0].get("platform_logo_url", "") if p_name != "暂无数据" else ""
-            logo_html = f"<img src='{group_logo_url}' height='24' style='vertical-align: middle; margin-right: 6px; margin-bottom: 4px;' />" if group_logo_url else ""
+            # 国产剧的分区标题，如果小图还是大，也退回文字
+            logo_html = f"![logo]({group_logo_url}) " if group_logo_url else ""
             
             block_title = f"# {logo_html}{nav_name}\n\n"
             block_content = block_title + _build_markdown(p_entries, show_platform=False)
@@ -119,9 +119,8 @@ def send_finish_notification(entries: list):
         if e.get("poster_url"):
             block += f"<p align=\"center\"><img src=\"{e['poster_url']}\" width=\"180\" style=\"border-radius: 6px;\" referrerpolicy=\"no-referrer\" /></p>\n\n"
             
-        # 🌟 完结通知里的平台也同步改成只显示缩小版 Logo
         if e.get("platform_logo_url"):
-            platform_html = f"<img src='{e['platform_logo_url']}' height='16' style='vertical-align: middle; margin-bottom: 2px;' title='{get_platform_name(e.get('platform'))}' />"
+            platform_html = f"![logo]({e['platform_logo_url']})"
         else:
             platform_html = get_platform_name(e.get("platform", ""))
             
