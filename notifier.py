@@ -23,20 +23,31 @@ def _build_html_content(entries: list, show_platform: bool = True) -> str:
         if e.get("poster_url"):
              block += f"<img src='{e['poster_url']}' width='220' style='display: block; margin: 0 auto 20px auto; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);' referrerpolicy='no-referrer' />"
 
-        # 3. 信息框
-        platform_html = ""
-        if show_platform:
-            if e.get("platform_logo_url"):
-                # 🌟 韩剧平台：HTML属性(width/height) + CSS(max-width/max-height) 双重锁死
-                platform_html = f"<img src='{e['platform_logo_url']}' width='80' height='24' style='max-width: 80px !important; max-height: 24px !important; object-fit: contain; vertical-align: middle; margin-bottom: 3px;' />"
-            elif e.get("platform"):
-                platform_html = get_platform_name(e.get('platform'))
+        # 3. 信息框（增大纵向间距）
+        block += f"<div style='background-color: #f4f6f9; border-left: 4px solid #5c6bc0; padding: 16px 20px; border-radius: 4px; margin-bottom: 20px; font-size: 15px; color: #333 !important;'>"
         
-        block += f"<div style='background-color: #f4f6f9; border-left: 4px solid #5c6bc0; padding: 12px 16px; border-radius: 4px; margin-bottom: 20px; font-size: 15px; color: #333 !important; line-height: 1.8;'>"
-        if e.get("country"): block += f"<div>📍 <b>地区</b>：{e['country']}</div>"
-        if show_platform and platform_html: block += f"<div>📺 <b>平台</b>：{platform_html}</div>"
-        if e.get("total_episodes"): block += f"<div>📚 <b>集数</b>：全 {e['total_episodes']} 集</div>"
-        block += f"<div>⏰ <b>首播</b>：{e['release_date']}</div>"
+        # 🌟 地区
+        if e.get("country"): 
+            block += f"<div style='margin-bottom: 12px;'>📍 <b>地区</b>：{e['country']}</div>"
+        
+        # 🌟 平台（核心修复）
+        if show_platform:
+            platform_html = ""
+            if e.get("platform_logo_url"):
+                # 用 flex 布局强行同行垂直居中；如果被吃掉，用 nowrap 兜底；高度限制在 18px，防止撑破行高
+                platform_html = f"<div style='margin-bottom: 12px; display: flex; align-items: center; white-space: nowrap;'><span>📺 <b>平台</b>：</span><img src='{e['platform_logo_url']}' style='max-height: 18px !important; width: auto; max-width: 120px; vertical-align: middle; margin-left: 6px;' /></div>"
+            elif e.get("platform"):
+                platform_html = f"<div style='margin-bottom: 12px;'>📺 <b>平台</b>：{get_platform_name(e.get('platform'))}</div>"
+            
+            if platform_html:
+                block += platform_html
+        
+        # 🌟 集数
+        if e.get("total_episodes"): 
+            block += f"<div style='margin-bottom: 12px;'>📚 <b>集数</b>：全 {e['total_episodes']} 集</div>"
+            
+        # 🌟 首播
+        block += f"<div style='margin-bottom: 2px;'>⏰ <b>首播</b>：{e['release_date']}</div>"
         block += f"</div>"
 
         # 4. 演员与简介
@@ -89,8 +100,7 @@ def _send_batch(entries: list, group_name: str, is_grouped: bool = False):
             group_logo_url = p_entries[0].get("platform_logo_url", "") if p_name != "暂无数据" else ""
             
             if group_logo_url:
-                # 🌟 国产剧专区：HTML属性写死 140x40，绝对防撑爆
-                block_title = f"<div style='text-align: left; margin: 20px 0 15px 0; border-bottom: 2px solid #eee; padding-bottom: 10px;'><img src='{group_logo_url}' width='140' height='40' style='max-width: 140px !important; max-height: 40px !important; object-fit: contain;' /></div>"
+                block_title = f"<div style='text-align: left; margin: 20px 0 15px 0; border-bottom: 2px solid #eee; padding-bottom: 10px;'><img src='{group_logo_url}' width='140' style='max-height: 40px !important; object-fit: contain;' /></div>"
             else:
                 block_title = f"<h2 style='text-align: left; margin: 20px 0 15px 0; color: #111 !important; border-bottom: 2px solid #eee; padding-bottom: 10px;'>{nav_name}</h2>"
                 
@@ -118,6 +128,7 @@ def send_notification(entries: list):
     if kr_entries: _send_batch(kr_entries, "韩剧定档", is_grouped=False)
 
 def send_finish_notification(entries: list):
+    # 完结通知同样应用加宽间距
     push_url = os.environ.get("SHOWDOC_PUSH_URL", "").strip()
     if not push_url or not entries: return
     
@@ -129,17 +140,19 @@ def send_finish_notification(entries: list):
         if e.get("poster_url"):
             block += f"<img src='{e['poster_url']}' width='180' style='display: block; margin: 0 auto 20px auto; border-radius: 8px;' referrerpolicy='no-referrer' />"
             
+        block += f"<div style='background-color: #f4f6f9; border-left: 4px solid #e74c3c; padding: 16px 20px; border-radius: 4px; margin-bottom: 20px; font-size: 15px; color: #333 !important;'>"
+        block += f"<div style='margin-bottom: 12px;'>🏷️ <b>类型</b>：{kind_label}</div>"
+        
         platform_html = ""
         if e.get("platform_logo_url"):
-            platform_html = f"<img src='{e['platform_logo_url']}' width='80' height='24' style='max-width: 80px !important; max-height: 24px !important; object-fit: contain; vertical-align: middle; margin-bottom: 3px;' />"
+            platform_html = f"<div style='margin-bottom: 12px; display: flex; align-items: center; white-space: nowrap;'><span>📺 <b>平台</b>：</span><img src='{e['platform_logo_url']}' style='max-height: 18px !important; width: auto; max-width: 120px; vertical-align: middle; margin-left: 6px;' /></div>"
         elif e.get("platform"):
-            platform_html = get_platform_name(e.get("platform"))
+            platform_html = f"<div style='margin-bottom: 12px;'>📺 <b>平台</b>：{get_platform_name(e.get('platform'))}</div>"
             
-        block += f"<div style='background-color: #f4f6f9; border-left: 4px solid #e74c3c; padding: 12px 16px; border-radius: 4px; margin-bottom: 20px; font-size: 15px; color: #333 !important; line-height: 1.8;'>"
-        block += f"<div>🏷️ <b>类型</b>：{kind_label}</div>"
-        if platform_html: block += f"<div>📺 <b>平台</b>：{platform_html}</div>"
-        block += f"<div>📚 <b>总集数</b>：全 {e.get('total_episodes', '未知')} 集</div>"
-        block += f"<div>⏰ <b>完结时间</b>：{e.get('last_air_date', '未知')}</div>"
+        if platform_html: block += platform_html
+        
+        block += f"<div style='margin-bottom: 12px;'>📚 <b>总集数</b>：全 {e.get('total_episodes', '未知')} 集</div>"
+        block += f"<div style='margin-bottom: 2px;'>⏰ <b>完结时间</b>：{e.get('last_air_date', '未知')}</div>"
         block += f"</div>"
         
         if e.get("source_url"): block += f"<div style='margin-top: 15px;'><a href='{e['source_url']}' style='color: #409EFF; text-decoration: none; font-weight: bold;'>👉 前往 TMDB 查看完整详情</a></div>"
