@@ -14,7 +14,7 @@ from notifier import send_notification, send_finish_notification
 STATE_FILE = "state.json"
 ICS_FILE = "dramas.ics"
 POSTER_DIR = "posters"
-LOGO_DIR = "logos" # 🌟 新增：存放平台 Logo 的文件夹
+LOGO_DIR = "logos"
 
 GITHUB_USER = "Floatingdream6"
 GITHUB_REPO = "drama-watcher"
@@ -57,7 +57,6 @@ def fold_line(line: str) -> str:
 def process_image_url(path, is_logo=False):
     if not path: return ""
     
-    # 区分海报和Logo的存储目录
     folder = LOGO_DIR if is_logo else POSTER_DIR
     os.makedirs(folder, exist_ok=True)
     
@@ -66,8 +65,7 @@ def process_image_url(path, is_logo=False):
     
     if not os.path.exists(local_file):
         try:
-            # 🌟 Logo 强制使用极小尺寸 w45，海报使用 w500
-            size = "w300" if is_logo else "w500"
+            size = "w300" if is_logo else "w500" # Logo 下载高清，海报正常
             tmdb_url = f"https://image.tmdb.org/t/p/{size}{path}"
             resp = requests.get(tmdb_url, timeout=10)
             if resp.status_code == 200:
@@ -77,7 +75,8 @@ def process_image_url(path, is_logo=False):
             pass
             
     ts = int(datetime.now().timestamp())
-    return f"https://fastly.jsdelivr.net/gh/{GITHUB_USER}/{GITHUB_REPO}@main/{folder}/{clean_path}?t={ts}"
+    # 🌟 核心修改：把 fastly 换成了 jsd.onmicrosoft.cn（国内直连极速节点）
+    return f"https://jsd.onmicrosoft.cn/gh/{GITHUB_USER}/{GITHUB_REPO}@main/{folder}/{clean_path}?t={ts}"
 
 def generate_ics(notified: dict, old_notified: dict):
     lines = [
@@ -201,15 +200,10 @@ def main():
                 
                 if lang == "zh":
                     is_chinese = (detail.get("original_language") == "zh") or any(c in origin_codes for c in ["CN", "TW", "HK"])
-                    if not is_chinese: 
-                        print(f"  [skip] 非中文剧({detail.get('original_language')}): {detail['name']}")
-                        continue
-                        
+                    if not is_chinese: continue
                     if platform and platform != "暂无数据":
                         platform_lower = platform.lower()
-                        if not any(k.lower() in platform_lower for k in MAINSTREAM_KEYWORDS): 
-                            print(f"  [skip] 非主流平台({platform}): {detail['name']}")
-                            continue
+                        if not any(k.lower() in platform_lower for k in MAINSTREAM_KEYWORDS): continue
 
                 if not detail.get("release_date"):
                     detail["release_date"] = first_air
@@ -222,7 +216,6 @@ def main():
                 detail["is_new"] = not old_notified.get(key) or old_notified.get(key, {}).get("first_air_date") != first_air
                 
                 current_entries[key] = {"first_air_date": detail["release_date"], "detail": detail}
-                print(f"  + [TMDB 捕获] {detail['name']} ({detail['release_date']}) - 平台:{platform}")
                     
         except Exception as e:
             print(f"[TMDB] 请求出错: {e}")
@@ -258,21 +251,17 @@ def main():
             detail["kind"] = "cn"
             detail["is_new"] = True
             current_entries[key] = {"first_air_date": first_air, "detail": detail}
-            print(f"  + [豆瓣捕获] {detail['name']} ({first_air})")
         except Exception: 
             continue
 
     final_entries = current_entries
 
-    # 清理废图（海报和Logo分开清理）
     if os.path.exists(POSTER_DIR):
         valid_p = set(v["detail"].get("poster_path", "").lstrip('/') for v in final_entries.values() if v["detail"].get("poster_path"))
         valid_p.update(k.get("poster_path", "").lstrip('/') for k in finished_entries if k.get("poster_path"))
         for filename in os.listdir(POSTER_DIR):
             if filename not in valid_p:
                 os.remove(os.path.join(POSTER_DIR, filename))
-                
-    # 注意：Logo 是长期共用的，不需要清理，省得每天都重新下载
 
     generate_ics(final_entries, old_notified)
     save_state({"_initialized": True, "notified": final_entries, "tracking": current_tracking})
