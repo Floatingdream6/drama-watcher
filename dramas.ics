@@ -9,7 +9,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT1H
 X-PUBLISHED-TTL:PT1H
 BEGIN:VEVENT
 UID:tmdb:345176-20261216@drama-watcher
-DTSTAMP:20261214T171702Z
+DTSTAMP:20261215T104314Z
 DTSTART;TZID=Asia/Shanghai:20261216T200000
 DTEND;TZID=Asia/Shanghai:20261216T220000
 SUMMARY:[韩剧] 偏偏和最讨厌的偶像交换身体 首播
@@ -26,7 +26,7 @@ DESCRIPTION:📺 平台：TikTok\n📚 集数：全 1 集\n🎭 演员：
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:338742-20261217@drama-watcher
-DTSTAMP:20261214T171702Z
+DTSTAMP:20261215T104314Z
 DTSTART;TZID=Asia/Shanghai:20261217T200000
 DTEND;TZID=Asia/Shanghai:20261217T220000
 SUMMARY:[韩剧] 边缘人变成万人迷 首播
@@ -53,7 +53,7 @@ DESCRIPTION:📺 平台：Lezhin Snack\n📚 集数：全 1 集\n🎭 演
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:344555-20261218@drama-watcher
-DTSTAMP:20261214T171702Z
+DTSTAMP:20261215T104314Z
 DTSTART;TZID=Asia/Shanghai:20261218T200000
 DTEND;TZID=Asia/Shanghai:20261218T220000
 SUMMARY:[韩剧] Who Knew a Card Could Do This? 首播
@@ -64,8 +64,28 @@ DESCRIPTION:📺 平台：ENA\n📚 集数：全 12 集\n🎭 演员：\n\
  555?language=zh-CN
 END:VEVENT
 BEGIN:VEVENT
+UID:tmdb:341097-20261225@drama-watcher
+DTSTAMP:20261215T104314Z
+DTSTART;TZID=Asia/Shanghai:20261225T200000
+DTEND;TZID=Asia/Shanghai:20261225T220000
+SUMMARY:[韩剧] 你读给我听的谎言 首播
+DESCRIPTION:📺 平台：StellaJean\n📚 集数：全 1 集\n🎭 演员
+ ：高信源\, 赵秀彬\, 李贤俊\n\n📝 简介：\n深陷巨额债
+ 务的男公关姜俊秀，接受了酒店集团董事崔时赫的秘密
+ 委托：给其失明的妻子郑维夏读书并诱惑她，以此制造
+ 出轨丑闻。然而，俊秀在相处中真心爱上了维夏，维夏
+ 更反过来委托他刺杀丈夫。在两难中，俊秀震惊地发现
+ 自己竟是10年前夺走维夏视力的车祸肇事者。背负罪恶
+ 感的俊秀最终选择揭发崔时赫的阴谋，并在生死关头为
+ 了保护维夏，与崔时赫一同坠楼。一年后，继承酒店的
+ 维夏在乡村医院偶遇因坠楼而彻底失明的俊秀。这一次
+ ，维夏主动为他读书，两人在隐约恢复的视线中深情拥
+ 吻，达成救赎与和解。\n\n🔗 详情链接：https://www.themovi
+ edb.org/tv/341097?language=zh-CN
+END:VEVENT
+BEGIN:VEVENT
 UID:tmdb:302986-20261225@drama-watcher
-DTSTAMP:20261214T171702Z
+DTSTAMP:20261215T104314Z
 DTSTART;TZID=Asia/Shanghai:20261225T200000
 DTEND;TZID=Asia/Shanghai:20261225T220000
 SUMMARY:[韩剧] 重返你的球场 首播
@@ -79,7 +99,7 @@ DESCRIPTION:📺 平台：MBC\n📚 集数：全 10 集\n🎭 演员：韩
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:344317-20261229@drama-watcher
-DTSTAMP:20261214T171702Z
+DTSTAMP:20261215T104314Z
 DTSTART;TZID=Asia/Shanghai:20261229T200000
 DTEND;TZID=Asia/Shanghai:20261229T220000
 SUMMARY:[韩剧] High Korea: Under the Influence 首播
@@ -91,7 +111,7 @@ DESCRIPTION:📺 平台：Netflix\n📚 集数：全 1 集\n🎭 演员：
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:338603-20261231@drama-watcher
-DTSTAMP:20261214T171702Z
+DTSTAMP:20261215T104314Z
 DTSTART;TZID=Asia/Shanghai:20261231T200000
 DTEND;TZID=Asia/Shanghai:20261231T220000
 SUMMARY:[韩剧] Muhan Company: HAWASOO Never Die 首播
@@ -102,7 +122,7 @@ DESCRIPTION:📺 平台：wavve\n📚 集数：全 1 集\n🎭 演员：Pa
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:326902-20270104@drama-watcher
-DTSTAMP:20261214T171702Z
+DTSTAMP:20261215T104314Z
 DTSTART;TZID=Asia/Shanghai:20270104T200000
 DTEND;TZID=Asia/Shanghai:20270104T220000
 SUMMARY:[韩剧] 乡村恋曲 首播
@@ -118,7 +138,7 @@ DESCRIPTION:📺 平台：TV Chosun\n📚 集数：全 12 集\n🎭 演员
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:314941-20270104@drama-watcher
-DTSTAMP:20261214T171702Z
+DTSTAMP:20261215T104314Z
 DTSTART;TZID=Asia/Shanghai:20270104T200000
 DTEND;TZID=Asia/Shanghai:20270104T220000
 SUMMARY:[韩剧] 退休要员管理组 首播
@@ -131,7 +151,7 @@ DESCRIPTION:📺 平台：tvN\n📚 集数：全 12 集\n🎭 演员：车
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:248334-20270106@drama-watcher
-DTSTAMP:20261214T171702Z
+DTSTAMP:20261215T104314Z
 DTSTART;TZID=Asia/Shanghai:20270106T200000
 DTEND;TZID=Asia/Shanghai:20270106T220000
 SUMMARY:[韩剧] 魅惑 首播
@@ -144,7 +164,7 @@ DESCRIPTION:📺 平台：Disney+\n📚 集数：全 9 集\n🎭 演员：
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:343156-20270113@drama-watcher
-DTSTAMP:20261214T171702Z
+DTSTAMP:20261215T104314Z
 DTSTART;TZID=Asia/Shanghai:20270113T200000
 DTEND;TZID=Asia/Shanghai:20270113T220000
 SUMMARY:[韩剧] Shinbi House 首播
@@ -155,37 +175,23 @@ DESCRIPTION:📺 平台：暂无数据\n📚 集数：全 1 集\n🎭 演
  接：https://www.themoviedb.org/tv/343156?language=zh-CN
 END:VEVENT
 BEGIN:VEVENT
-UID:tmdb:344182-20261214@drama-watcher
-DTSTAMP:20261214T171702Z
-DTSTART;TZID=Asia/Shanghai:20261214T200000
-DTEND;TZID=Asia/Shanghai:20261214T220000
-SUMMARY:[国产剧] 大事件 首播
+UID:tmdb:345796-20261216@drama-watcher
+DTSTAMP:20261215T104314Z
+DTSTART;TZID=Asia/Shanghai:20261216T200000
+DTEND;TZID=Asia/Shanghai:20261216T220000
+SUMMARY:[国产剧] 请再好好活一次 首播
 DESCRIPTION:📺 平台：爱奇艺\n📚 集数：全 1 集\n🎭 演员
- ：郑家彬\, 蒋璐霞\n\n📝 简介：\n寒冬雪夜，上峰市接
- 连发生银行持枪劫案与司机命案，刑警张天瑜发现两案
- 手法与五年前导致师父殉职的赌场爆炸案相似，决心追
- 查真相。面对高智商悍匪韩北野及其军师设下的连环陷
- 阱，以及丧子后寻求私下复仇的陆远航，张天瑜在多方
- 势力的生死博弈中坚守职责，逐步揭开案件真相。\n\n
- 🔗 详情链接：https://www.themoviedb.org/tv/344182?language=zh-CN
-END:VEVENT
-BEGIN:VEVENT
-UID:tmdb:329723-20261214@drama-watcher
-DTSTAMP:20261214T171702Z
-DTSTART;TZID=Asia/Shanghai:20261214T200000
-DTEND;TZID=Asia/Shanghai:20261214T220000
-SUMMARY:[国产剧] 我的大小姐 首播
-DESCRIPTION:📺 平台：腾讯视频\n📚 集数：全 1 集\n🎭 演
- 员：王凯沐\, 孟娜\, 吴崇轩\, 金子璇\, 鞠昊潼\n\n📝 简
- 介：\n破产千金崔静好归来，只为救父复仇；这一切的
- 始作俑者顾绥之，却执意娶她为妻。两人步步为局、针
- 锋相对，却在爱与真相之间不断沉沦。当上一代恩怨被
- 层层揭开，他们才发现，最难解的，是深藏的爱意。\n\n
- 🔗 详情链接：https://www.themoviedb.org/tv/329723?language=zh-CN
+ ：秦俊杰\, 李沐宸\, 吴希泽\, 赵达\n\n📝 简介：\n近未
+ 来时空，人类死后可将意识上传至元宇宙，生与死的边
+ 界被重新定义。意外坠入元宇宙的副本设计师樊不凡为
+ 探寻科幻世界的真相，携手各具奇能的队友集结成团，
+ 于光怪陆离、杀机四伏的奇爽副本中，闯过一道道关卡
+ ，一同破解潜藏于元宇宙背后的惊天秘情。\n\n🔗 详情
+ 链接：https://www.themoviedb.org/tv/345796?language=zh-CN
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:284200-20261216@drama-watcher
-DTSTAMP:20261214T171702Z
+DTSTAMP:20261215T104314Z
 DTSTART;TZID=Asia/Shanghai:20261216T200000
 DTEND;TZID=Asia/Shanghai:20261216T220000
 SUMMARY:[国产剧] 新聊斋 首播
@@ -198,7 +204,7 @@ DESCRIPTION:📺 平台：腾讯视频\n📚 集数：全 40 集\n🎭 演
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:233970-20261216@drama-watcher
-DTSTAMP:20261214T171702Z
+DTSTAMP:20261215T104314Z
 DTSTART;TZID=Asia/Shanghai:20261216T200000
 DTEND;TZID=Asia/Shanghai:20261216T220000
 SUMMARY:[国产剧] 广州风云 首播
@@ -211,8 +217,22 @@ DESCRIPTION:📺 平台：爱奇艺\n📚 集数：全 28 集\n🎭 演员
  g/tv/233970?language=zh-CN
 END:VEVENT
 BEGIN:VEVENT
+UID:tmdb:345792-20261217@drama-watcher
+DTSTAMP:20261215T104314Z
+DTSTART;TZID=Asia/Shanghai:20261217T200000
+DTEND;TZID=Asia/Shanghai:20261217T220000
+SUMMARY:[国产剧] 报告山长，有怪物！ 首播
+DESCRIPTION:📺 平台：腾讯视频\n📚 集数：全 1 集\n🎭 演
+ 员：王佳璇\, 黄思瑞\, 邬正容\, 李是侥\, 陆思恒\, 翟小
+ 兴\n\n📝 简介：\n宁州书院昌平塔怪谈流传已久。学子
+ 接连离奇失踪，鬼影传闻搅得学府人心惶惶。少年张昭
+ 踏足此地，无意卷入迷局。周遭人人各怀心事，究竟是
+ 鬼怪作祟，还是人心藏恶？一切答案，静待揭晓。\n\n
+ 🔗 详情链接：https://www.themoviedb.org/tv/345792?language=zh-CN
+END:VEVENT
+BEGIN:VEVENT
 UID:tmdb:297921-20261217@drama-watcher
-DTSTAMP:20261214T171702Z
+DTSTAMP:20261215T104314Z
 DTSTART;TZID=Asia/Shanghai:20261217T200000
 DTEND;TZID=Asia/Shanghai:20261217T220000
 SUMMARY:[国产剧] 雪中悍刀行 首播
@@ -226,8 +246,20 @@ DESCRIPTION:📺 平台：腾讯视频\n📚 集数：全 4 集\n🎭 演
  s://www.themoviedb.org/tv/297921?language=zh-CN
 END:VEVENT
 BEGIN:VEVENT
+UID:tmdb:254364-20261217@drama-watcher
+DTSTAMP:20261215T104314Z
+DTSTART;TZID=Asia/Shanghai:20261217T200000
+DTEND;TZID=Asia/Shanghai:20261217T220000
+SUMMARY:[国产剧] 隐瞒之事 首播
+DESCRIPTION:📺 平台：优酷\n📚 集数：全 1 集\n🎭 演员：
+ 陈晓\, 杨子姗\, 韩立\, 董晴\, 王自健\, 王砚辉\, 成泰燊\
+ n\n📝 简介：\n以爱为由隐匿故事真相，敌对博弈试探真
+ 情假意，暗潮涌动中如何窥见真心？\n\n🔗 详情链接：h
+ ttps://www.themoviedb.org/tv/254364?language=zh-CN
+END:VEVENT
+BEGIN:VEVENT
 UID:tmdb:279405-20261218@drama-watcher
-DTSTAMP:20261214T171702Z
+DTSTAMP:20261215T104314Z
 DTSTART;TZID=Asia/Shanghai:20261218T200000
 DTEND;TZID=Asia/Shanghai:20261218T220000
 SUMMARY:[国产剧] 心诉 首播
@@ -245,26 +277,25 @@ DESCRIPTION:📺 平台：爱奇艺\n📚 集数：全 1 集\n🎭 演员
  hemoviedb.org/tv/279405?language=zh-CN
 END:VEVENT
 BEGIN:VEVENT
-UID:tmdb:327266-20261226@drama-watcher
-DTSTAMP:20261214T171702Z
-DTSTART;TZID=Asia/Shanghai:20261226T200000
-DTEND;TZID=Asia/Shanghai:20261226T220000
-SUMMARY:[国产剧] 新生 首播
-DESCRIPTION:📺 平台：暂无数据\n📚 集数：全 1 集\n🎭 演
- 员：胡博文\, 陈建宇\, 侯明炫\, 闫睿豪\n\n📝 简介：\n
- 豪门浪子周燎游戏人间，肆意玩弄他人感情。直到他盯
- 上了孤僻清冷的穷学生秦湛，试图将其作为新的猎物。
- 然而，这场捕猎游戏悄然反转。秦湛的羊皮下，藏着极
- 度偏执与疯狂的掌控欲。看穿周燎的虚伪后，秦湛设下
- 陷阱，用最强硬的手段将他囚禁于私人领地。从金钱博
- 弈到灵魂禁锢，周燎在逃跑与惩罚中体验自己种下的恶
- 果。这是一场恶人与疯子的极限拉扯，也是两个灵魂在
- 黑暗中“咎由自取”的致命沉沦。\n\n🔗 详情链接：http
- s://www.themoviedb.org/tv/327266?language=zh-CN
+UID:tmdb:337989-20261227@drama-watcher
+DTSTAMP:20261215T104314Z
+DTSTART;TZID=Asia/Shanghai:20261227T200000
+DTEND;TZID=Asia/Shanghai:20261227T220000
+SUMMARY:[国产剧] 万相之王 首播
+DESCRIPTION:📺 平台：爱奇艺\n📚 集数：全 2 集\n🎭 演员
+ ：天蚕土豆\n\n📝 简介：\n神州大陆大夏国五大府之一
+ 的洛岚府，因两位府主离奇失踪走向衰落。少府主李洛
+ 虽然天赋超绝，生来便有三个相宫，却因天生空相性，
+ 修行举步维艰。而他从小定下婚约的姜青娥身具九品光
+ 明相，天资卓绝。意识到彼此的差距，李洛本想解约退
+ 婚，却遭到姜青娥拒绝。十七岁生日当天，李洛取走父
+ 母留下的秘宝，获得水光相，代价是一夜白头透支寿命
+ ，若想延寿，需在五年内达到封侯境……\n\n🔗 详情链
+ 接：https://www.themoviedb.org/tv/337989?language=zh-CN
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:342259-20261230@drama-watcher
-DTSTAMP:20261214T171702Z
+DTSTAMP:20261215T104314Z
 DTSTART;TZID=Asia/Shanghai:20261230T200000
 DTEND;TZID=Asia/Shanghai:20261230T220000
 SUMMARY:[国产剧] 旷野自驾加载中 首播
@@ -275,12 +306,30 @@ DESCRIPTION:📺 平台：芒果TV\n📚 集数：全 1 集\n🎭 演员
  链接：https://www.themoviedb.org/tv/342259?language=zh-CN
 END:VEVENT
 BEGIN:VEVENT
-UID:tmdb:315779-20270111@drama-watcher
-DTSTAMP:20261214T171702Z
+UID:tmdb:344182-20261214@drama-watcher
+DTSTAMP:20261215T104314Z
 SEQUENCE:2
 STATUS:CANCELLED
 DTSTART;TZID=Asia/Shanghai:19700101T200000
 DTEND;TZID=Asia/Shanghai:19700101T220000
-SUMMARY:[韩剧] 诱惑的罗曼史 (已开播)
+SUMMARY:[国产剧] 大事件 (已开播)
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb:329723-20261214@drama-watcher
+DTSTAMP:20261215T104314Z
+SEQUENCE:2
+STATUS:CANCELLED
+DTSTART;TZID=Asia/Shanghai:19700101T200000
+DTEND;TZID=Asia/Shanghai:19700101T220000
+SUMMARY:[国产剧] 我的大小姐 (已开播)
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb:327266-20261226@drama-watcher
+DTSTAMP:20261215T104314Z
+SEQUENCE:2
+STATUS:CANCELLED
+DTSTART;TZID=Asia/Shanghai:19700101T200000
+DTEND;TZID=Asia/Shanghai:19700101T220000
+SUMMARY:[国产剧] 新生 (已开播)
 END:VEVENT
 END:VCALENDAR

@@ -29,8 +29,8 @@
         "last_air_date": null,
         "last_ep_num": 0,
         "last_ep_date": "",
-        "poster_url": "https://jsd.onmicrosoft.cn/gh/Floatingdream6/drama-watcher@main/posters/prnKJsdtHtWEnzL5vylFWYjLXPg.jpg?t=1797268618",
-        "platform_logo_url": "https://jsd.onmicrosoft.cn/gh/Floatingdream6/drama-watcher@main/logos/vhjGJU4LZdnf63PtvKBw8Y0EjQ2.png?t=1797268618",
+        "poster_url": "https://jsd.onmicrosoft.cn/gh/Floatingdream6/drama-watcher@main/posters/prnKJsdtHtWEnzL5vylFWYjLXPg.jpg?t=1797331391",
+        "platform_logo_url": "https://jsd.onmicrosoft.cn/gh/Floatingdream6/drama-watcher@main/logos/vhjGJU4LZdnf63PtvKBw8Y0EjQ2.png?t=1797331391",
         "kind": "kr",
         "is_new": false
       }
@@ -63,8 +63,8 @@
         "last_air_date": null,
         "last_ep_num": 0,
         "last_ep_date": "",
-        "poster_url": "https://jsd.onmicrosoft.cn/gh/Floatingdream6/drama-watcher@main/posters/6JixcljbMeL6WOdMQNfThGWHjri.jpg?t=1797268618",
-        "platform_logo_url": "https://jsd.onmicrosoft.cn/gh/Floatingdream6/drama-watcher@main/logos/3k0z229Qw7yp7CHhMHltpAJMezf.png?t=1797268618",
+        "poster_url": "https://jsd.onmicrosoft.cn/gh/Floatingdream6/drama-watcher@main/posters/6JixcljbMeL6WOdMQNfThGWHjri.jpg?t=1797331391",
+        "platform_logo_url": "https://jsd.onmicrosoft.cn/gh/Floatingdream6/drama-watcher@main/logos/3k0z229Qw7yp7CHhMHltpAJMezf.png?t=1797331391",
         "kind": "kr",
         "is_new": false
       }
@@ -91,10 +91,42 @@
         "last_air_date": null,
         "last_ep_num": 0,
         "last_ep_date": "",
-        "poster_url": "https://jsd.onmicrosoft.cn/gh/Floatingdream6/drama-watcher@main/posters/ySyOMpZZeJL4xuznFk5zdIPOxzM.jpg?t=1797268619",
-        "platform_logo_url": "https://jsd.onmicrosoft.cn/gh/Floatingdream6/drama-watcher@main/logos/mZf3Om1VVr2hyKbDEfdVM5Dgvh6.png?t=1797268619",
+        "poster_url": "https://jsd.onmicrosoft.cn/gh/Floatingdream6/drama-watcher@main/posters/ySyOMpZZeJL4xuznFk5zdIPOxzM.jpg?t=1797331391",
+        "platform_logo_url": "https://jsd.onmicrosoft.cn/gh/Floatingdream6/drama-watcher@main/logos/mZf3Om1VVr2hyKbDEfdVM5Dgvh6.png?t=1797331391",
         "kind": "kr",
         "is_new": false
+      }
+    },
+    "tmdb:341097": {
+      "first_air_date": "2026-12-25",
+      "detail": {
+        "tmdb_id": 341097,
+        "name": "你读给我听的谎言",
+        "release_date": "2026-12-25",
+        "cast": [
+          "高信源",
+          "赵秀彬",
+          "李贤俊"
+        ],
+        "summary": "深陷巨额债务的男公关姜俊秀，接受了酒店集团董事崔时赫的秘密委托：给其失明的妻子郑维夏读书并诱惑她，以此制造出轨丑闻。然而，俊秀在相处中真心爱上了维夏，维夏更反过来委托他刺杀丈夫。在两难中，俊秀震惊地发现自己竟是10年前夺走维夏视力的车祸肇事者。背负罪恶感的俊秀最终选择揭发崔时赫的阴谋，并在生死关头为了保护维夏，与崔时赫一同坠楼。一年后，继承酒店的维夏在乡村医院偶遇因坠楼而彻底失明的俊秀。这一次，维夏主动为他读书，两人在隐约恢复的视线中深情拥吻，达成救赎与和解。",
+        "poster_path": "/5KVZrFxhYPsqWHZGnPijTo6YY9U.jpg",
+        "platform_logo_path": "/aHXnA036bIXXz1GYwOEyEq033ll.png",
+        "source_url": "https://www.themoviedb.org/tv/341097?language=zh-CN",
+        "platform": "StellaJean",
+        "country": "韩国",
+        "origin_country_codes": [
+          "KR"
+        ],
+        "original_language": "ko",
+        "total_episodes": 1,
+        "status": "In Production",
+        "last_air_date": null,
+        "last_ep_num": 0,
+        "last_ep_date": "",
+        "poster_url": "https://jsd.onmicrosoft.cn/gh/Floatingdream6/drama-watcher@main/posters/5KVZrFxhYPsqWHZGnPijTo6YY9U.jpg?t=1797331391",
+        "platform_logo_url": "https://jsd.onmicrosoft.cn/gh/Floatingdream6/drama-watcher@main/logos/aHXnA036bIXXz1GYwOEyEq033ll.png?t=1797331392",
+        "kind": "kr",
+        "is_new": true
       }
     },
     "tmdb:302986": {
@@ -133,8 +165,8 @@
         "last_air_date": null,
         "last_ep_num": 0,
         "last_ep_date": "",
-        "poster_url": "https://jsd.onmicrosoft.cn/gh/Floatingdream6/drama-watcher@main/posters/bpB6Mui3NGdbWBRryQJDwxU5mXz.jpg?t=1797268619",
-        "platform_logo_url": "https://jsd.onmicrosoft.cn/gh/Floatingdream6/drama-watcher@main/logos/pOSCKaZhndUFYtxHXjQOV6xJi1s.png?t=1797268619",
+        "poster_url": "https://jsd.onmicrosoft.cn/gh/Floatingdream6/drama-watcher@main/posters/bpB6Mui3NGdbWBRryQJDwxU5mXz.jpg?t=1797331392",
+        "platform_logo_url": "https://jsd.onmicrosoft.cn/gh/Floatingdream6/drama-watcher@main/logos/pOSCKaZhndUFYtxHXjQOV6xJi1s.png?t=1797331392",
         "kind": "kr",
         "is_new": false
       }
@@ -161,8 +193,8 @@
         "last_air_date": null,
         "last_ep_num": 0,
         "last_ep_date": "",
-        "poster_url": "https://jsd.onmicrosoft.cn/gh/Floatingdream6/drama-watcher@main/posters/qdAaZ50hRAmOtxfAuusm6z1div3.jpg?t=1797268619",
-        "platform_logo_url": "https://jsd.onmicrosoft.cn/gh/Floatingdream6/drama-watcher@main/logos/wwemzKWzjKYJFfCeiB57q3r4Bcm.png?t=1797268619",
+        "poster_url": "https://jsd.onmicrosoft.cn/gh/Floatingdream6/drama-watcher@main/posters/qdAaZ50hRAmOtxfAuusm6z1div3.jpg?t=1797331392",
+        "platform_logo_url": "https://jsd.onmicrosoft.cn/gh/Floatingdream6/drama-watcher@main/logos/wwemzKWzjKYJFfCeiB57q3r4Bcm.png?t=1797331392",
         "kind": "kr",
         "is_new": false
       }
@@ -196,8 +228,8 @@
         "last_air_date": null,
         "last_ep_num": 0,
         "last_ep_date": "",
-        "poster_url": "https://jsd.onmicrosoft.cn/gh/Floatingdream6/drama-watcher@main/posters/zTEwG3AuF8tBuIMUyZsEuSeeWrD.jpg?t=1797268619",
-        "platform_logo_url": "https://jsd.onmicrosoft.cn/gh/Floatingdream6/drama-watcher@main/logos/13a2E9fbpRtQrQgfb9UCNWZcM2O.png?t=1797268619",
+        "poster_url": "https://jsd.onmicrosoft.cn/gh/Floatingdream6/drama-watcher@main/posters/zTEwG3AuF8tBuIMUyZsEuSeeWrD.jpg?t=1797331392",
+        "platform_logo_url": "https://jsd.onmicrosoft.cn/gh/Floatingdream6/drama-watcher@main/logos/13a2E9fbpRtQrQgfb9UCNWZcM2O.png?t=1797331392",
         "kind": "kr",
         "is_new": false
       }
@@ -222,7 +254,7 @@
           "车华妍"
         ],
         "summary": "以韩国传统市场为背景，讲述一群各自带著伤痛的人们相遇后，逐渐成为比家人更像家人的存在。只为生存和金钱向前冲的现实主义债权催收律师，在与市场居民相处的过程中，重新体会爱情、家庭与人情的真正意义",
-        "poster_path": "/nf5j5z9JKBszRuLaURl7XbHNAft.jpg",
+        "poster_path": "/bj1k5KK6xZPkrNTAyFYy9RV5Cly.jpg",
         "platform_logo_path": "/7KzMozIYj58zKLMAaybYxWUWjdg.png",
         "source_url": "https://www.themoviedb.org/tv/326902?language=zh-CN",
         "platform": "TV Chosun",
@@ -236,8 +268,8 @@
         "last_air_date": null,
         "last_ep_num": 0,
         "last_ep_date": "",
-        "poster_url": "https://jsd.onmicrosoft.cn/gh/Floatingdream6/drama-watcher@main/posters/nf5j5z9JKBszRuLaURl7XbHNAft.jpg?t=1797268619",
-        "platform_logo_url": "https://jsd.onmicrosoft.cn/gh/Floatingdream6/drama-watcher@main/logos/7KzMozIYj58zKLMAaybYxWUWjdg.png?t=1797268619",
+        "poster_url": "https://jsd.onmicrosoft.cn/gh/Floatingdream6/drama-watcher@main/posters/bj1k5KK6xZPkrNTAyFYy9RV5Cly.jpg?t=1797331392",
+        "platform_logo_url": "https://jsd.onmicrosoft.cn/gh/Floatingdream6/drama-watcher@main/logos/7KzMozIYj58zKLMAaybYxWUWjdg.png?t=1797331392",
         "kind": "kr",
         "is_new": false
       }
@@ -270,8 +302,8 @@
         "last_air_date": null,
         "last_ep_num": 0,
         "last_ep_date": "",
-        "poster_url": "https://jsd.onmicrosoft.cn/gh/Floatingdream6/drama-watcher@main/posters/35Z5juExxGCC3Bi2dPDOmyAGgsr.jpg?t=1797268620",
-        "platform_logo_url": "https://jsd.onmicrosoft.cn/gh/Floatingdream6/drama-watcher@main/logos/4iJILrndsUAvriueBVHe8u0nVqo.png?t=1797268620",
+        "poster_url": "https://jsd.onmicrosoft.cn/gh/Floatingdream6/drama-watcher@main/posters/35Z5juExxGCC3Bi2dPDOmyAGgsr.jpg?t=1797331392",
+        "platform_logo_url": "https://jsd.onmicrosoft.cn/gh/Floatingdream6/drama-watcher@main/logos/4iJILrndsUAvriueBVHe8u0nVqo.png?t=1797331392",
         "kind": "kr",
         "is_new": false
       }
@@ -304,8 +336,8 @@
         "last_air_date": null,
         "last_ep_num": 0,
         "last_ep_date": "",
-        "poster_url": "https://jsd.onmicrosoft.cn/gh/Floatingdream6/drama-watcher@main/posters/mOfM7WxNOAPyZPvVaD9aqtMaD8V.jpg?t=1797268620",
-        "platform_logo_url": "https://jsd.onmicrosoft.cn/gh/Floatingdream6/drama-watcher@main/logos/1edZOYAfoyZyZ3rklNSiUpXX30Q.png?t=1797268620",
+        "poster_url": "https://jsd.onmicrosoft.cn/gh/Floatingdream6/drama-watcher@main/posters/mOfM7WxNOAPyZPvVaD9aqtMaD8V.jpg?t=1797331392",
+        "platform_logo_url": "https://jsd.onmicrosoft.cn/gh/Floatingdream6/drama-watcher@main/logos/1edZOYAfoyZyZ3rklNSiUpXX30Q.png?t=1797331392",
         "kind": "kr",
         "is_new": false
       }
@@ -348,20 +380,22 @@
         "is_new": false
       }
     },
-    "tmdb:344182": {
-      "first_air_date": "2026-12-14",
+    "tmdb:345796": {
+      "first_air_date": "2026-12-16",
       "detail": {
-        "tmdb_id": 344182,
-        "name": "大事件",
-        "release_date": "2026-12-14",
+        "tmdb_id": 345796,
+        "name": "请再好好活一次",
+        "release_date": "2026-12-16",
         "cast": [
-          "郑家彬",
-          "蒋璐霞"
+          "秦俊杰",
+          "李沐宸",
+          "吴希泽",
+          "赵达"
         ],
-        "summary": "寒冬雪夜，上峰市接连发生银行持枪劫案与司机命案，刑警张天瑜发现两案手法与五年前导致师父殉职的赌场爆炸案相似，决心追查真相。面对高智商悍匪韩北野及其军师设下的连环陷阱，以及丧子后寻求私下复仇的陆远航，张天瑜在多方势力的生死博弈中坚守职责，逐步揭开案件真相。",
-        "poster_path": "/AaEFlNuart5s1M6qQXfMuv7i5KZ.jpg",
+        "summary": "近未来时空，人类死后可将意识上传至元宇宙，生与死的边界被重新定义。意外坠入元宇宙的副本设计师樊不凡为探寻科幻世界的真相，携手各具奇能的队友集结成团，于光怪陆离、杀机四伏的奇爽副本中，闯过一道道关卡，一同破解潜藏于元宇宙背后的惊天秘情。",
+        "poster_path": "/8QvMtOw0g54eWLO1CEUwdXAhQ9v.jpg",
         "platform_logo_path": "/fNxBFqWr7eWEgNeBDvvCxsSItXx.png",
-        "source_url": "https://www.themoviedb.org/tv/344182?language=zh-CN",
+        "source_url": "https://www.themoviedb.org/tv/345796?language=zh-CN",
         "platform": "爱奇艺",
         "country": "中国大陆",
         "origin_country_codes": [
@@ -373,44 +407,10 @@
         "last_air_date": null,
         "last_ep_num": 0,
         "last_ep_date": "",
-        "poster_url": "https://jsd.onmicrosoft.cn/gh/Floatingdream6/drama-watcher@main/posters/AaEFlNuart5s1M6qQXfMuv7i5KZ.jpg?t=1797268620",
-        "platform_logo_url": "https://jsd.onmicrosoft.cn/gh/Floatingdream6/drama-watcher@main/logos/fNxBFqWr7eWEgNeBDvvCxsSItXx.png?t=1797268620",
+        "poster_url": "https://jsd.onmicrosoft.cn/gh/Floatingdream6/drama-watcher@main/posters/8QvMtOw0g54eWLO1CEUwdXAhQ9v.jpg?t=1797331393",
+        "platform_logo_url": "https://jsd.onmicrosoft.cn/gh/Floatingdream6/drama-watcher@main/logos/fNxBFqWr7eWEgNeBDvvCxsSItXx.png?t=1797331393",
         "kind": "cn",
-        "is_new": false
-      }
-    },
-    "tmdb:329723": {
-      "first_air_date": "2026-12-14",
-      "detail": {
-        "tmdb_id": 329723,
-        "name": "我的大小姐",
-        "release_date": "2026-12-14",
-        "cast": [
-          "王凯沐",
-          "孟娜",
-          "吴崇轩",
-          "金子璇",
-          "鞠昊潼"
-        ],
-        "summary": "破产千金崔静好归来，只为救父复仇；这一切的始作俑者顾绥之，却执意娶她为妻。两人步步为局、针锋相对，却在爱与真相之间不断沉沦。当上一代恩怨被层层揭开，他们才发现，最难解的，是深藏的爱意。",
-        "poster_path": "/Bh64v7pqMDlOBQWznClUW2QLH5.jpg",
-        "platform_logo_path": "/6Lfll43wYG2eyereOBjpYFRSGs4.png",
-        "source_url": "https://www.themoviedb.org/tv/329723?language=zh-CN",
-        "platform": "腾讯视频",
-        "country": "中国大陆",
-        "origin_country_codes": [
-          "CN"
-        ],
-        "original_language": "zh",
-        "total_episodes": 1,
-        "status": "Returning Series",
-        "last_air_date": null,
-        "last_ep_num": 0,
-        "last_ep_date": "",
-        "poster_url": "https://jsd.onmicrosoft.cn/gh/Floatingdream6/drama-watcher@main/posters/Bh64v7pqMDlOBQWznClUW2QLH5.jpg?t=1797268620",
-        "platform_logo_url": "https://jsd.onmicrosoft.cn/gh/Floatingdream6/drama-watcher@main/logos/6Lfll43wYG2eyereOBjpYFRSGs4.png?t=1797268620",
-        "kind": "cn",
-        "is_new": false
+        "is_new": true
       }
     },
     "tmdb:284200": {
@@ -440,8 +440,8 @@
         "last_air_date": null,
         "last_ep_num": 0,
         "last_ep_date": "",
-        "poster_url": "https://jsd.onmicrosoft.cn/gh/Floatingdream6/drama-watcher@main/posters/dng0wh3j1DgTc6YCdCnNd4oxnmu.jpg?t=1797268620",
-        "platform_logo_url": "https://jsd.onmicrosoft.cn/gh/Floatingdream6/drama-watcher@main/logos/6Lfll43wYG2eyereOBjpYFRSGs4.png?t=1797268620",
+        "poster_url": "https://jsd.onmicrosoft.cn/gh/Floatingdream6/drama-watcher@main/posters/dng0wh3j1DgTc6YCdCnNd4oxnmu.jpg?t=1797331393",
+        "platform_logo_url": "https://jsd.onmicrosoft.cn/gh/Floatingdream6/drama-watcher@main/logos/6Lfll43wYG2eyereOBjpYFRSGs4.png?t=1797331393",
         "kind": "cn",
         "is_new": false
       }
@@ -474,10 +474,45 @@
         "last_air_date": null,
         "last_ep_num": 0,
         "last_ep_date": "",
-        "poster_url": "https://jsd.onmicrosoft.cn/gh/Floatingdream6/drama-watcher@main/posters/wui5KRLYkY7vyfF0cvl1fCawoWd.jpg?t=1797268620",
-        "platform_logo_url": "https://jsd.onmicrosoft.cn/gh/Floatingdream6/drama-watcher@main/logos/fNxBFqWr7eWEgNeBDvvCxsSItXx.png?t=1797268620",
+        "poster_url": "https://jsd.onmicrosoft.cn/gh/Floatingdream6/drama-watcher@main/posters/wui5KRLYkY7vyfF0cvl1fCawoWd.jpg?t=1797331393",
+        "platform_logo_url": "https://jsd.onmicrosoft.cn/gh/Floatingdream6/drama-watcher@main/logos/fNxBFqWr7eWEgNeBDvvCxsSItXx.png?t=1797331393",
         "kind": "cn",
         "is_new": false
+      }
+    },
+    "tmdb:345792": {
+      "first_air_date": "2026-12-17",
+      "detail": {
+        "tmdb_id": 345792,
+        "name": "报告山长，有怪物！",
+        "release_date": "2026-12-17",
+        "cast": [
+          "王佳璇",
+          "黄思瑞",
+          "邬正容",
+          "李是侥",
+          "陆思恒",
+          "翟小兴"
+        ],
+        "summary": "宁州书院昌平塔怪谈流传已久。学子接连离奇失踪，鬼影传闻搅得学府人心惶惶。少年张昭踏足此地，无意卷入迷局。周遭人人各怀心事，究竟是鬼怪作祟，还是人心藏恶？一切答案，静待揭晓。",
+        "poster_path": "/c5r3HEWEZbOJTzncv9tDOp90Mp4.jpg",
+        "platform_logo_path": "/6Lfll43wYG2eyereOBjpYFRSGs4.png",
+        "source_url": "https://www.themoviedb.org/tv/345792?language=zh-CN",
+        "platform": "腾讯视频",
+        "country": "中国大陆",
+        "origin_country_codes": [
+          "CN"
+        ],
+        "original_language": "zh",
+        "total_episodes": 1,
+        "status": "Returning Series",
+        "last_air_date": null,
+        "last_ep_num": 0,
+        "last_ep_date": "",
+        "poster_url": "https://jsd.onmicrosoft.cn/gh/Floatingdream6/drama-watcher@main/posters/c5r3HEWEZbOJTzncv9tDOp90Mp4.jpg?t=1797331393",
+        "platform_logo_url": "https://jsd.onmicrosoft.cn/gh/Floatingdream6/drama-watcher@main/logos/6Lfll43wYG2eyereOBjpYFRSGs4.png?t=1797331393",
+        "kind": "cn",
+        "is_new": true
       }
     },
     "tmdb:297921": {
@@ -504,10 +539,46 @@
         "last_air_date": null,
         "last_ep_num": 0,
         "last_ep_date": "",
-        "poster_url": "https://jsd.onmicrosoft.cn/gh/Floatingdream6/drama-watcher@main/posters/aU3aNlvuWgZX0pssltFSmYw4aTA.jpg?t=1797268620",
-        "platform_logo_url": "https://jsd.onmicrosoft.cn/gh/Floatingdream6/drama-watcher@main/logos/6Lfll43wYG2eyereOBjpYFRSGs4.png?t=1797268620",
+        "poster_url": "https://jsd.onmicrosoft.cn/gh/Floatingdream6/drama-watcher@main/posters/aU3aNlvuWgZX0pssltFSmYw4aTA.jpg?t=1797331393",
+        "platform_logo_url": "https://jsd.onmicrosoft.cn/gh/Floatingdream6/drama-watcher@main/logos/6Lfll43wYG2eyereOBjpYFRSGs4.png?t=1797331393",
         "kind": "cn",
         "is_new": false
+      }
+    },
+    "tmdb:254364": {
+      "first_air_date": "2026-12-17",
+      "detail": {
+        "tmdb_id": 254364,
+        "name": "隐瞒之事",
+        "release_date": "2026-12-17",
+        "cast": [
+          "陈晓",
+          "杨子姗",
+          "韩立",
+          "董晴",
+          "王自健",
+          "王砚辉",
+          "成泰燊"
+        ],
+        "summary": "以爱为由隐匿故事真相，敌对博弈试探真情假意，暗潮涌动中如何窥见真心？",
+        "poster_path": "/bM2SoypNk9VFvHHZtvfG4SiQad.jpg",
+        "platform_logo_path": "/w2TeR3fvPZ9a617tNIF1oOfyPtk.png",
+        "source_url": "https://www.themoviedb.org/tv/254364?language=zh-CN",
+        "platform": "优酷",
+        "country": "中国大陆",
+        "origin_country_codes": [
+          "CN"
+        ],
+        "original_language": "zh",
+        "total_episodes": 1,
+        "status": "Returning Series",
+        "last_air_date": null,
+        "last_ep_num": 0,
+        "last_ep_date": "",
+        "poster_url": "https://jsd.onmicrosoft.cn/gh/Floatingdream6/drama-watcher@main/posters/bM2SoypNk9VFvHHZtvfG4SiQad.jpg?t=1797331393",
+        "platform_logo_url": "https://jsd.onmicrosoft.cn/gh/Floatingdream6/drama-watcher@main/logos/w2TeR3fvPZ9a617tNIF1oOfyPtk.png?t=1797331393",
+        "kind": "cn",
+        "is_new": true
       }
     },
     "tmdb:279405": {
@@ -538,42 +609,40 @@
         "last_air_date": null,
         "last_ep_num": 0,
         "last_ep_date": "",
-        "poster_url": "https://jsd.onmicrosoft.cn/gh/Floatingdream6/drama-watcher@main/posters/kIycQ3TvJkdmOgj6ETm3UzV2vX2.jpg?t=1797268621",
-        "platform_logo_url": "https://jsd.onmicrosoft.cn/gh/Floatingdream6/drama-watcher@main/logos/fNxBFqWr7eWEgNeBDvvCxsSItXx.png?t=1797268621",
+        "poster_url": "https://jsd.onmicrosoft.cn/gh/Floatingdream6/drama-watcher@main/posters/kIycQ3TvJkdmOgj6ETm3UzV2vX2.jpg?t=1797331393",
+        "platform_logo_url": "https://jsd.onmicrosoft.cn/gh/Floatingdream6/drama-watcher@main/logos/fNxBFqWr7eWEgNeBDvvCxsSItXx.png?t=1797331393",
         "kind": "cn",
         "is_new": false
       }
     },
-    "tmdb:327266": {
-      "first_air_date": "2026-12-26",
+    "tmdb:337989": {
+      "first_air_date": "2026-12-27",
       "detail": {
-        "tmdb_id": 327266,
-        "name": "新生",
-        "release_date": "2026-12-26",
+        "tmdb_id": 337989,
+        "name": "万相之王",
+        "release_date": "2026-12-27",
         "cast": [
-          "胡博文",
-          "陈建宇",
-          "侯明炫",
-          "闫睿豪"
+          "天蚕土豆"
         ],
-        "summary": "豪门浪子周燎游戏人间，肆意玩弄他人感情。直到他盯上了孤僻清冷的穷学生秦湛，试图将其作为新的猎物。然而，这场捕猎游戏悄然反转。秦湛的羊皮下，藏着极度偏执与疯狂的掌控欲。看穿周燎的虚伪后，秦湛设下陷阱，用最强硬的手段将他囚禁于私人领地。从金钱博弈到灵魂禁锢，周燎在逃跑与惩罚中体验自己种下的恶果。这是一场恶人与疯子的极限拉扯，也是两个灵魂在黑暗中“咎由自取”的致命沉沦。",
-        "poster_path": "/7DY5Ud5SbmDDNFMT4E3yvm25Ngt.jpg",
-        "platform_logo_path": "",
-        "source_url": "https://www.themoviedb.org/tv/327266?language=zh-CN",
-        "platform": "暂无数据",
+        "summary": "神州大陆大夏国五大府之一的洛岚府，因两位府主离奇失踪走向衰落。少府主李洛虽然天赋超绝，生来便有三个相宫，却因天生空相性，修行举步维艰。而他从小定下婚约的姜青娥身具九品光明相，天资卓绝。意识到彼此的差距，李洛本想解约退婚，却遭到姜青娥拒绝。十七岁生日当天，李洛取走父母留下的秘宝，获得水光相，代价是一夜白头透支寿命，若想延寿，需在五年内达到封侯境……",
+        "poster_path": "/eXT3fR21ydr8gcY4Sbdw2dzdKAW.jpg",
+        "platform_logo_path": "/fNxBFqWr7eWEgNeBDvvCxsSItXx.png",
+        "source_url": "https://www.themoviedb.org/tv/337989?language=zh-CN",
+        "platform": "爱奇艺",
         "country": "中国大陆",
         "origin_country_codes": [
           "CN"
         ],
         "original_language": "zh",
-        "total_episodes": 1,
-        "status": "In Production",
+        "total_episodes": 2,
+        "status": "Returning Series",
         "last_air_date": null,
         "last_ep_num": 0,
         "last_ep_date": "",
-        "poster_url": "https://jsd.onmicrosoft.cn/gh/Floatingdream6/drama-watcher@main/posters/7DY5Ud5SbmDDNFMT4E3yvm25Ngt.jpg?t=1797268621",
+        "poster_url": "https://jsd.onmicrosoft.cn/gh/Floatingdream6/drama-watcher@main/posters/eXT3fR21ydr8gcY4Sbdw2dzdKAW.jpg?t=1797331394",
+        "platform_logo_url": "https://jsd.onmicrosoft.cn/gh/Floatingdream6/drama-watcher@main/logos/fNxBFqWr7eWEgNeBDvvCxsSItXx.png?t=1797331394",
         "kind": "cn",
-        "is_new": false
+        "is_new": true
       }
     },
     "tmdb:342259": {
@@ -604,7 +673,7 @@
         "last_air_date": null,
         "last_ep_num": 0,
         "last_ep_date": "",
-        "platform_logo_url": "https://jsd.onmicrosoft.cn/gh/Floatingdream6/drama-watcher@main/logos/iE3rtBcUfWGiJosaZv2TroBxEZz.png?t=1797268621",
+        "platform_logo_url": "https://jsd.onmicrosoft.cn/gh/Floatingdream6/drama-watcher@main/logos/iE3rtBcUfWGiJosaZv2TroBxEZz.png?t=1797331394",
         "kind": "cn",
         "is_new": false
       }
@@ -662,10 +731,6 @@
     "tmdb:340978": {
       "tmdb_id": 340978,
       "name": "只是异性朋友"
-    },
-    "tmdb:322052": {
-      "tmdb_id": 322052,
-      "name": "冬季"
     },
     "tmdb:341627": {
       "tmdb_id": 341627,
@@ -807,10 +872,6 @@
       "tmdb_id": 341535,
       "name": "趁热打铁"
     },
-    "tmdb:341991": {
-      "tmdb_id": 341991,
-      "name": "我推的歌"
-    },
     "tmdb:344385": {
       "tmdb_id": 344385,
       "name": "一不小心成了校园团宠"
@@ -923,21 +984,9 @@
       "tmdb_id": 344189,
       "name": "雅姝的小镇生活"
     },
-    "tmdb:343852": {
-      "tmdb_id": 343852,
-      "name": "从邪恶中拯救我"
-    },
     "tmdb:344378": {
       "tmdb_id": 344378,
       "name": "婆家恭迎我重生"
-    },
-    "tmdb:262960": {
-      "tmdb_id": 262960,
-      "name": "第五名发家"
-    },
-    "tmdb:335739": {
-      "tmdb_id": 335739,
-      "name": "你好，我是警察"
     },
     "tmdb:304083": {
       "tmdb_id": 304083,
