@@ -1,4 +1,4 @@
-import os
+"is_new") else ""import os
 import requests
 import sys
 from datetime import datetime
@@ -43,7 +43,7 @@ def logo_url(e: dict) -> str:
 
 
 def _single_entry_html(e: dict, show_platform: bool = True) -> str:
-    new_tag = " 🔥 <span style='color:#e74c3c;font-size:13px;'>[今日新定档]</span>" if e.get("is_new") else ""
+new_tag = " <span style='color:#e74c3c;font-size:13px;white-space:nowrap;'>🔥[今日新定档]</span>" if e.get("is_new") else ""
 
     block = "<div style='text-align:center;margin-bottom:15px;'>"
     block += f"<h2 style='color:#111 !important;margin:0;font-size:24px;'>🎬 《{e['name']}》{new_tag}</h2>"
