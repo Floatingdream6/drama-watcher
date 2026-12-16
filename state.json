@@ -32,7 +32,7 @@
         "next_ep_date": "2026-12-16",
         "is_variety": false,
         "kind": "kr",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:338742": {
@@ -66,7 +66,7 @@
         "next_ep_date": "2026-12-17",
         "is_variety": false,
         "kind": "kr",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:341097": {
@@ -98,7 +98,7 @@
         "next_ep_date": "2026-12-25",
         "is_variety": false,
         "kind": "kr",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:302986": {
@@ -140,7 +140,7 @@
         "next_ep_date": "2026-12-25",
         "is_variety": false,
         "kind": "kr",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:344317": {
@@ -168,7 +168,7 @@
         "next_ep_date": "2026-12-29",
         "is_variety": false,
         "kind": "kr",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:322407": {
@@ -205,7 +205,7 @@
         "next_ep_date": "2026-12-30",
         "is_variety": false,
         "kind": "kr",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:338603": {
@@ -240,7 +240,7 @@
         "next_ep_date": "2026-12-31",
         "is_variety": false,
         "kind": "kr",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:326902": {
@@ -280,7 +280,7 @@
         "next_ep_date": "2027-01-04",
         "is_variety": false,
         "kind": "kr",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:314941": {
@@ -314,7 +314,7 @@
         "next_ep_date": "2027-01-04",
         "is_variety": false,
         "kind": "kr",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:248334": {
@@ -348,7 +348,7 @@
         "next_ep_date": "2027-01-06",
         "is_variety": false,
         "kind": "kr",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:343156": {
@@ -388,7 +388,7 @@
         "next_ep_date": "2027-01-13",
         "is_variety": false,
         "kind": "kr",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:293611": {
@@ -426,7 +426,7 @@
         "next_ep_date": "2027-01-15",
         "is_variety": false,
         "kind": "kr",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:345796": {
@@ -459,7 +459,7 @@
         "next_ep_date": "2026-12-16",
         "is_variety": false,
         "kind": "cn",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:284200": {
@@ -492,7 +492,7 @@
         "next_ep_date": "2026-12-16",
         "is_variety": false,
         "kind": "cn",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:233970": {
@@ -526,7 +526,7 @@
         "next_ep_date": "2026-12-16",
         "is_variety": false,
         "kind": "cn",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:345792": {
@@ -561,7 +561,7 @@
         "next_ep_date": "2026-12-17",
         "is_variety": false,
         "kind": "cn",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:297921": {
@@ -591,7 +591,7 @@
         "next_ep_date": "2026-12-17",
         "is_variety": false,
         "kind": "cn",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:254364": {
@@ -627,7 +627,7 @@
         "next_ep_date": "2026-12-17",
         "is_variety": false,
         "kind": "cn",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:279405": {
@@ -661,7 +661,7 @@
         "next_ep_date": "2026-12-18",
         "is_variety": false,
         "kind": "cn",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:345798": {
@@ -692,7 +692,7 @@
         "next_ep_date": "",
         "is_variety": false,
         "kind": "cn",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:337989": {
@@ -722,7 +722,7 @@
         "next_ep_date": "2026-12-27",
         "is_variety": false,
         "kind": "cn",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:345905": {
@@ -750,7 +750,7 @@
         "next_ep_date": "2027-01-09",
         "is_variety": false,
         "kind": "cn",
-        "is_new": true
+        "is_new": false
       }
     }
   },
