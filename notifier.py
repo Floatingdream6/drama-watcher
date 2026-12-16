@@ -1,4 +1,4 @@
-"is_new") else ""import os
+import os
 import requests
 import sys
 from datetime import datetime
@@ -43,7 +43,12 @@ def logo_url(e: dict) -> str:
 
 
 def _single_entry_html(e: dict, show_platform: bool = True) -> str:
-new_tag = " <span style='color:#e74c3c;font-size:13px;white-space:nowrap;'>🔥[今日新定档]</span>" if e.get("is_new") else ""
+    # 不换行的小标签，避免把“今日新定档”拆成两行
+    new_tag = (
+        " <span style='color:#e74c3c;font-size:13px;white-space:nowrap;'>🔥[今日新定档]</span>"
+        if e.get("is_new")
+        else ""
+    )
 
     block = "<div style='text-align:center;margin-bottom:15px;'>"
     block += f"<h2 style='color:#111 !important;margin:0;font-size:24px;'>🎬 《{e['name']}》{new_tag}</h2>"
@@ -89,7 +94,10 @@ new_tag = " <span style='color:#e74c3c;font-size:13px;white-space:nowrap;'>🔥[
     if e.get("summary"):
         block += f"<p style='color:#444 !important;font-size:15px;line-height:1.6;margin:15px 0;'><b>📝 简介</b>：<br/>{e['summary']}</p>"
     if e.get("source_url"):
-        block += f"<div style='margin-top:15px;'><a href='{e['source_url']}' style='color:#409EFF;text-decoration:none;font-weight:bold;'>👉 查看详情</a></div>"
+        block += (
+            f"<div style='margin-top:15px;'><a href='{e['source_url']}' "
+            "style='color:#409EFF;text-decoration:none;font-weight:bold;'>👉 查看详情</a></div>"
+        )
 
     return block
 
