@@ -82,7 +82,6 @@ def ensure_local_image(path, is_logo=False):
 
     if not os.path.exists(local_file):
         try:
-            # 海报 w500 高清；Logo w185 足够
             size = "w185" if is_logo else "w500"
             tmdb_url = f"https://image.tmdb.org/t/p/{size}{path}"
             resp = requests.get(tmdb_url, timeout=12)
@@ -172,7 +171,9 @@ def main():
     disc = config.get("discovery", {})
     window_days = int(disc.get("window_days", 30))
 
-    today = date.today()
+    # 🌟 关键修复：统一按北京时间计算今天，避免 UTC 凌晨错位
+    now_bj = datetime.now(ZoneInfo("Asia/Shanghai"))
+    today = now_bj.date()
     today_str = today.isoformat()
     date_to_str = (today + timedelta(days=window_days)).isoformat()
 
@@ -188,8 +189,8 @@ def main():
     finished_entries = []
     today_premiere_entries = []
 
-    # ================= 1. 追踪池完结监测 =================
-    print("[tracking] 扫描在播剧完结状态...")
+    # 1. 追踪池完结监测
+    print(f"[tracking] 扫描在播剧完结状态... (今天: {today_str})")
     for key, track_data in old_tracking.items():
         tv_id = track_data.get("tmdb_id")
         drama_name = track_data.get("name")
@@ -234,7 +235,7 @@ def main():
         except Exception:
             current_tracking[key] = track_data
 
-    # ================= 2. 今日首播（仅当天第一次运行核查） =================
+    # 2. 今日首播（仅当天第一次运行核查）
     if should_check_premiere:
         print("[premiere] 今日首次运行，核查待播池中今天首播的剧...")
         for key, item in old_notified.items():
@@ -244,11 +245,14 @@ def main():
             if not detail:
                 continue
 
-            # 清理旧 state 中可能残留的 Base64 字段
             detail.pop("poster_url", None)
             detail.pop("platform_logo_url", None)
 
             if is_variety_detail(detail):
+                continue
+
+            # 🌟 二次校验：早于北京时间今天的绝不进首播
+            if detail.get("release_date", "") < today_str:
                 continue
 
             if not detail.get("kind"):
@@ -260,7 +264,7 @@ def main():
     else:
         print("[premiere] 今日已完成首播核查，跳过")
 
-    # ================= 3. TMDB 未来新剧扫描 =================
+    # 3. TMDB 未来新剧扫描
     for lang in ["ko", "zh"]:
         try:
             items = discover(lang, today_str, date_to_str, disc.get("origin_country"))
@@ -269,6 +273,8 @@ def main():
                 tv_id = item.get("id")
                 first_air = (item.get("first_air_date") or "")[:10]
                 if not tv_id or not first_air:
+                    continue
+                if first_air < today_str:
                     continue
                 if item.get("status") == "Ended":
                     continue
@@ -300,6 +306,11 @@ def main():
                 if not detail.get("release_date"):
                     detail["release_date"] = first_air
 
+                # 🌟 二次校验：详情日期也必须 >= 北京时间今天
+                if detail["release_date"] < today_str:
+                    print(f"  [skip] 已开播旧剧({detail['release_date']}): {detail['name']}")
+                    continue
+
                 detail["kind"] = "kr" if lang == "ko" else "cn"
                 key = f"tmdb:{tv_id}"
                 detail["is_new"] = not old_notified.get(key) or old_notified.get(key, {}).get("first_air_date") != first_air
@@ -311,7 +322,7 @@ def main():
         except Exception as e:
             print(f"[TMDB] 请求出错: {e}")
 
-    # ================= 4. 豆瓣雷达补漏 =================
+    # 4. 豆瓣雷达补漏
     print("[douban] 启动豆瓣雷达扫描...")
     douban_titles = get_douban_pending()
     print(f"[douban] 豆瓣返回了 {len(douban_titles)} 部待播剧")
@@ -353,7 +364,7 @@ def main():
         except Exception:
             continue
 
-    # ================= 5. 清理不再需要的小海报 =================
+    # 5. 清理不再需要的小海报
     final_entries = current_entries
 
     if os.path.exists(POSTER_DIR):
@@ -378,7 +389,7 @@ def main():
                 except Exception:
                     pass
 
-    # ================= 6. 保存干净状态 + 推送 =================
+    # 6. 保存干净状态 + 推送
     generate_ics(final_entries, old_notified)
     save_state({
         "_initialized": True,
