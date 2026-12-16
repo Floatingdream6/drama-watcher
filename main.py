@@ -63,6 +63,15 @@ def fold_line(line: str) -> str:
     return "\r\n".join(result)
 
 
+def is_variety_detail(detail: dict) -> bool:
+    if not detail:
+        return False
+    if detail.get("is_variety"):
+        return True
+    text = f"{detail.get('name', '')} {detail.get('summary', '')} {detail.get('show_type', '')}"
+    return any(k.lower() in text.lower() for k in ["综艺", "真人秀", "脱口秀", "reality", "talk show"])
+
+
 def ensure_local_image(path, is_logo=False):
     if not path:
         return
@@ -73,7 +82,8 @@ def ensure_local_image(path, is_logo=False):
 
     if not os.path.exists(local_file):
         try:
-            size = "w154" if is_logo else "w342"
+            # 海报 w500 高清；Logo w185 足够
+            size = "w185" if is_logo else "w500"
             tmdb_url = f"https://image.tmdb.org/t/p/{size}{path}"
             resp = requests.get(tmdb_url, timeout=12)
             if resp.status_code == 200:
@@ -187,6 +197,11 @@ def main():
             continue
         try:
             detail = fetch_details(tv_id)
+
+            if is_variety_detail(detail):
+                print(f"  [skip] 移除追踪池综艺: {detail.get('name')}")
+                continue
+
             is_finished, final_air_date = False, ""
 
             if detail.get("status") == "Ended":
@@ -229,8 +244,12 @@ def main():
             if not detail:
                 continue
 
+            # 清理旧 state 中可能残留的 Base64 字段
             detail.pop("poster_url", None)
             detail.pop("platform_logo_url", None)
+
+            if is_variety_detail(detail):
+                continue
 
             if not detail.get("kind"):
                 detail["kind"] = "kr" if detail.get("original_language") == "ko" else "cn"
@@ -256,8 +275,7 @@ def main():
 
                 detail = fetch_details(tv_id)
 
-                # 🌟 过滤综艺 / 真人秀 / 脱口秀
-                if detail.get("is_variety"):
+                if is_variety_detail(detail):
                     print(f"  [skip] 综艺类型: {detail.get('name')}")
                     continue
 
@@ -272,7 +290,6 @@ def main():
                     is_chinese = (detail.get("original_language") == "zh") or any(c in origin_codes for c in ["CN", "TW", "HK"])
                     if not is_chinese:
                         continue
-                    # 去除港台
                     if "中国台湾" in detail.get("country", "") or "中国香港" in detail.get("country", ""):
                         continue
                     if platform and platform != "暂无数据":
@@ -308,7 +325,7 @@ def main():
             continue
         try:
             detail = fetch_details(tmdb_id)
-            if detail.get("status") == "Ended" or detail.get("is_variety"):
+            if detail.get("status") == "Ended" or is_variety_detail(detail):
                 continue
             origin_codes = detail.get("origin_country_codes", [])
             if detail.get("original_language") == "ja" or "JP" in origin_codes:
