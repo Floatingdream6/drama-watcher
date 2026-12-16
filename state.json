@@ -396,7 +396,7 @@
         "next_ep_date": "2027-01-16",
         "is_variety": false,
         "kind": "kr",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:345792": {
@@ -441,10 +441,21 @@
         "name": "雪中悍刀行",
         "release_date": "2026-12-17",
         "cast": [
-          "烽火戏诸侯"
+          "烽火戏诸侯",
+          "余昌宇",
+          "贺文潇",
+          "白雪岑",
+          "刘琮",
+          "韩祺",
+          "郑炼",
+          "张惠霖",
+          "凌振赫",
+          "万舒心",
+          "冯盛",
+          "赵铭洲"
         ],
-        "summary": "三年六千里苦旅，天下第一纨绔徐凤年重返北凉。面对父亲徐骁，他明白这把北凉刀终归要握在自己手中。这一次，仆从老黄以命为帖，恭请世子入江湖。徐凤年不再藏锋，而是悍然出刀，直面庙堂与江湖的双重杀局，实现自己的谋篇布局，并层层揭开母亲吴素之死的真相。",
-        "poster_path": "/aU3aNlvuWgZX0pssltFSmYw4aTA.jpg",
+        "summary": "年六千里苦旅，天下第一纨绔徐凤年重返北凉。面对父亲徐骁，他明白这把北凉刀终归要握在自己手中。这一次，仆从老黄以命为帖，恭请世子入江湖。徐凤年不再藏锋，而是悍然出刀，直面庙堂与江湖的双重杀局，铺开自己的谋篇布局。",
+        "poster_path": "/nR95vtYD7qiJQViDdBlAQ6HFHX4.jpg",
         "platform_logo_path": "/6Lfll43wYG2eyereOBjpYFRSGs4.png",
         "source_url": "https://www.themoviedb.org/tv/297921?language=zh-CN",
         "platform": "腾讯视频",
