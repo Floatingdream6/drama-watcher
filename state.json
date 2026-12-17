@@ -1,40 +1,6 @@
 {
   "_initialized": true,
   "notified": {
-    "tmdb:338742": {
-      "first_air_date": "2026-12-17",
-      "detail": {
-        "tmdb_id": 338742,
-        "name": "边缘人变成万人迷",
-        "release_date": "2026-12-17",
-        "cast": [
-          "李泰彬",
-          "李佳恩",
-          "殷善宇",
-          "咸宰铉",
-          "金润荷"
-        ],
-        "summary": "黑暗化作利刃，将现实撕裂。而这场恶梦，唯独被一个少年所见。高二学生李勋身陷这一绝境。他住在半地下室，家境贫寒，每晚都被母亲死去的恶梦所折磨。然而，问题在于这并不仅仅是梦。教室、洗手间、走廊——即便在清醒的现实中，“黑暗的化身”也会显现，并在他的身上留下伤口。可没有一个人相信他。在学校，他遭受着不良学生的暴力；在家里，他面对着催缴欠款的逼迫。世界早已将他推向悬崖边缘。就在这时，三个人闯入了他的生活。与他住在同一栋楼的拳击特长生郑夏琳。性格刚强、只会直面一往无前的她，第一次遇到了“想要去守护的男人”。看似吊儿郎当却是全校第一的郑秀林。这个表里不一的少年将勋的半地下室当作了自己的“秘密基地”，自然而然地守护在勋的身旁。还有全国名列前茅的模范生金在勋。他虽然计较且冷酷，却在不知不觉间无法再对勋视而不见。但是，黑暗正变得越来越清晰，勋的伤口也变得越来越深。这绝不是一个单纯的校园暴力故事。这是一个关于",
-        "poster_path": "/6JixcljbMeL6WOdMQNfThGWHjri.jpg",
-        "platform_logo_path": "/3k0z229Qw7yp7CHhMHltpAJMezf.png",
-        "source_url": "https://www.themoviedb.org/tv/338742?language=zh-CN",
-        "platform": "Lezhin Snack",
-        "country": "韩国",
-        "origin_country_codes": [
-          "KR"
-        ],
-        "original_language": "ko",
-        "total_episodes": 1,
-        "status": "Returning Series",
-        "last_air_date": null,
-        "last_ep_num": 0,
-        "last_ep_date": "",
-        "next_ep_date": "2026-12-17",
-        "is_variety": false,
-        "kind": "kr",
-        "is_new": false
-      }
-    },
     "tmdb:341097": {
       "first_air_date": "2026-12-25",
       "detail": {
@@ -399,118 +365,6 @@
         "is_new": false
       }
     },
-    "tmdb:345792": {
-      "first_air_date": "2026-12-17",
-      "detail": {
-        "tmdb_id": 345792,
-        "name": "报告山长，有怪物！",
-        "release_date": "2026-12-17",
-        "cast": [
-          "王佳璇",
-          "黄思瑞",
-          "邬正容",
-          "李是侥",
-          "陆思恒",
-          "翟小兴"
-        ],
-        "summary": "宁州书院昌平塔怪谈流传已久。学子接连离奇失踪，鬼影传闻搅得学府人心惶惶。少年张昭踏足此地，无意卷入迷局。周遭人人各怀心事，究竟是鬼怪作祟，还是人心藏恶？一切答案，静待揭晓。",
-        "poster_path": "/c5r3HEWEZbOJTzncv9tDOp90Mp4.jpg",
-        "platform_logo_path": "/6Lfll43wYG2eyereOBjpYFRSGs4.png",
-        "source_url": "https://www.themoviedb.org/tv/345792?language=zh-CN",
-        "platform": "腾讯视频",
-        "country": "中国大陆",
-        "origin_country_codes": [
-          "CN"
-        ],
-        "original_language": "zh",
-        "total_episodes": 1,
-        "status": "Returning Series",
-        "last_air_date": null,
-        "last_ep_num": 0,
-        "last_ep_date": "",
-        "next_ep_date": "2026-12-17",
-        "is_variety": false,
-        "kind": "cn",
-        "is_new": false
-      }
-    },
-    "tmdb:297921": {
-      "first_air_date": "2026-12-17",
-      "detail": {
-        "tmdb_id": 297921,
-        "name": "雪中悍刀行",
-        "release_date": "2026-12-17",
-        "cast": [
-          "烽火戏诸侯",
-          "余昌宇",
-          "贺文潇",
-          "白雪岑",
-          "刘琮",
-          "韩祺",
-          "郑炼",
-          "张惠霖",
-          "凌振赫",
-          "万舒心",
-          "冯盛",
-          "赵铭洲"
-        ],
-        "summary": "三年六千里苦旅，天下第一纨绔徐凤年重返北凉。面对父亲徐骁，他明白这把北凉刀终归要握在自己手中。这一次，仆从老黄以命为帖，恭请世子入江湖。徐凤年不再藏锋，而是悍然出刀，直面庙堂与江湖的双重杀局，铺开自己的谋篇布局。",
-        "poster_path": "/nR95vtYD7qiJQViDdBlAQ6HFHX4.jpg",
-        "platform_logo_path": "/6Lfll43wYG2eyereOBjpYFRSGs4.png",
-        "source_url": "https://www.themoviedb.org/tv/297921?language=zh-CN",
-        "platform": "腾讯视频",
-        "country": "中国大陆",
-        "origin_country_codes": [
-          "CN"
-        ],
-        "original_language": "zh",
-        "total_episodes": 4,
-        "status": "Returning Series",
-        "last_air_date": null,
-        "last_ep_num": 0,
-        "last_ep_date": "",
-        "next_ep_date": "2026-12-17",
-        "is_variety": false,
-        "kind": "cn",
-        "is_new": false
-      }
-    },
-    "tmdb:254364": {
-      "first_air_date": "2026-12-17",
-      "detail": {
-        "tmdb_id": 254364,
-        "name": "隐瞒之事",
-        "release_date": "2026-12-17",
-        "cast": [
-          "陈晓",
-          "杨子姗",
-          "韩立",
-          "董晴",
-          "王自健",
-          "王砚辉",
-          "成泰燊"
-        ],
-        "summary": "以爱为由隐匿故事真相，敌对博弈试探真情假意，暗潮涌动中如何窥见真心？",
-        "poster_path": "/bM2SoypNk9VFvHHZtvfG4SiQad.jpg",
-        "platform_logo_path": "/w2TeR3fvPZ9a617tNIF1oOfyPtk.png",
-        "source_url": "https://www.themoviedb.org/tv/254364?language=zh-CN",
-        "platform": "优酷",
-        "country": "中国大陆",
-        "origin_country_codes": [
-          "CN"
-        ],
-        "original_language": "zh",
-        "total_episodes": 9,
-        "status": "Returning Series",
-        "last_air_date": null,
-        "last_ep_num": 0,
-        "last_ep_date": "",
-        "next_ep_date": "2026-12-17",
-        "is_variety": false,
-        "kind": "cn",
-        "is_new": false
-      }
-    },
     "tmdb:279405": {
       "first_air_date": "2026-12-18",
       "detail": {
@@ -543,6 +397,37 @@
         "is_variety": false,
         "kind": "cn",
         "is_new": false
+      }
+    },
+    "tmdb:346024": {
+      "first_air_date": "2026-12-19",
+      "detail": {
+        "tmdb_id": 346024,
+        "name": "她们的罪名",
+        "release_date": "2026-12-19",
+        "cast": [
+          "吴佳怡",
+          "李媛"
+        ],
+        "summary": "犯罪心理侧写师李沐玄与刑警白凡联手屡破奇案，办案时李沐玄不断收到神秘信物，逐步找回记忆。保姆陈青萍实为邪教头目，为亡女布局十五年复仇，策划多起命案。最终二人带队捣毁邪教据点，守住法理与人性底线。",
+        "poster_path": "/kzB13WFFoqpsiLTkxfNMM6QzxE5.jpg",
+        "platform_logo_path": "/6Lfll43wYG2eyereOBjpYFRSGs4.png",
+        "source_url": "https://www.themoviedb.org/tv/346024?language=zh-CN",
+        "platform": "腾讯视频",
+        "country": "中国大陆",
+        "origin_country_codes": [
+          "CN"
+        ],
+        "original_language": "zh",
+        "total_episodes": 1,
+        "status": "Returning Series",
+        "last_air_date": null,
+        "last_ep_num": 0,
+        "last_ep_date": "",
+        "next_ep_date": "2026-12-19",
+        "is_variety": false,
+        "kind": "cn",
+        "is_new": true
       }
     },
     "tmdb:345798": {
@@ -634,5 +519,5 @@
     }
   },
   "tracking": {},
-  "premiere_check_date": "2026-12-17"
+  "premiere_check_date": "2026-12-18"
 }

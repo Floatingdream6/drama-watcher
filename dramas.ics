@@ -8,35 +8,8 @@ X-WR-TIMEZONE:Asia/Shanghai
 REFRESH-INTERVAL;VALUE=DURATION:PT1H
 X-PUBLISHED-TTL:PT1H
 BEGIN:VEVENT
-UID:tmdb:338742-20261217@drama-watcher
-DTSTAMP:20261217T082050Z
-DTSTART;TZID=Asia/Shanghai:20261217T200000
-DTEND;TZID=Asia/Shanghai:20261217T220000
-SUMMARY:[韩剧] 边缘人变成万人迷 首播
-DESCRIPTION:📺 平台：Lezhin Snack\n📚 集数：全 1 集\n🎭 演
- 员：李泰彬\, 李佳恩\, 殷善宇\, 咸宰铉\, 金润荷\n\n📝 
- 简介：\n黑暗化作利刃，将现实撕裂。而这场恶梦，唯
- 独被一个少年所见。高二学生李勋身陷这一绝境。他住
- 在半地下室，家境贫寒，每晚都被母亲死去的恶梦所折
- 磨。然而，问题在于这并不仅仅是梦。教室、洗手间、
- 走廊——即便在清醒的现实中，“黑暗的化身”也会显
- 现，并在他的身上留下伤口。可没有一个人相信他。在
- 学校，他遭受着不良学生的暴力；在家里，他面对着催
- 缴欠款的逼迫。世界早已将他推向悬崖边缘。就在这时
- ，三个人闯入了他的生活。与他住在同一栋楼的拳击特
- 长生郑夏琳。性格刚强、只会直面一往无前的她，第一
- 次遇到了“想要去守护的男人”。看似吊儿郎当却是全
- 校第一的郑秀林。这个表里不一的少年将勋的半地下室
- 当作了自己的“秘密基地”，自然而然地守护在勋的身
- 旁。还有全国名列前茅的模范生金在勋。他虽然计较且
- 冷酷，却在不知不觉间无法再对勋视而不见。但是，黑
- 暗正变得越来越清晰，勋的伤口也变得越来越深。这绝
- 不是一个单纯的校园暴力故事。这是一个关于\n\n🔗 详
- 情链接：https://www.themoviedb.org/tv/338742?language=zh-CN
-END:VEVENT
-BEGIN:VEVENT
 UID:tmdb:341097-20261225@drama-watcher
-DTSTAMP:20261217T082050Z
+DTSTAMP:20261217T181645Z
 DTSTART;TZID=Asia/Shanghai:20261225T200000
 DTEND;TZID=Asia/Shanghai:20261225T220000
 SUMMARY:[韩剧] 你读给我听的谎言 首播
@@ -56,7 +29,7 @@ DESCRIPTION:📺 平台：StellaJean\n📚 集数：全 1 集\n🎭 演员
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:302986-20261225@drama-watcher
-DTSTAMP:20261217T082050Z
+DTSTAMP:20261217T181645Z
 DTSTART;TZID=Asia/Shanghai:20261225T200000
 DTEND;TZID=Asia/Shanghai:20261225T220000
 SUMMARY:[韩剧] 重返你的球场 首播
@@ -70,7 +43,7 @@ DESCRIPTION:📺 平台：MBC\n📚 集数：全 10 集\n🎭 演员：韩
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:322407-20261230@drama-watcher
-DTSTAMP:20261217T082050Z
+DTSTAMP:20261217T181645Z
 DTSTART;TZID=Asia/Shanghai:20261230T200000
 DTEND;TZID=Asia/Shanghai:20261230T220000
 SUMMARY:[韩剧] 朴汉浩的助理 首播
@@ -85,7 +58,7 @@ DESCRIPTION:📺 平台：wavve\n📚 集数：全 8 集\n🎭 演员：
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:338603-20261231@drama-watcher
-DTSTAMP:20261217T082050Z
+DTSTAMP:20261217T181645Z
 DTSTART;TZID=Asia/Shanghai:20261231T200000
 DTEND;TZID=Asia/Shanghai:20261231T220000
 SUMMARY:[韩剧] Muhan Company: HAWASOO Never Die 首播
@@ -96,7 +69,7 @@ DESCRIPTION:📺 平台：wavve\n📚 集数：全 1 集\n🎭 演员：Pa
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:326902-20270104@drama-watcher
-DTSTAMP:20261217T082050Z
+DTSTAMP:20261217T181645Z
 DTSTART;TZID=Asia/Shanghai:20270104T200000
 DTEND;TZID=Asia/Shanghai:20270104T220000
 SUMMARY:[韩剧] 乡村恋曲 首播
@@ -112,7 +85,7 @@ DESCRIPTION:📺 平台：TV Chosun\n📚 集数：全 12 集\n🎭 演员
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:314941-20270104@drama-watcher
-DTSTAMP:20261217T082050Z
+DTSTAMP:20261217T181645Z
 DTSTART;TZID=Asia/Shanghai:20270104T200000
 DTEND;TZID=Asia/Shanghai:20270104T220000
 SUMMARY:[韩剧] 退休要员管理组 首播
@@ -125,7 +98,7 @@ DESCRIPTION:📺 平台：tvN\n📚 集数：全 12 集\n🎭 演员：车
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:248334-20270106@drama-watcher
-DTSTAMP:20261217T082050Z
+DTSTAMP:20261217T181645Z
 DTSTART;TZID=Asia/Shanghai:20270106T200000
 DTEND;TZID=Asia/Shanghai:20270106T220000
 SUMMARY:[韩剧] 魅惑 首播
@@ -138,7 +111,7 @@ DESCRIPTION:📺 平台：Disney+\n📚 集数：全 9 集\n🎭 演员：
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:343156-20270113@drama-watcher
-DTSTAMP:20261217T082050Z
+DTSTAMP:20261217T181645Z
 DTSTART;TZID=Asia/Shanghai:20270113T200000
 DTEND;TZID=Asia/Shanghai:20270113T220000
 SUMMARY:[韩剧] Shinbi House 首播
@@ -150,7 +123,7 @@ DESCRIPTION:📺 平台：暂无数据\n📚 集数：全 1 集\n🎭 演
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:293611-20270115@drama-watcher
-DTSTAMP:20261217T082050Z
+DTSTAMP:20261217T181645Z
 DTSTART;TZID=Asia/Shanghai:20270115T200000
 DTEND;TZID=Asia/Shanghai:20270115T220000
 SUMMARY:[韩剧] 觉醒 首播
@@ -167,7 +140,7 @@ DESCRIPTION:📺 平台：SBS\n📚 集数：全 12 集\n🎭 演员：李
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:303655-20270116@drama-watcher
-DTSTAMP:20261217T082050Z
+DTSTAMP:20261217T181645Z
 DTSTART;TZID=Asia/Shanghai:20270116T200000
 DTEND;TZID=Asia/Shanghai:20270116T220000
 SUMMARY:[韩剧] 在议员的保佑之下 首播
@@ -181,50 +154,8 @@ DESCRIPTION:📺 平台：tvN\n📚 集数：全 1 集\n🎭 演员：金
  55?language=zh-CN
 END:VEVENT
 BEGIN:VEVENT
-UID:tmdb:345792-20261217@drama-watcher
-DTSTAMP:20261217T082050Z
-DTSTART;TZID=Asia/Shanghai:20261217T200000
-DTEND;TZID=Asia/Shanghai:20261217T220000
-SUMMARY:[国产剧] 报告山长，有怪物！ 首播
-DESCRIPTION:📺 平台：腾讯视频\n📚 集数：全 1 集\n🎭 演
- 员：王佳璇\, 黄思瑞\, 邬正容\, 李是侥\, 陆思恒\, 翟小
- 兴\n\n📝 简介：\n宁州书院昌平塔怪谈流传已久。学子
- 接连离奇失踪，鬼影传闻搅得学府人心惶惶。少年张昭
- 踏足此地，无意卷入迷局。周遭人人各怀心事，究竟是
- 鬼怪作祟，还是人心藏恶？一切答案，静待揭晓。\n\n
- 🔗 详情链接：https://www.themoviedb.org/tv/345792?language=zh-CN
-END:VEVENT
-BEGIN:VEVENT
-UID:tmdb:297921-20261217@drama-watcher
-DTSTAMP:20261217T082050Z
-DTSTART;TZID=Asia/Shanghai:20261217T200000
-DTEND;TZID=Asia/Shanghai:20261217T220000
-SUMMARY:[国产剧] 雪中悍刀行 首播
-DESCRIPTION:📺 平台：腾讯视频\n📚 集数：全 4 集\n🎭 演
- 员：烽火戏诸侯\, 余昌宇\, 贺文潇\, 白雪岑\, 刘琮\, 韩
- 祺\, 郑炼\, 张惠霖\, 凌振赫\, 万舒心\, 冯盛\, 赵铭洲\n\n
- 📝 简介：\n三年六千里苦旅，天下第一纨绔徐凤年重返
- 北凉。面对父亲徐骁，他明白这把北凉刀终归要握在自
- 己手中。这一次，仆从老黄以命为帖，恭请世子入江湖
- 。徐凤年不再藏锋，而是悍然出刀，直面庙堂与江湖的
- 双重杀局，铺开自己的谋篇布局。\n\n🔗 详情链接：http
- s://www.themoviedb.org/tv/297921?language=zh-CN
-END:VEVENT
-BEGIN:VEVENT
-UID:tmdb:254364-20261217@drama-watcher
-DTSTAMP:20261217T082050Z
-DTSTART;TZID=Asia/Shanghai:20261217T200000
-DTEND;TZID=Asia/Shanghai:20261217T220000
-SUMMARY:[国产剧] 隐瞒之事 首播
-DESCRIPTION:📺 平台：优酷\n📚 集数：全 9 集\n🎭 演员：
- 陈晓\, 杨子姗\, 韩立\, 董晴\, 王自健\, 王砚辉\, 成泰燊\
- n\n📝 简介：\n以爱为由隐匿故事真相，敌对博弈试探真
- 情假意，暗潮涌动中如何窥见真心？\n\n🔗 详情链接：h
- ttps://www.themoviedb.org/tv/254364?language=zh-CN
-END:VEVENT
-BEGIN:VEVENT
 UID:tmdb:279405-20261218@drama-watcher
-DTSTAMP:20261217T082050Z
+DTSTAMP:20261217T181645Z
 DTSTART;TZID=Asia/Shanghai:20261218T200000
 DTEND;TZID=Asia/Shanghai:20261218T220000
 SUMMARY:[国产剧] 心诉 首播
@@ -242,8 +173,22 @@ DESCRIPTION:📺 平台：爱奇艺\n📚 集数：全 1 集\n🎭 演员
  hemoviedb.org/tv/279405?language=zh-CN
 END:VEVENT
 BEGIN:VEVENT
+UID:tmdb:346024-20261219@drama-watcher
+DTSTAMP:20261217T181645Z
+DTSTART;TZID=Asia/Shanghai:20261219T200000
+DTEND;TZID=Asia/Shanghai:20261219T220000
+SUMMARY:[国产剧] 她们的罪名 首播
+DESCRIPTION:📺 平台：腾讯视频\n📚 集数：全 1 集\n🎭 演
+ 员：吴佳怡\, 李媛\n\n📝 简介：\n犯罪心理侧写师李沐
+ 玄与刑警白凡联手屡破奇案，办案时李沐玄不断收到神
+ 秘信物，逐步找回记忆。保姆陈青萍实为邪教头目，为
+ 亡女布局十五年复仇，策划多起命案。最终二人带队捣
+ 毁邪教据点，守住法理与人性底线。\n\n🔗 详情链接：h
+ ttps://www.themoviedb.org/tv/346024?language=zh-CN
+END:VEVENT
+BEGIN:VEVENT
 UID:tmdb:345798-20261219@drama-watcher
-DTSTAMP:20261217T082050Z
+DTSTAMP:20261217T181645Z
 DTSTART;TZID=Asia/Shanghai:20261219T200000
 DTEND;TZID=Asia/Shanghai:20261219T220000
 SUMMARY:[国产剧] 法医罪影 首播
@@ -257,7 +202,7 @@ DESCRIPTION:📺 平台：爱奇艺\n📚 集数：全 1 集\n🎭 演员
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:337989-20261227@drama-watcher
-DTSTAMP:20261217T082050Z
+DTSTAMP:20261217T181645Z
 DTSTART;TZID=Asia/Shanghai:20261227T200000
 DTEND;TZID=Asia/Shanghai:20261227T220000
 SUMMARY:[国产剧] 万相之王 首播
@@ -274,7 +219,7 @@ DESCRIPTION:📺 平台：爱奇艺\n📚 集数：全 2 集\n🎭 演员
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:345905-20270109@drama-watcher
-DTSTAMP:20261217T082050Z
+DTSTAMP:20261217T181645Z
 DTSTART;TZID=Asia/Shanghai:20270109T200000
 DTEND;TZID=Asia/Shanghai:20270109T220000
 SUMMARY:[国产剧] 演讲与口才 S3-B寒假班 首播
@@ -282,5 +227,41 @@ DESCRIPTION:📺 平台：暂无数据\n📚 集数：全 54 集\n🎭 演
  员：\n\n📝 简介：\n新东方演讲与口才，S3-B 寒假班，202
  7年。\n\n🔗 详情链接：https://www.themoviedb.org/tv/345905?langu
  age=zh-CN
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb:338742-20261217@drama-watcher
+DTSTAMP:20261217T181645Z
+SEQUENCE:2
+STATUS:CANCELLED
+DTSTART;TZID=Asia/Shanghai:19700101T200000
+DTEND;TZID=Asia/Shanghai:19700101T220000
+SUMMARY:[韩剧] 边缘人变成万人迷 (已开播)
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb:345792-20261217@drama-watcher
+DTSTAMP:20261217T181645Z
+SEQUENCE:2
+STATUS:CANCELLED
+DTSTART;TZID=Asia/Shanghai:19700101T200000
+DTEND;TZID=Asia/Shanghai:19700101T220000
+SUMMARY:[国产剧] 报告山长，有怪物！ (已开播)
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb:297921-20261217@drama-watcher
+DTSTAMP:20261217T181645Z
+SEQUENCE:2
+STATUS:CANCELLED
+DTSTART;TZID=Asia/Shanghai:19700101T200000
+DTEND;TZID=Asia/Shanghai:19700101T220000
+SUMMARY:[国产剧] 雪中悍刀行 (已开播)
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb:254364-20261217@drama-watcher
+DTSTAMP:20261217T181645Z
+SEQUENCE:2
+STATUS:CANCELLED
+DTSTART;TZID=Asia/Shanghai:19700101T200000
+DTEND;TZID=Asia/Shanghai:19700101T220000
+SUMMARY:[国产剧] 隐瞒之事 (已开播)
 END:VEVENT
 END:VCALENDAR
