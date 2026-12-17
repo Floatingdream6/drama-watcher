@@ -9,7 +9,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT1H
 X-PUBLISHED-TTL:PT1H
 BEGIN:VEVENT
 UID:tmdb:338742-20261217@drama-watcher
-DTSTAMP:20261216T213603Z
+DTSTAMP:20261217T082050Z
 DTSTART;TZID=Asia/Shanghai:20261217T200000
 DTEND;TZID=Asia/Shanghai:20261217T220000
 SUMMARY:[韩剧] 边缘人变成万人迷 首播
@@ -36,7 +36,7 @@ DESCRIPTION:📺 平台：Lezhin Snack\n📚 集数：全 1 集\n🎭 演
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:341097-20261225@drama-watcher
-DTSTAMP:20261216T213603Z
+DTSTAMP:20261217T082050Z
 DTSTART;TZID=Asia/Shanghai:20261225T200000
 DTEND;TZID=Asia/Shanghai:20261225T220000
 SUMMARY:[韩剧] 你读给我听的谎言 首播
@@ -56,7 +56,7 @@ DESCRIPTION:📺 平台：StellaJean\n📚 集数：全 1 集\n🎭 演员
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:302986-20261225@drama-watcher
-DTSTAMP:20261216T213603Z
+DTSTAMP:20261217T082050Z
 DTSTART;TZID=Asia/Shanghai:20261225T200000
 DTEND;TZID=Asia/Shanghai:20261225T220000
 SUMMARY:[韩剧] 重返你的球场 首播
@@ -70,7 +70,7 @@ DESCRIPTION:📺 平台：MBC\n📚 集数：全 10 集\n🎭 演员：韩
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:322407-20261230@drama-watcher
-DTSTAMP:20261216T213603Z
+DTSTAMP:20261217T082050Z
 DTSTART;TZID=Asia/Shanghai:20261230T200000
 DTEND;TZID=Asia/Shanghai:20261230T220000
 SUMMARY:[韩剧] 朴汉浩的助理 首播
@@ -85,7 +85,7 @@ DESCRIPTION:📺 平台：wavve\n📚 集数：全 8 集\n🎭 演员：
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:338603-20261231@drama-watcher
-DTSTAMP:20261216T213603Z
+DTSTAMP:20261217T082050Z
 DTSTART;TZID=Asia/Shanghai:20261231T200000
 DTEND;TZID=Asia/Shanghai:20261231T220000
 SUMMARY:[韩剧] Muhan Company: HAWASOO Never Die 首播
@@ -96,7 +96,7 @@ DESCRIPTION:📺 平台：wavve\n📚 集数：全 1 集\n🎭 演员：Pa
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:326902-20270104@drama-watcher
-DTSTAMP:20261216T213603Z
+DTSTAMP:20261217T082050Z
 DTSTART;TZID=Asia/Shanghai:20270104T200000
 DTEND;TZID=Asia/Shanghai:20270104T220000
 SUMMARY:[韩剧] 乡村恋曲 首播
@@ -112,7 +112,7 @@ DESCRIPTION:📺 平台：TV Chosun\n📚 集数：全 12 集\n🎭 演员
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:314941-20270104@drama-watcher
-DTSTAMP:20261216T213603Z
+DTSTAMP:20261217T082050Z
 DTSTART;TZID=Asia/Shanghai:20270104T200000
 DTEND;TZID=Asia/Shanghai:20270104T220000
 SUMMARY:[韩剧] 退休要员管理组 首播
@@ -125,7 +125,7 @@ DESCRIPTION:📺 平台：tvN\n📚 集数：全 12 集\n🎭 演员：车
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:248334-20270106@drama-watcher
-DTSTAMP:20261216T213603Z
+DTSTAMP:20261217T082050Z
 DTSTART;TZID=Asia/Shanghai:20270106T200000
 DTEND;TZID=Asia/Shanghai:20270106T220000
 SUMMARY:[韩剧] 魅惑 首播
@@ -138,7 +138,7 @@ DESCRIPTION:📺 平台：Disney+\n📚 集数：全 9 集\n🎭 演员：
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:343156-20270113@drama-watcher
-DTSTAMP:20261216T213603Z
+DTSTAMP:20261217T082050Z
 DTSTART;TZID=Asia/Shanghai:20270113T200000
 DTEND;TZID=Asia/Shanghai:20270113T220000
 SUMMARY:[韩剧] Shinbi House 首播
@@ -150,7 +150,7 @@ DESCRIPTION:📺 平台：暂无数据\n📚 集数：全 1 集\n🎭 演
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:293611-20270115@drama-watcher
-DTSTAMP:20261216T213603Z
+DTSTAMP:20261217T082050Z
 DTSTART;TZID=Asia/Shanghai:20270115T200000
 DTEND;TZID=Asia/Shanghai:20270115T220000
 SUMMARY:[韩剧] 觉醒 首播
@@ -167,7 +167,7 @@ DESCRIPTION:📺 平台：SBS\n📚 集数：全 12 集\n🎭 演员：李
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:303655-20270116@drama-watcher
-DTSTAMP:20261216T213603Z
+DTSTAMP:20261217T082050Z
 DTSTART;TZID=Asia/Shanghai:20270116T200000
 DTEND;TZID=Asia/Shanghai:20270116T220000
 SUMMARY:[韩剧] 在议员的保佑之下 首播
@@ -182,7 +182,7 @@ DESCRIPTION:📺 平台：tvN\n📚 集数：全 1 集\n🎭 演员：金
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:345792-20261217@drama-watcher
-DTSTAMP:20261216T213603Z
+DTSTAMP:20261217T082050Z
 DTSTART;TZID=Asia/Shanghai:20261217T200000
 DTEND;TZID=Asia/Shanghai:20261217T220000
 SUMMARY:[国产剧] 报告山长，有怪物！ 首播
@@ -196,27 +196,27 @@ DESCRIPTION:📺 平台：腾讯视频\n📚 集数：全 1 集\n🎭 演
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:297921-20261217@drama-watcher
-DTSTAMP:20261216T213603Z
+DTSTAMP:20261217T082050Z
 DTSTART;TZID=Asia/Shanghai:20261217T200000
 DTEND;TZID=Asia/Shanghai:20261217T220000
 SUMMARY:[国产剧] 雪中悍刀行 首播
 DESCRIPTION:📺 平台：腾讯视频\n📚 集数：全 4 集\n🎭 演
  员：烽火戏诸侯\, 余昌宇\, 贺文潇\, 白雪岑\, 刘琮\, 韩
  祺\, 郑炼\, 张惠霖\, 凌振赫\, 万舒心\, 冯盛\, 赵铭洲\n\n
- 📝 简介：\n年六千里苦旅，天下第一纨绔徐凤年重返北
- 凉。面对父亲徐骁，他明白这把北凉刀终归要握在自己
- 手中。这一次，仆从老黄以命为帖，恭请世子入江湖。
- 徐凤年不再藏锋，而是悍然出刀，直面庙堂与江湖的双
- 重杀局，铺开自己的谋篇布局。\n\n🔗 详情链接：https:/
- /www.themoviedb.org/tv/297921?language=zh-CN
+ 📝 简介：\n三年六千里苦旅，天下第一纨绔徐凤年重返
+ 北凉。面对父亲徐骁，他明白这把北凉刀终归要握在自
+ 己手中。这一次，仆从老黄以命为帖，恭请世子入江湖
+ 。徐凤年不再藏锋，而是悍然出刀，直面庙堂与江湖的
+ 双重杀局，铺开自己的谋篇布局。\n\n🔗 详情链接：http
+ s://www.themoviedb.org/tv/297921?language=zh-CN
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:254364-20261217@drama-watcher
-DTSTAMP:20261216T213603Z
+DTSTAMP:20261217T082050Z
 DTSTART;TZID=Asia/Shanghai:20261217T200000
 DTEND;TZID=Asia/Shanghai:20261217T220000
 SUMMARY:[国产剧] 隐瞒之事 首播
-DESCRIPTION:📺 平台：优酷\n📚 集数：全 1 集\n🎭 演员：
+DESCRIPTION:📺 平台：优酷\n📚 集数：全 9 集\n🎭 演员：
  陈晓\, 杨子姗\, 韩立\, 董晴\, 王自健\, 王砚辉\, 成泰燊\
  n\n📝 简介：\n以爱为由隐匿故事真相，敌对博弈试探真
  情假意，暗潮涌动中如何窥见真心？\n\n🔗 详情链接：h
@@ -224,7 +224,7 @@ DESCRIPTION:📺 平台：优酷\n📚 集数：全 1 集\n🎭 演员：
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:279405-20261218@drama-watcher
-DTSTAMP:20261216T213603Z
+DTSTAMP:20261217T082050Z
 DTSTART;TZID=Asia/Shanghai:20261218T200000
 DTEND;TZID=Asia/Shanghai:20261218T220000
 SUMMARY:[国产剧] 心诉 首播
@@ -243,7 +243,7 @@ DESCRIPTION:📺 平台：爱奇艺\n📚 集数：全 1 集\n🎭 演员
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:345798-20261219@drama-watcher
-DTSTAMP:20261216T213603Z
+DTSTAMP:20261217T082050Z
 DTSTART;TZID=Asia/Shanghai:20261219T200000
 DTEND;TZID=Asia/Shanghai:20261219T220000
 SUMMARY:[国产剧] 法医罪影 首播
@@ -257,28 +257,28 @@ DESCRIPTION:📺 平台：爱奇艺\n📚 集数：全 1 集\n🎭 演员
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:337989-20261227@drama-watcher
-DTSTAMP:20261216T213603Z
+DTSTAMP:20261217T082050Z
 DTSTART;TZID=Asia/Shanghai:20261227T200000
 DTEND;TZID=Asia/Shanghai:20261227T220000
 SUMMARY:[国产剧] 万相之王 首播
 DESCRIPTION:📺 平台：爱奇艺\n📚 集数：全 2 集\n🎭 演员
- ：天蚕土豆\n\n📝 简介：\n神州大陆大夏国五大府之一
- 的洛岚府，因两位府主离奇失踪走向衰落。少府主李洛
- 虽然天赋超绝，生来便有三个相宫，却因天生空相性，
- 修行举步维艰。而他从小定下婚约的姜青娥身具九品光
- 明相，天资卓绝。意识到彼此的差距，李洛本想解约退
- 婚，却遭到姜青娥拒绝。十七岁生日当天，李洛取走父
- 母留下的秘宝，获得水光相，代价是一夜白头透支寿命
- ，若想延寿，需在五年内达到封侯境……\n\n🔗 详情链
- 接：https://www.themoviedb.org/tv/337989?language=zh-CN
+ ：\n\n📝 简介：\n神州大陆大夏国五大府之一的洛岚府
+ ，因两位府主离奇失踪走向衰落。少府主李洛虽然天赋
+ 超绝，生来便有三个相宫，却因天生空相性，修行举步
+ 维艰。而他从小定下婚约的姜青娥身具九品光明相，天
+ 资卓绝。意识到彼此的差距，李洛本想解约退婚，却遭
+ 到姜青娥拒绝。十七岁生日当天，李洛取走父母留下的
+ 秘宝，获得水光相，代价是一夜白头透支寿命，若想延
+ 寿，需在五年内达到封侯境……\n\n🔗 详情链接：https:/
+ /www.themoviedb.org/tv/337989?language=zh-CN
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:345905-20270109@drama-watcher
-DTSTAMP:20261216T213603Z
+DTSTAMP:20261217T082050Z
 DTSTART;TZID=Asia/Shanghai:20270109T200000
 DTEND;TZID=Asia/Shanghai:20270109T220000
 SUMMARY:[国产剧] 演讲与口才 S3-B寒假班 首播
-DESCRIPTION:📺 平台：暂无数据\n📚 集数：全 6 集\n🎭 演
+DESCRIPTION:📺 平台：暂无数据\n📚 集数：全 54 集\n🎭 演
  员：\n\n📝 简介：\n新东方演讲与口才，S3-B 寒假班，202
  7年。\n\n🔗 详情链接：https://www.themoviedb.org/tv/345905?langu
  age=zh-CN
