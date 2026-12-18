@@ -43,7 +43,6 @@ def logo_url(e: dict) -> str:
 
 
 def _single_entry_html(e: dict, show_platform: bool = True) -> str:
-    # 不换行的小标签，避免把“今日新定档”拆成两行
     new_tag = (
         " <span style='color:#e74c3c;font-size:13px;white-space:nowrap;'>🔥[今日新定档]</span>"
         if e.get("is_new")
@@ -149,7 +148,7 @@ def send_notification(entries: list):
     kr_entries = [e for e in entries if e.get("kind") == "kr"]
     cn_entries = [e for e in entries if e.get("kind") != "kr"]
 
-    # ===== 国产剧：按平台分区，一条通知 =====
+    # 国产剧定档：按平台分区，一条通知
     if cn_entries:
         total_count = len(cn_entries)
         new_count = sum(1 for e in cn_entries if e.get("is_new"))
@@ -182,7 +181,7 @@ def send_notification(entries: list):
         )
         _post_showdoc(push_url, title, content)
 
-    # ===== 韩剧：不分区，每部卡片自带平台 Logo，一条通知 =====
+    # 韩剧定档：不分区，每部卡片自带平台 Logo
     if kr_entries:
         total_count = len(kr_entries)
         new_count = sum(1 for e in kr_entries if e.get("is_new"))
@@ -329,8 +328,8 @@ def send_today_airing_notification(entries: list):
     content_body = AIRING_BIG_DIVIDER.join(sections)
     content = (
         "<div style='text-align:center;margin-bottom:24px;'>"
-        f"<h2 style='color:#111 !important;'>📅 {date_str} 今日首播</h2></div>"
+        f"<h2 style='color:#111 !important;'>📅 {date_str} 今日开播</h2></div>"
         + content_body
     )
-    title = f"📺 今日首播（共 {len(entries)} 部）"
+    title = f"📺 今日开播（共 {len(entries)} 部）"
     _post_showdoc(push_url, title, content)
