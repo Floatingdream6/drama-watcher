@@ -23,7 +23,7 @@
         ],
         "original_language": "ko",
         "total_episodes": 1,
-        "status": "In Production",
+        "status": "Returning Series",
         "last_air_date": null,
         "last_ep_num": 0,
         "last_ep_date": "",
@@ -92,7 +92,7 @@
           "尹德基"
         ],
         "summary": "孤儿灿率是出了名的疯子。他与同为被排挤者的边缘人汉浩变得亲近，第一次交到了同龄朋友。灿率虽然对汉浩说会一直陪在身边，但因某个事件而下落不明。汉浩对没有遵守约定便消失的灿率感到极其愤怒，并开始磨刀霍霍准备复仇……",
-        "poster_path": "/6K53YvpeCWmgZlPy9a8uMLdjWuN.jpg",
+        "poster_path": "/ir4LMtj53zqIDsQx0a9ZmQlChBH.jpg",
         "platform_logo_path": "/13a2E9fbpRtQrQgfb9UCNWZcM2O.png",
         "source_url": "https://www.themoviedb.org/tv/322407?language=zh-CN",
         "platform": "wavve",
@@ -101,7 +101,7 @@
           "KR"
         ],
         "original_language": "ko",
-        "total_episodes": 8,
+        "total_episodes": 10,
         "status": "In Production",
         "last_air_date": null,
         "last_ep_num": 0,
@@ -427,7 +427,7 @@
         "next_ep_date": "2026-12-19",
         "is_variety": false,
         "kind": "cn",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:345798": {
@@ -459,6 +459,107 @@
         "is_variety": false,
         "kind": "cn",
         "is_new": false
+      }
+    },
+    "tmdb:346132": {
+      "first_air_date": "2026-12-20",
+      "detail": {
+        "tmdb_id": 346132,
+        "name": "鸢尾花之光",
+        "release_date": "2026-12-20",
+        "cast": [
+          "Kongthap Yuttapichai",
+          "Tong Yilang"
+        ],
+        "summary": "",
+        "poster_path": "",
+        "platform_logo_path": "",
+        "source_url": "https://www.themoviedb.org/tv/346132?language=zh-CN",
+        "platform": "暂无数据",
+        "country": "中国大陆",
+        "origin_country_codes": [
+          "CN"
+        ],
+        "original_language": "zh",
+        "total_episodes": 1,
+        "status": "Returning Series",
+        "last_air_date": null,
+        "last_ep_num": 0,
+        "last_ep_date": "",
+        "next_ep_date": "2026-12-20",
+        "is_variety": false,
+        "kind": "cn",
+        "is_new": true
+      }
+    },
+    "tmdb:329492": {
+      "first_air_date": "2026-12-21",
+      "detail": {
+        "tmdb_id": 329492,
+        "name": "Gravity of Her",
+        "release_date": "2026-12-21",
+        "cast": [
+          "Qi Yandi",
+          "Fan Zhixin"
+        ],
+        "summary": "",
+        "poster_path": "/ngDv2krwE2ud5buuTb7voZU5qN9.jpg",
+        "platform_logo_path": "/iE3rtBcUfWGiJosaZv2TroBxEZz.png",
+        "source_url": "https://www.themoviedb.org/tv/329492?language=zh-CN",
+        "platform": "芒果TV",
+        "country": "中国大陆",
+        "origin_country_codes": [
+          "CN"
+        ],
+        "original_language": "zh",
+        "total_episodes": 1,
+        "status": "Returning Series",
+        "last_air_date": null,
+        "last_ep_num": 0,
+        "last_ep_date": "",
+        "next_ep_date": "2026-12-21",
+        "is_variety": false,
+        "kind": "cn",
+        "is_new": true
+      }
+    },
+    "tmdb:294484": {
+      "first_air_date": "2026-12-24",
+      "detail": {
+        "tmdb_id": 294484,
+        "name": "Us in Wonderland",
+        "release_date": "2026-12-24",
+        "cast": [
+          "Zhong Chuxi",
+          "Yin Fang",
+          "Ao Ziyi",
+          "Huang Xiaoming",
+          "Zhang Yaqin",
+          "Zheng Yunlong",
+          "Louise Wong Tan-nei",
+          "Rao Jiadi",
+          "Wang Runze",
+          "Ye Liu"
+        ],
+        "summary": "\"Super-powered 'evolvers,' led by Lin Sanjiu, traverse various dimensions (known as 'copies' or 'instances') to uncover the truth behind an ongoing crisis and ultimately save humanity.\"",
+        "poster_path": "/qfM24RlTzPEbnmCI7NULnEx4rj.jpg",
+        "platform_logo_path": "/6Lfll43wYG2eyereOBjpYFRSGs4.png",
+        "source_url": "https://www.themoviedb.org/tv/294484?language=zh-CN",
+        "platform": "腾讯视频",
+        "country": "中国大陆",
+        "origin_country_codes": [
+          "CN"
+        ],
+        "original_language": "zh",
+        "total_episodes": 1,
+        "status": "Returning Series",
+        "last_air_date": null,
+        "last_ep_num": 0,
+        "last_ep_date": "",
+        "next_ep_date": "2026-12-24",
+        "is_variety": false,
+        "kind": "cn",
+        "is_new": true
       }
     },
     "tmdb:337989": {
