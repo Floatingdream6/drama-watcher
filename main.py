@@ -171,7 +171,7 @@ def main():
     disc = config.get("discovery", {})
     window_days = int(disc.get("window_days", 30))
 
-    # 🌟 关键修复：统一按北京时间计算今天，避免 UTC 凌晨错位
+    # 统一使用北京时间
     now_bj = datetime.now(ZoneInfo("Asia/Shanghai"))
     today = now_bj.date()
     today_str = today.isoformat()
@@ -235,9 +235,9 @@ def main():
         except Exception:
             current_tracking[key] = track_data
 
-    # 2. 今日首播（仅当天第一次运行核查）
+    # 2. 今日开播（仅当天第一次运行核查）
     if should_check_premiere:
-        print("[premiere] 今日首次运行，核查待播池中今天首播的剧...")
+        print("[premiere] 今日首次运行，核查待播池中今天开播的剧...")
         for key, item in old_notified.items():
             if item.get("first_air_date") != today_str:
                 continue
@@ -251,7 +251,6 @@ def main():
             if is_variety_detail(detail):
                 continue
 
-            # 🌟 二次校验：早于北京时间今天的绝不进首播
             if detail.get("release_date", "") < today_str:
                 continue
 
@@ -260,9 +259,9 @@ def main():
 
             ensure_local_image(detail.get("poster_path"), is_logo=False)
             today_premiere_entries.append(detail)
-            print(f"  + [今日首播] 《{detail.get('name')}》")
+            print(f"  + [今日开播] 《{detail.get('name')}》")
     else:
-        print("[premiere] 今日已完成首播核查，跳过")
+        print("[premiere] 今日已完成开播核查，跳过")
 
     # 3. TMDB 未来新剧扫描
     for lang in ["ko", "zh"]:
@@ -306,7 +305,6 @@ def main():
                 if not detail.get("release_date"):
                     detail["release_date"] = first_air
 
-                # 🌟 二次校验：详情日期也必须 >= 北京时间今天
                 if detail["release_date"] < today_str:
                     print(f"  [skip] 已开播旧剧({detail['release_date']}): {detail['name']}")
                     continue
@@ -364,9 +362,13 @@ def main():
         except Exception:
             continue
 
-    # 5. 清理不再需要的小海报
-    final_entries = current_entries
+    # 5. 定档池只保留“明天及以后”的剧；今天开播的交给今日开播通知
+    final_entries = {
+        k: v for k, v in current_entries.items()
+        if v["first_air_date"] > today_str
+    }
 
+    # 6. 清理不再需要的小海报
     if os.path.exists(POSTER_DIR):
         valid_p = set()
         for v in final_entries.values():
@@ -389,7 +391,7 @@ def main():
                 except Exception:
                     pass
 
-    # 6. 保存干净状态 + 推送
+    # 7. 保存干净状态 + 推送
     generate_ics(final_entries, old_notified)
     save_state({
         "_initialized": True,
@@ -406,9 +408,9 @@ def main():
 
     if should_check_premiere and today_premiere_entries:
         send_today_airing_notification(today_premiere_entries)
-        print(f"[notify] 触发今日首播合并推送（{len(today_premiere_entries)} 部）")
+        print(f"[notify] 触发今日开播合并推送（{len(today_premiere_entries)} 部）")
     elif should_check_premiere:
-        print("[today] 今日首次核查：无待播剧首播")
+        print("[today] 今日首次核查：无待播剧今日开播")
 
 
 if __name__ == "__main__":
