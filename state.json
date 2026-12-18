@@ -365,130 +365,37 @@
         "is_new": false
       }
     },
-    "tmdb:279405": {
-      "first_air_date": "2026-12-18",
+    "tmdb:345035": {
+      "first_air_date": "2027-01-18",
       "detail": {
-        "tmdb_id": 279405,
-        "name": "心诉",
-        "release_date": "2026-12-18",
+        "tmdb_id": 345035,
+        "name": "The Uninvited",
+        "release_date": "2027-01-18",
         "cast": [
-          "王阳",
-          "孙千",
-          "谢可寅",
-          "涂松岩",
-          "代露娃"
+          "Oh Yoon-ah",
+          "Ahn Sol-bin",
+          "Shin Yong-seok",
+          "Jung Sun-kyung",
+          "Lee Hwa-Kyum"
         ],
-        "summary": "冷静理智的检察官徐如林在一次庭审中重逢了昔日徒弟罗迅，已经身为律师的罗迅与师父针锋相对，成了一对知己知彼的敌手。三年前因一桩旧案，罗迅离开检察院。她再次归来带着一个清晰的目标：打败徐如林。而徐如林坦然接招，二人屡屡交手。随着再遇与对垒，罗迅逐渐意识到徐如林的良苦用心，二人对峙的尖刺被软化，误会逐渐消融。徐如林看到了罗迅的成长，也被她的光芒温暖，二人互相治愈，彼此改变，在不同的阵营里，共同守护了内心的正义。",
-        "poster_path": "/kIycQ3TvJkdmOgj6ETm3UzV2vX2.jpg",
-        "platform_logo_path": "/fNxBFqWr7eWEgNeBDvvCxsSItXx.png",
-        "source_url": "https://www.themoviedb.org/tv/279405?language=zh-CN",
-        "platform": "爱奇艺",
-        "country": "中国大陆",
-        "origin_country_codes": [
-          "CN"
-        ],
-        "original_language": "zh",
-        "total_episodes": 1,
-        "status": "Returning Series",
-        "last_air_date": null,
-        "last_ep_num": 0,
-        "last_ep_date": "",
-        "next_ep_date": "2026-12-18",
-        "is_variety": false,
-        "kind": "cn",
-        "is_new": false
-      }
-    },
-    "tmdb:346024": {
-      "first_air_date": "2026-12-19",
-      "detail": {
-        "tmdb_id": 346024,
-        "name": "她们的罪名",
-        "release_date": "2026-12-19",
-        "cast": [
-          "吴佳怡",
-          "李媛"
-        ],
-        "summary": "犯罪心理侧写师李沐玄与刑警白凡联手屡破奇案，办案时李沐玄不断收到神秘信物，逐步找回记忆。保姆陈青萍实为邪教头目，为亡女布局十五年复仇，策划多起命案。最终二人带队捣毁邪教据点，守住法理与人性底线。",
-        "poster_path": "/kzB13WFFoqpsiLTkxfNMM6QzxE5.jpg",
-        "platform_logo_path": "/6Lfll43wYG2eyereOBjpYFRSGs4.png",
-        "source_url": "https://www.themoviedb.org/tv/346024?language=zh-CN",
-        "platform": "腾讯视频",
-        "country": "中国大陆",
-        "origin_country_codes": [
-          "CN"
-        ],
-        "original_language": "zh",
-        "total_episodes": 1,
-        "status": "Returning Series",
-        "last_air_date": null,
-        "last_ep_num": 0,
-        "last_ep_date": "",
-        "next_ep_date": "2026-12-19",
-        "is_variety": false,
-        "kind": "cn",
-        "is_new": false
-      }
-    },
-    "tmdb:345798": {
-      "first_air_date": "2026-12-19",
-      "detail": {
-        "tmdb_id": 345798,
-        "name": "法医罪影",
-        "release_date": "2026-12-19",
-        "cast": [
-          "马吟吟",
-          "汪卓成"
-        ],
-        "summary": "十五年前，南江市发生连环悬案 “雨夜血兔案”，法医秦川海的新婚妻子不幸遇害，案件悬而未决，成为他多年的心结。十五年后，凶手再度现身作案，警方组建专案组重启旧案调查。",
-        "poster_path": "/amzdFLn0GINxbU8cN9XrIFq2J8Z.jpg",
-        "platform_logo_path": "/fNxBFqWr7eWEgNeBDvvCxsSItXx.png",
-        "source_url": "https://www.themoviedb.org/tv/345798?language=zh-CN",
-        "platform": "爱奇艺",
-        "country": "中国大陆",
-        "origin_country_codes": [
-          "CN"
-        ],
-        "original_language": "zh",
-        "total_episodes": 1,
-        "status": "Returning Series",
-        "last_air_date": null,
-        "last_ep_num": 0,
-        "last_ep_date": "",
-        "next_ep_date": "2026-12-19",
-        "is_variety": false,
-        "kind": "cn",
-        "is_new": false
-      }
-    },
-    "tmdb:346132": {
-      "first_air_date": "2026-12-20",
-      "detail": {
-        "tmdb_id": 346132,
-        "name": "鸢尾花之光",
-        "release_date": "2026-12-20",
-        "cast": [
-          "Kongthap Yuttapichai",
-          "Tong Yilang"
-        ],
-        "summary": "",
+        "summary": "A woman who enters a wealthy chaebol family under a false identity and the daughter determined to destroy everything she has built become locked in a fierce battle of revenge.",
         "poster_path": "",
-        "platform_logo_path": "",
-        "source_url": "https://www.themoviedb.org/tv/346132?language=zh-CN",
-        "platform": "暂无数据",
-        "country": "中国大陆",
+        "platform_logo_path": "/nFmWwUAf2D3iAtizUcmkxufaM0q.png",
+        "source_url": "https://www.themoviedb.org/tv/345035?language=zh-CN",
+        "platform": "KBS2",
+        "country": "韩国",
         "origin_country_codes": [
-          "CN"
+          "KR"
         ],
-        "original_language": "zh",
+        "original_language": "ko",
         "total_episodes": 1,
         "status": "Returning Series",
         "last_air_date": null,
         "last_ep_num": 0,
         "last_ep_date": "",
-        "next_ep_date": "2026-12-20",
+        "next_ep_date": "2027-01-18",
         "is_variety": false,
-        "kind": "cn",
+        "kind": "kr",
         "is_new": true
       }
     },
@@ -520,7 +427,7 @@
         "next_ep_date": "2026-12-21",
         "is_variety": false,
         "kind": "cn",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:294484": {
@@ -559,7 +466,7 @@
         "next_ep_date": "2026-12-24",
         "is_variety": false,
         "kind": "cn",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:337989": {
@@ -620,5 +527,5 @@
     }
   },
   "tracking": {},
-  "premiere_check_date": "2026-12-18"
+  "premiere_check_date": "2026-12-19"
 }
