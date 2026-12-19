@@ -171,7 +171,6 @@ def main():
     disc = config.get("discovery", {})
     window_days = int(disc.get("window_days", 30))
 
-    # 统一使用北京时间
     now_bj = datetime.now(ZoneInfo("Asia/Shanghai"))
     today = now_bj.date()
     today_str = today.isoformat()
@@ -362,7 +361,7 @@ def main():
         except Exception:
             continue
 
-    # 5. 定档池只保留“明天及以后”的剧；今天开播的交给今日开播通知
+    # 5. 定档池只保留“明天及以后”的剧
     final_entries = {
         k: v for k, v in current_entries.items()
         if v["first_air_date"] > today_str
@@ -391,7 +390,7 @@ def main():
                 except Exception:
                     pass
 
-    # 7. 保存干净状态 + 推送
+    # 7. 保存干净状态
     generate_ics(final_entries, old_notified)
     save_state({
         "_initialized": True,
@@ -400,17 +399,18 @@ def main():
         "premiere_check_date": today_str if should_check_premiere else premiere_check_date
     })
 
-    if final_entries:
-        send_notification([v["detail"] for k, v in final_entries.items()])
-
-    if finished_entries:
-        send_finish_notification(finished_entries)
-
+    # 8. 推送顺序：今日开播 -> 国产剧/韩剧定档 -> 完结提醒
     if should_check_premiere and today_premiere_entries:
         send_today_airing_notification(today_premiere_entries)
         print(f"[notify] 触发今日开播合并推送（{len(today_premiere_entries)} 部）")
     elif should_check_premiere:
         print("[today] 今日首次核查：无待播剧今日开播")
+
+    if final_entries:
+        send_notification([v["detail"] for k, v in final_entries.items()])
+
+    if finished_entries:
+        send_finish_notification(finished_entries)
 
 
 if __name__ == "__main__":
