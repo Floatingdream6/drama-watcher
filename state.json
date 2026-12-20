@@ -430,7 +430,7 @@
         "next_ep_date": "2026-12-21",
         "is_variety": false,
         "kind": "cn",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:329492": {
@@ -529,41 +529,6 @@
         "is_variety": false,
         "kind": "cn",
         "is_new": false
-      }
-    },
-    "tmdb:294442": {
-      "first_air_date": "2027-01-01",
-      "detail": {
-        "tmdb_id": 294442,
-        "name": "芳名三九",
-        "release_date": "2027-01-01",
-        "cast": [
-          "宋佳",
-          "高伟光",
-          "任彬",
-          "张瑶",
-          "范帅琦",
-          "吕星辰"
-        ],
-        "summary": "　　陈三九出身贫寒、性情刚烈，为改变命运，二十岁时从贫瘠的塬头村出走，扒火车南下结果被梁志成抓捕。后与商贩高大林结婚，两人共同经营鞭炮作坊，一场爆炸事故让她成了寡妇。但她不认命，带着婆婆改嫁周家辉，对他的两个儿子视同己出。周家辉酗酒病故，走投无路的陈三九重操旧业做花炮，很快成为当地的“花炮西施”，却也得罪了对她惦记的黄自力。后来她只身前往广州，通过倒卖服装小赚一笔，回乡开服装店，却又屡遭生活打击。改革开放后她重办花炮厂，在梁志成等人的帮助下一次次击破黄自力的商业阴谋，最终建立涵盖制造、物流、酒店的商贸集团，陈三九在时代沉浮中蜕变为有温度的女企业家。在共同经历了风风雨雨后，她与梁志成终于走在一起。",
-        "poster_path": "/23j7rSOcdecWHFBVbNlYvuaVjZ9.jpg",
-        "platform_logo_path": "/6Lfll43wYG2eyereOBjpYFRSGs4.png",
-        "source_url": "https://www.themoviedb.org/tv/294442?language=zh-CN",
-        "platform": "腾讯视频",
-        "country": "中国大陆",
-        "origin_country_codes": [
-          "CN"
-        ],
-        "original_language": "zh",
-        "total_episodes": 1,
-        "status": "In Production",
-        "last_air_date": null,
-        "last_ep_num": 0,
-        "last_ep_date": "",
-        "next_ep_date": "2027-01-01",
-        "is_variety": false,
-        "kind": "cn",
-        "is_new": true
       }
     },
     "tmdb:345905": {
