@@ -9,7 +9,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT1H
 X-PUBLISHED-TTL:PT1H
 BEGIN:VEVENT
 UID:tmdb:341097-20261225@drama-watcher
-DTSTAMP:20261220T075735Z
+DTSTAMP:20261220T173908Z
 DTSTART;TZID=Asia/Shanghai:20261225T200000
 DTEND;TZID=Asia/Shanghai:20261225T220000
 SUMMARY:[韩剧] 你读给我听的谎言 首播
@@ -29,7 +29,7 @@ DESCRIPTION:📺 平台：StellaJean\n📚 集数：全 1 集\n🎭 演员
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:302986-20261225@drama-watcher
-DTSTAMP:20261220T075735Z
+DTSTAMP:20261220T173908Z
 DTSTART;TZID=Asia/Shanghai:20261225T200000
 DTEND;TZID=Asia/Shanghai:20261225T220000
 SUMMARY:[韩剧] 重返你的球场 首播
@@ -43,7 +43,7 @@ DESCRIPTION:📺 平台：MBC\n📚 集数：全 10 集\n🎭 演员：韩
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:322407-20261230@drama-watcher
-DTSTAMP:20261220T075735Z
+DTSTAMP:20261220T173908Z
 DTSTART;TZID=Asia/Shanghai:20261230T200000
 DTEND;TZID=Asia/Shanghai:20261230T220000
 SUMMARY:[韩剧] 朴汉浩的助理 首播
@@ -58,7 +58,7 @@ DESCRIPTION:📺 平台：wavve\n📚 集数：全 10 集\n🎭 演员：
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:338603-20261231@drama-watcher
-DTSTAMP:20261220T075735Z
+DTSTAMP:20261220T173908Z
 DTSTART;TZID=Asia/Shanghai:20261231T200000
 DTEND;TZID=Asia/Shanghai:20261231T220000
 SUMMARY:[韩剧] Muhan Company: HAWASOO Never Die 首播
@@ -69,7 +69,7 @@ DESCRIPTION:📺 平台：wavve\n📚 集数：全 1 集\n🎭 演员：Pa
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:326902-20270104@drama-watcher
-DTSTAMP:20261220T075735Z
+DTSTAMP:20261220T173908Z
 DTSTART;TZID=Asia/Shanghai:20270104T200000
 DTEND;TZID=Asia/Shanghai:20270104T220000
 SUMMARY:[韩剧] 乡村恋曲 首播
@@ -85,20 +85,20 @@ DESCRIPTION:📺 平台：TV Chosun\n📚 集数：全 12 集\n🎭 演员
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:314941-20270104@drama-watcher
-DTSTAMP:20261220T075735Z
+DTSTAMP:20261220T173908Z
 DTSTART;TZID=Asia/Shanghai:20270104T200000
 DTEND;TZID=Asia/Shanghai:20270104T220000
 SUMMARY:[韩剧] R.P.M.特务重启 首播
 DESCRIPTION:📺 平台：tvN\n📚 集数：全 12 集\n🎭 演员：车
- 胜元\, 金度勋\, 全昭映\, 白利温\, 조아\n\n📝 简介：\n
- 本剧是一部讲述X世代退休特工和Z世代超级王牌联手追
- 捕一名潜伏在犯罪组织幕后超过25年的内线的欢喜冤家
- 剧。\n\n🔗 详情链接：https://www.themoviedb.org/tv/314941?langua
- ge=zh-CN
+ 胜元\, 金度勋\, 任哲秀\, 全昭映\, 吉海妍\, 徐正妍\, 申
+ 恩贞\, 朴正表\n\n📝 简介：\n本剧是一部讲述X世代退休
+ 特工和Z世代超级王牌联手追捕一名潜伏在犯罪组织幕后
+ 超过25年的内线的欢喜冤家剧。\n\n🔗 详情链接：https://
+ www.themoviedb.org/tv/314941?language=zh-CN
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:248334-20270106@drama-watcher
-DTSTAMP:20261220T075735Z
+DTSTAMP:20261220T173908Z
 DTSTART;TZID=Asia/Shanghai:20270106T200000
 DTEND;TZID=Asia/Shanghai:20270106T220000
 SUMMARY:[韩剧] 魅惑 首播
@@ -111,7 +111,7 @@ DESCRIPTION:📺 平台：Disney+\n📚 集数：全 9 集\n🎭 演员：
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:343156-20270113@drama-watcher
-DTSTAMP:20261220T075735Z
+DTSTAMP:20261220T173908Z
 DTSTART;TZID=Asia/Shanghai:20270113T200000
 DTEND;TZID=Asia/Shanghai:20270113T220000
 SUMMARY:[韩剧] Shinbi House 首播
@@ -123,7 +123,7 @@ DESCRIPTION:📺 平台：暂无数据\n📚 集数：全 1 集\n🎭 演
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:293611-20270115@drama-watcher
-DTSTAMP:20261220T075735Z
+DTSTAMP:20261220T173908Z
 DTSTART;TZID=Asia/Shanghai:20270115T200000
 DTEND;TZID=Asia/Shanghai:20270115T220000
 SUMMARY:[韩剧] 觉醒 首播
@@ -140,7 +140,7 @@ DESCRIPTION:📺 平台：SBS\n📚 集数：全 12 集\n🎭 演员：李
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:303655-20270116@drama-watcher
-DTSTAMP:20261220T075735Z
+DTSTAMP:20261220T173908Z
 DTSTART;TZID=Asia/Shanghai:20270116T200000
 DTEND;TZID=Asia/Shanghai:20270116T220000
 SUMMARY:[韩剧] 在议员的保佑之下 首播
@@ -155,7 +155,7 @@ DESCRIPTION:📺 平台：tvN\n📚 集数：全 1 集\n🎭 演员：金
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:345035-20270118@drama-watcher
-DTSTAMP:20261220T075735Z
+DTSTAMP:20261220T173908Z
 DTSTART;TZID=Asia/Shanghai:20270118T200000
 DTEND;TZID=Asia/Shanghai:20270118T220000
 SUMMARY:[韩剧] The Uninvited 首播
@@ -167,32 +167,22 @@ DESCRIPTION:📺 平台：KBS2\n📚 集数：全 1 集\n🎭 演员：Oh
  ps://www.themoviedb.org/tv/345035?language=zh-CN
 END:VEVENT
 BEGIN:VEVENT
-UID:tmdb:346235-20261221@drama-watcher
-DTSTAMP:20261220T075735Z
-DTSTART;TZID=Asia/Shanghai:20261221T200000
-DTEND;TZID=Asia/Shanghai:20261221T220000
-SUMMARY:[国产剧] 晋公的君团 首播
+UID:tmdb:346333-20261222@drama-watcher
+DTSTAMP:20261220T173908Z
+DTSTART;TZID=Asia/Shanghai:20261222T200000
+DTEND;TZID=Asia/Shanghai:20261222T220000
+SUMMARY:[国产剧] 金潮 首播
 DESCRIPTION:📺 平台：腾讯视频\n📚 集数：全 1 集\n🎭 演
- 员：刘俊孝\, 沈帆\, 王一钧\, 程涛\, 蒋潇林\n\n📝 简介
- ：\n春秋乱世，晋公子重耳遭构陷流亡，狐偃、赵衰、
- 魏犨、颠颉组建君团生死相随。辗转列国间，君团历经
- 十九年生死权谋，最终借兵归晋，诛暴君助重耳归晋称
- 王，成就一代霸业！\n\n🔗 详情链接：https://www.themoviedb
- .org/tv/346235?language=zh-CN
-END:VEVENT
-BEGIN:VEVENT
-UID:tmdb:329492-20261221@drama-watcher
-DTSTAMP:20261220T075735Z
-DTSTART;TZID=Asia/Shanghai:20261221T200000
-DTEND;TZID=Asia/Shanghai:20261221T220000
-SUMMARY:[国产剧] Gravity of Her 首播
-DESCRIPTION:📺 平台：芒果TV\n📚 集数：全 1 集\n🎭 演员
- ：Qi Yandi\, Fan Zhixin\n\n📝 简介：\n\n\n🔗 详情链接：https
- ://www.themoviedb.org/tv/329492?language=zh-CN
+ 员：高铭辰\, 刘容榕\n\n📝 简介：\n华尔街金融精英林
+ 威廉失忆后，沦为死对头女董事长沈星遥的保镖。他忘
+ 了全世界，却只记得护她周全，助她屡破商战危机，二
+ 人情愫渐生。直至真相揭晓，他竟是毁掉她一切的元凶
+ ，最终为爱救赎，从资本猎手蜕变为守护者。\n\n🔗 详
+ 情链接：https://www.themoviedb.org/tv/346333?language=zh-CN
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:294484-20261224@drama-watcher
-DTSTAMP:20261220T075735Z
+DTSTAMP:20261220T173908Z
 DTSTART;TZID=Asia/Shanghai:20261224T200000
 DTEND;TZID=Asia/Shanghai:20261224T220000
 SUMMARY:[国产剧] Us in Wonderland 首播
@@ -206,7 +196,7 @@ DESCRIPTION:📺 平台：腾讯视频\n📚 集数：全 1 集\n🎭 演
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:337989-20261227@drama-watcher
-DTSTAMP:20261220T075735Z
+DTSTAMP:20261220T173908Z
 DTSTART;TZID=Asia/Shanghai:20261227T200000
 DTEND;TZID=Asia/Shanghai:20261227T220000
 SUMMARY:[国产剧] 万相之王 首播
@@ -222,8 +212,22 @@ DESCRIPTION:📺 平台：爱奇艺\n📚 集数：全 2 集\n🎭 演员
  /www.themoviedb.org/tv/337989?language=zh-CN
 END:VEVENT
 BEGIN:VEVENT
+UID:tmdb:286160-20261228@drama-watcher
+DTSTAMP:20261220T173908Z
+DTSTART;TZID=Asia/Shanghai:20261228T200000
+DTEND;TZID=Asia/Shanghai:20261228T220000
+SUMMARY:[国产剧] Whispers of Time 首播
+DESCRIPTION:📺 平台：芒果TV\n📚 集数：全 1 集\n🎭 演员
+ ：Huang Xuan\, Liu Haocun\, Lin Xiaojie\, Yang Lixin\, Wang Ou\, Luo Hai
+ qiong\n\n📝 简介：\nIn 1978 China\, a boy struck by a rusted sickle\
+ , leaving him mentally impaired\, grows up to share a decades-long journe
+ y with a compassionate woman\, defying hardships and inspiring others to 
+ rediscover life’s meaning.\n\n🔗 详情链接：https://www.themovied
+ b.org/tv/286160?language=zh-CN
+END:VEVENT
+BEGIN:VEVENT
 UID:tmdb:345905-20270109@drama-watcher
-DTSTAMP:20261220T075735Z
+DTSTAMP:20261220T173908Z
 DTSTART;TZID=Asia/Shanghai:20270109T200000
 DTEND;TZID=Asia/Shanghai:20270109T220000
 SUMMARY:[国产剧] 演讲与口才 S3-B寒假班 首播
@@ -233,12 +237,21 @@ DESCRIPTION:📺 平台：暂无数据\n📚 集数：全 54 集\n🎭 演
  age=zh-CN
 END:VEVENT
 BEGIN:VEVENT
-UID:tmdb:294442-20270101@drama-watcher
-DTSTAMP:20261220T075735Z
+UID:tmdb:346235-20261221@drama-watcher
+DTSTAMP:20261220T173908Z
 SEQUENCE:2
 STATUS:CANCELLED
 DTSTART;TZID=Asia/Shanghai:19700101T200000
 DTEND;TZID=Asia/Shanghai:19700101T220000
-SUMMARY:[国产剧] 芳名三九 (已开播)
+SUMMARY:[国产剧] 晋公的君团 (已开播)
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb:329492-20261221@drama-watcher
+DTSTAMP:20261220T173908Z
+SEQUENCE:2
+STATUS:CANCELLED
+DTSTART;TZID=Asia/Shanghai:19700101T200000
+DTEND;TZID=Asia/Shanghai:19700101T220000
+SUMMARY:[国产剧] Gravity of Her (已开播)
 END:VEVENT
 END:VCALENDAR

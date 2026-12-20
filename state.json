@@ -196,9 +196,12 @@
         "cast": [
           "车胜元",
           "金度勋",
+          "任哲秀",
           "全昭映",
-          "白利温",
-          "조아"
+          "吉海妍",
+          "徐正妍",
+          "申恩贞",
+          "朴正表"
         ],
         "summary": "本剧是一部讲述X世代退休特工和Z世代超级王牌联手追捕一名潜伏在犯罪组织幕后超过25年的内线的欢喜冤家剧。",
         "poster_path": "/35Z5juExxGCC3Bi2dPDOmyAGgsr.jpg",
@@ -399,23 +402,20 @@
         "is_new": false
       }
     },
-    "tmdb:346235": {
-      "first_air_date": "2026-12-21",
+    "tmdb:346333": {
+      "first_air_date": "2026-12-22",
       "detail": {
-        "tmdb_id": 346235,
-        "name": "晋公的君团",
-        "release_date": "2026-12-21",
+        "tmdb_id": 346333,
+        "name": "金潮",
+        "release_date": "2026-12-22",
         "cast": [
-          "刘俊孝",
-          "沈帆",
-          "王一钧",
-          "程涛",
-          "蒋潇林"
+          "高铭辰",
+          "刘容榕"
         ],
-        "summary": "春秋乱世，晋公子重耳遭构陷流亡，狐偃、赵衰、魏犨、颠颉组建君团生死相随。辗转列国间，君团历经十九年生死权谋，最终借兵归晋，诛暴君助重耳归晋称王，成就一代霸业！",
-        "poster_path": "/8naC2TqI9xvZXz5hviXCYx4BmGN.jpg",
+        "summary": "华尔街金融精英林威廉失忆后，沦为死对头女董事长沈星遥的保镖。他忘了全世界，却只记得护她周全，助她屡破商战危机，二人情愫渐生。直至真相揭晓，他竟是毁掉她一切的元凶，最终为爱救赎，从资本猎手蜕变为守护者。",
+        "poster_path": "/eGJVrpmveBflR1L1DITxbkl7hak.jpg",
         "platform_logo_path": "/6Lfll43wYG2eyereOBjpYFRSGs4.png",
-        "source_url": "https://www.themoviedb.org/tv/346235?language=zh-CN",
+        "source_url": "https://www.themoviedb.org/tv/346333?language=zh-CN",
         "platform": "腾讯视频",
         "country": "中国大陆",
         "origin_country_codes": [
@@ -427,41 +427,10 @@
         "last_air_date": null,
         "last_ep_num": 0,
         "last_ep_date": "",
-        "next_ep_date": "2026-12-21",
+        "next_ep_date": "2026-12-22",
         "is_variety": false,
         "kind": "cn",
-        "is_new": false
-      }
-    },
-    "tmdb:329492": {
-      "first_air_date": "2026-12-21",
-      "detail": {
-        "tmdb_id": 329492,
-        "name": "Gravity of Her",
-        "release_date": "2026-12-21",
-        "cast": [
-          "Qi Yandi",
-          "Fan Zhixin"
-        ],
-        "summary": "",
-        "poster_path": "/ngDv2krwE2ud5buuTb7voZU5qN9.jpg",
-        "platform_logo_path": "/iE3rtBcUfWGiJosaZv2TroBxEZz.png",
-        "source_url": "https://www.themoviedb.org/tv/329492?language=zh-CN",
-        "platform": "芒果TV",
-        "country": "中国大陆",
-        "origin_country_codes": [
-          "CN"
-        ],
-        "original_language": "zh",
-        "total_episodes": 1,
-        "status": "Returning Series",
-        "last_air_date": null,
-        "last_ep_num": 0,
-        "last_ep_date": "",
-        "next_ep_date": "2026-12-21",
-        "is_variety": false,
-        "kind": "cn",
-        "is_new": false
+        "is_new": true
       }
     },
     "tmdb:294484": {
@@ -531,6 +500,41 @@
         "is_new": false
       }
     },
+    "tmdb:286160": {
+      "first_air_date": "2026-12-28",
+      "detail": {
+        "tmdb_id": 286160,
+        "name": "Whispers of Time",
+        "release_date": "2026-12-28",
+        "cast": [
+          "Huang Xuan",
+          "Liu Haocun",
+          "Lin Xiaojie",
+          "Yang Lixin",
+          "Wang Ou",
+          "Luo Haiqiong"
+        ],
+        "summary": "In 1978 China, a boy struck by a rusted sickle, leaving him mentally impaired, grows up to share a decades-long journey with a compassionate woman, defying hardships and inspiring others to rediscover life’s meaning.",
+        "poster_path": "/sMYSDPQ4WAnXBA0lGMAGFGmwLQ.jpg",
+        "platform_logo_path": "/iE3rtBcUfWGiJosaZv2TroBxEZz.png",
+        "source_url": "https://www.themoviedb.org/tv/286160?language=zh-CN",
+        "platform": "芒果TV",
+        "country": "中国大陆",
+        "origin_country_codes": [
+          "CN"
+        ],
+        "original_language": "zh",
+        "total_episodes": 1,
+        "status": "In Production",
+        "last_air_date": null,
+        "last_ep_num": 0,
+        "last_ep_date": "",
+        "next_ep_date": "",
+        "is_variety": false,
+        "kind": "cn",
+        "is_new": true
+      }
+    },
     "tmdb:345905": {
       "first_air_date": "2027-01-09",
       "detail": {
@@ -561,5 +565,5 @@
     }
   },
   "tracking": {},
-  "premiere_check_date": "2026-12-20"
+  "premiere_check_date": "2026-12-21"
 }
