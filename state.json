@@ -430,6 +430,44 @@
         "next_ep_date": "2026-12-22",
         "is_variety": false,
         "kind": "cn",
+        "is_new": false
+      }
+    },
+    "tmdb:297430": {
+      "first_air_date": "2026-12-24",
+      "detail": {
+        "tmdb_id": 297430,
+        "name": "紫色大丽花",
+        "release_date": "2026-12-24",
+        "cast": [
+          "贾静雯",
+          "陈靖可",
+          "赵志伟",
+          "刘家祎",
+          "姜嫄",
+          "胡嘉欣",
+          "屠芷莹",
+          "孙晶晶",
+          "杨博潇"
+        ],
+        "summary": "中年美丽富婆辛丽花，在婚姻破裂与家庭阴谋中，与背负秘密的年下捞男邱越陷入情感与利益的纠葛，历经欺骗、背叛与重建，最终互相救赎，收获一场爱情美梦。",
+        "poster_path": "/bOzjWa3iM2F5qygFnu0Zad92Lub.jpg",
+        "platform_logo_path": "/w2TeR3fvPZ9a617tNIF1oOfyPtk.png",
+        "source_url": "https://www.themoviedb.org/tv/297430?language=zh-CN",
+        "platform": "优酷",
+        "country": "中国大陆",
+        "origin_country_codes": [
+          "CN"
+        ],
+        "original_language": "zh",
+        "total_episodes": 1,
+        "status": "Returning Series",
+        "last_air_date": null,
+        "last_ep_num": 0,
+        "last_ep_date": "",
+        "next_ep_date": "2026-12-24",
+        "is_variety": false,
+        "kind": "cn",
         "is_new": true
       }
     },
@@ -480,7 +518,7 @@
         "release_date": "2026-12-27",
         "cast": [],
         "summary": "神州大陆大夏国五大府之一的洛岚府，因两位府主离奇失踪走向衰落。少府主李洛虽然天赋超绝，生来便有三个相宫，却因天生空相性，修行举步维艰。而他从小定下婚约的姜青娥身具九品光明相，天资卓绝。意识到彼此的差距，李洛本想解约退婚，却遭到姜青娥拒绝。十七岁生日当天，李洛取走父母留下的秘宝，获得水光相，代价是一夜白头透支寿命，若想延寿，需在五年内达到封侯境……",
-        "poster_path": "/eXT3fR21ydr8gcY4Sbdw2dzdKAW.jpg",
+        "poster_path": "/4H7El1JjoEaLY3YfmZI2BLcd3eW.jpg",
         "platform_logo_path": "/fNxBFqWr7eWEgNeBDvvCxsSItXx.png",
         "source_url": "https://www.themoviedb.org/tv/337989?language=zh-CN",
         "platform": "爱奇艺",
@@ -525,14 +563,14 @@
         ],
         "original_language": "zh",
         "total_episodes": 1,
-        "status": "In Production",
+        "status": "Returning Series",
         "last_air_date": null,
         "last_ep_num": 0,
         "last_ep_date": "",
-        "next_ep_date": "",
+        "next_ep_date": "2026-12-28",
         "is_variety": false,
         "kind": "cn",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:345905": {
