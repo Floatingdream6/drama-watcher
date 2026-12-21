@@ -402,37 +402,6 @@
         "is_new": false
       }
     },
-    "tmdb:346333": {
-      "first_air_date": "2026-12-22",
-      "detail": {
-        "tmdb_id": 346333,
-        "name": "金潮",
-        "release_date": "2026-12-22",
-        "cast": [
-          "高铭辰",
-          "刘容榕"
-        ],
-        "summary": "华尔街金融精英林威廉失忆后，沦为死对头女董事长沈星遥的保镖。他忘了全世界，却只记得护她周全，助她屡破商战危机，二人情愫渐生。直至真相揭晓，他竟是毁掉她一切的元凶，最终为爱救赎，从资本猎手蜕变为守护者。",
-        "poster_path": "/eGJVrpmveBflR1L1DITxbkl7hak.jpg",
-        "platform_logo_path": "/6Lfll43wYG2eyereOBjpYFRSGs4.png",
-        "source_url": "https://www.themoviedb.org/tv/346333?language=zh-CN",
-        "platform": "腾讯视频",
-        "country": "中国大陆",
-        "origin_country_codes": [
-          "CN"
-        ],
-        "original_language": "zh",
-        "total_episodes": 1,
-        "status": "Returning Series",
-        "last_air_date": null,
-        "last_ep_num": 0,
-        "last_ep_date": "",
-        "next_ep_date": "2026-12-22",
-        "is_variety": false,
-        "kind": "cn",
-        "is_new": false
-      }
-    },
     "tmdb:297430": {
       "first_air_date": "2026-12-24",
       "detail": {
@@ -468,7 +437,7 @@
         "next_ep_date": "2026-12-24",
         "is_variety": false,
         "kind": "cn",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:294484": {
@@ -508,6 +477,67 @@
         "is_variety": false,
         "kind": "cn",
         "is_new": false
+      }
+    },
+    "tmdb:346450": {
+      "first_air_date": "2026-12-25",
+      "detail": {
+        "tmdb_id": 346450,
+        "name": "巴啦啦小魔仙全新续作",
+        "release_date": "2026-12-25",
+        "cast": [],
+        "summary": "2026年12月25日首支PV即将发布  凌美琪、凌美雪、严莉莉将回归",
+        "poster_path": "/cbI12tKFUhsz0besiV89RZ24ERZ.jpg",
+        "platform_logo_path": "",
+        "source_url": "https://www.themoviedb.org/tv/346450?language=zh-CN",
+        "platform": "暂无数据",
+        "country": "中国大陆",
+        "origin_country_codes": [
+          "CN"
+        ],
+        "original_language": "zh",
+        "total_episodes": 1,
+        "status": "Planned",
+        "last_air_date": null,
+        "last_ep_num": 0,
+        "last_ep_date": "",
+        "next_ep_date": "2026-12-25",
+        "is_variety": false,
+        "kind": "cn",
+        "is_new": true
+      }
+    },
+    "tmdb:333482": {
+      "first_air_date": "2026-12-25",
+      "detail": {
+        "tmdb_id": 333482,
+        "name": "恋战",
+        "release_date": "2026-12-25",
+        "cast": [
+          "戴奥淇",
+          "余烨辰",
+          "张腾",
+          "章言辰"
+        ],
+        "summary": "激情不断！情场如商场。台前较量，台后肉欲纠缠，热情似火，剪不断理还乱！",
+        "poster_path": "/5x9XjwXRQsbW1LlSER3mcjlNrQv.jpg",
+        "platform_logo_path": "",
+        "source_url": "https://www.themoviedb.org/tv/333482?language=zh-CN",
+        "platform": "暂无数据",
+        "country": "中国大陆",
+        "origin_country_codes": [
+          "CN"
+        ],
+        "original_language": "zh",
+        "total_episodes": 12,
+        "status": "Returning Series",
+        "last_air_date": null,
+        "last_ep_num": 0,
+        "last_ep_date": "",
+        "next_ep_date": "2026-12-25",
+        "is_variety": false,
+        "kind": "cn",
+        "is_new": true
       }
     },
     "tmdb:337989": {
@@ -603,5 +633,5 @@
     }
   },
   "tracking": {},
-  "premiere_check_date": "2026-12-21"
+  "premiere_check_date": "2026-12-22"
 }
