@@ -270,9 +270,9 @@
         ],
         "summary": "一对男女因一段奇特的命运联系在一起——他们之间的身体接触会让他们离死亡更近一步——他们试图将这段持续了500年的苦涩而不幸的缘分转化为爱情。",
         "poster_path": "",
-        "platform_logo_path": "/13a2E9fbpRtQrQgfb9UCNWZcM2O.png",
+        "platform_logo_path": "/dxkyUIWLx35BEp6TElOWs8WAPeU.png",
         "source_url": "https://www.themoviedb.org/tv/344271?language=zh-CN",
-        "platform": "wavve",
+        "platform": "Channel A",
         "country": "韩国",
         "origin_country_codes": [
           "KR"
@@ -283,10 +283,10 @@
         "last_air_date": null,
         "last_ep_num": 0,
         "last_ep_date": "",
-        "next_ep_date": "",
+        "next_ep_date": "2027-01-07",
         "is_variety": false,
         "kind": "kr",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:343156": {
@@ -431,37 +431,6 @@
         "is_variety": false,
         "kind": "kr",
         "is_new": false
-      }
-    },
-    "tmdb:346470": {
-      "first_air_date": "2026-12-23",
-      "detail": {
-        "tmdb_id": 346470,
-        "name": "八尾",
-        "release_date": "2026-12-23",
-        "cast": [
-          "李歌洋",
-          "陈芳彤"
-        ],
-        "summary": "八尾灵猫，一尾抵一命，得战神琉华相救，约定相伴。琉华战邪魔陨落，八尾误以为被弃，由爱生恨，集其仙髓欲报复。八千年后寻到转世庄南衣，收徒相依。邪魔再临，二人卷入劫难。",
-        "poster_path": "/eOBlZE2eTcpTVzEViNVbID7RVyU.jpg",
-        "platform_logo_path": "/iE3rtBcUfWGiJosaZv2TroBxEZz.png",
-        "source_url": "https://www.themoviedb.org/tv/346470?language=zh-CN",
-        "platform": "芒果TV",
-        "country": "中国大陆",
-        "origin_country_codes": [
-          "CN"
-        ],
-        "original_language": "zh",
-        "total_episodes": 1,
-        "status": "Returning Series",
-        "last_air_date": null,
-        "last_ep_num": 0,
-        "last_ep_date": "",
-        "next_ep_date": "2026-12-23",
-        "is_variety": false,
-        "kind": "cn",
-        "is_new": true
       }
     },
     "tmdb:297430": {
@@ -615,7 +584,7 @@
           "Ma Daming"
         ],
         "summary": "Four teammates—Captain, Ji Li, Da Xiong, and Professor—join a live-action tournament. Through teamwork and determination, they win the championship and thwart a villainous organization’s scheme.",
-        "poster_path": "",
+        "poster_path": "/vVWsbgisqiAt7ORqqX6wICxdh10.jpg",
         "platform_logo_path": "/6Lfll43wYG2eyereOBjpYFRSGs4.png",
         "source_url": "https://www.themoviedb.org/tv/300256?language=zh-CN",
         "platform": "腾讯视频",
@@ -625,14 +594,14 @@
         ],
         "original_language": "zh",
         "total_episodes": 1,
-        "status": "In Production",
+        "status": "Returning Series",
         "last_air_date": null,
         "last_ep_num": 0,
         "last_ep_date": "",
-        "next_ep_date": "",
+        "next_ep_date": "2026-12-25",
         "is_variety": false,
         "kind": "cn",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:337989": {
@@ -728,5 +697,5 @@
     }
   },
   "tracking": {},
-  "premiere_check_date": "2026-12-22"
+  "premiere_check_date": "2026-12-23"
 }
