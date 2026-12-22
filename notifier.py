@@ -43,14 +43,8 @@ def logo_url(e: dict) -> str:
 
 
 def _single_entry_html(e: dict, show_platform: bool = True) -> str:
-    new_tag = (
-        " <span style='color:#e74c3c;font-size:13px;white-space:nowrap;'>🔥[今日新定档]</span>"
-        if e.get("is_new")
-        else ""
-    )
-
     block = "<div style='text-align:center;margin-bottom:10px;'>"
-    block += f"<h2 style='color:#111!important;margin:0;font-size:22px;'>🎬 《{e['name']}》{new_tag}</h2>"
+    block += f"<h2 style='color:#111!important;margin:0;font-size:22px;'>🎬 《{e['name']}》</h2>"
     block += "</div>"
 
     p_url = poster_url(e)
@@ -136,68 +130,77 @@ def _post_showdoc(push_url: str, title: str, inner_content: str):
         print(f"[notify error] 推送失败: {e}", file=sys.stderr)
 
 
+def _send_cn_entries(push_url: str, entries: list, group_title: str):
+    if not entries:
+        return
+
+    now_bj = datetime.now(ZoneInfo("Asia/Shanghai"))
+    date_str = now_bj.strftime("%Y年%m月%d日")
+    title = f"{group_title}（{len(entries)}部）"
+
+    platform_groups = {}
+    for e in entries:
+        platform_groups.setdefault(e.get("platform", "暂无数据"), []).append(e)
+
+    p_keys = list(platform_groups.keys())
+    p_keys.sort(key=lambda x: (x == "暂无数据", x))
+
+    sections = []
+    for p_name in p_keys:
+        p_entries = platform_groups[p_name]
+        p_entries.sort(key=lambda x: x.get("release_date", ""))
+        header = _platform_header(p_name, p_entries)
+        cards = INNER_SEP.join(_single_entry_html(e, show_platform=False) for e in p_entries)
+        sections.append(header + cards)
+
+    body = BIG_SEP.join(sections)
+    content = (
+        f"<div style='text-align:center;margin-bottom:20px;'>"
+        f"<h2 style='color:#111!important;'>📅 {date_str}</h2></div>"
+        + body
+    )
+    _post_showdoc(push_url, title, content)
+
+
+def _send_kr_entries(push_url: str, entries: list, group_title: str):
+    if not entries:
+        return
+
+    now_bj = datetime.now(ZoneInfo("Asia/Shanghai"))
+    date_str = now_bj.strftime("%Y年%m月%d日")
+    title = f"{group_title}（{len(entries)}部）"
+
+    entries.sort(key=lambda x: x.get("release_date", ""))
+    cards = INNER_SEP.join(_single_entry_html(e, show_platform=True) for e in entries)
+    content = (
+        f"<div style='text-align:center;margin-bottom:20px;'>"
+        f"<h2 style='color:#111!important;'>📅 {date_str}</h2></div>"
+        + cards
+    )
+    _post_showdoc(push_url, title, content)
+
+
 def send_notification(entries: list):
     push_url = os.environ.get("SHOWDOC_PUSH_URL", "").strip()
     if not push_url or not entries:
         return
 
-    now_bj = datetime.now(ZoneInfo("Asia/Shanghai"))
-    date_str = now_bj.strftime("%Y年%m月%d日")
-
     kr_entries = [e for e in entries if e.get("kind") == "kr"]
     cn_entries = [e for e in entries if e.get("kind") != "kr"]
 
-    # 国产剧定档：按平台分区，一条通知
-    if cn_entries:
-        total_count = len(cn_entries)
-        new_count = sum(1 for e in cn_entries if e.get("is_new"))
-        title = (
-            f"国产剧定档（待播{total_count}部，新定档{new_count}部）"
-            if new_count > 0
-            else f"国产剧定档（待播{total_count}部）"
-        )
+    cn_new = [e for e in cn_entries if e.get("is_new")]
+    cn_waiting = [e for e in cn_entries if not e.get("is_new")]
 
-        platform_groups = {}
-        for e in cn_entries:
-            platform_groups.setdefault(e.get("platform", "暂无数据"), []).append(e)
+    kr_new = [e for e in kr_entries if e.get("is_new")]
+    kr_waiting = [e for e in kr_entries if not e.get("is_new")]
 
-        p_keys = list(platform_groups.keys())
-        p_keys.sort(key=lambda x: (x == "暂无数据", x))
+    # 国产剧：新定档、已定档待播 各自一条
+    _send_cn_entries(push_url, cn_new, "国产剧新定档")
+    _send_cn_entries(push_url, cn_waiting, "国产剧待播")
 
-        sections = []
-        for p_name in p_keys:
-            p_entries = platform_groups[p_name]
-            p_entries.sort(key=lambda x: (not x.get("is_new", False), x.get("release_date", "")))
-            header = _platform_header(p_name, p_entries)
-            cards = INNER_SEP.join(_single_entry_html(e, show_platform=False) for e in p_entries)
-            sections.append(header + cards)
-
-        body = BIG_SEP.join(sections)
-        content = (
-            f"<div style='text-align:center;margin-bottom:20px;'>"
-            f"<h2 style='color:#111!important;'>📅 {date_str}</h2></div>"
-            + body
-        )
-        _post_showdoc(push_url, title, content)
-
-    # 韩剧定档：不分区，每部卡片自带平台 Logo
-    if kr_entries:
-        total_count = len(kr_entries)
-        new_count = sum(1 for e in kr_entries if e.get("is_new"))
-        title = (
-            f"韩剧定档（待播{total_count}部，新定档{new_count}部）"
-            if new_count > 0
-            else f"韩剧定档（待播{total_count}部）"
-        )
-
-        kr_entries.sort(key=lambda x: (not x.get("is_new", False), x.get("release_date", "")))
-        cards = INNER_SEP.join(_single_entry_html(e, show_platform=True) for e in kr_entries)
-        content = (
-            f"<div style='text-align:center;margin-bottom:20px;'>"
-            f"<h2 style='color:#111!important;'>📅 {date_str}</h2></div>"
-            + cards
-        )
-        _post_showdoc(push_url, title, content)
+    # 韩剧：新定档、已定档待播 各自一条
+    _send_kr_entries(push_url, kr_new, "韩剧新定档")
+    _send_kr_entries(push_url, kr_waiting, "韩剧待播")
 
 
 def _single_finish_entry(e: dict) -> str:
