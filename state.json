@@ -258,6 +258,37 @@
         "is_new": false
       }
     },
+    "tmdb:344271": {
+      "first_air_date": "2027-01-07",
+      "detail": {
+        "tmdb_id": 344271,
+        "name": "터치 미 낫",
+        "release_date": "2027-01-07",
+        "cast": [
+          "安宰贤",
+          "徐河正"
+        ],
+        "summary": "一对男女因一段奇特的命运联系在一起——他们之间的身体接触会让他们离死亡更近一步——他们试图将这段持续了500年的苦涩而不幸的缘分转化为爱情。",
+        "poster_path": "",
+        "platform_logo_path": "/13a2E9fbpRtQrQgfb9UCNWZcM2O.png",
+        "source_url": "https://www.themoviedb.org/tv/344271?language=zh-CN",
+        "platform": "wavve",
+        "country": "韩国",
+        "origin_country_codes": [
+          "KR"
+        ],
+        "original_language": "ko",
+        "total_episodes": 1,
+        "status": "In Production",
+        "last_air_date": null,
+        "last_ep_num": 0,
+        "last_ep_date": "",
+        "next_ep_date": "",
+        "is_variety": false,
+        "kind": "kr",
+        "is_new": true
+      }
+    },
     "tmdb:343156": {
       "first_air_date": "2027-01-13",
       "detail": {
@@ -402,6 +433,37 @@
         "is_new": false
       }
     },
+    "tmdb:346470": {
+      "first_air_date": "2026-12-23",
+      "detail": {
+        "tmdb_id": 346470,
+        "name": "八尾",
+        "release_date": "2026-12-23",
+        "cast": [
+          "李歌洋",
+          "陈芳彤"
+        ],
+        "summary": "八尾灵猫，一尾抵一命，得战神琉华相救，约定相伴。琉华战邪魔陨落，八尾误以为被弃，由爱生恨，集其仙髓欲报复。八千年后寻到转世庄南衣，收徒相依。邪魔再临，二人卷入劫难。",
+        "poster_path": "/eOBlZE2eTcpTVzEViNVbID7RVyU.jpg",
+        "platform_logo_path": "/iE3rtBcUfWGiJosaZv2TroBxEZz.png",
+        "source_url": "https://www.themoviedb.org/tv/346470?language=zh-CN",
+        "platform": "芒果TV",
+        "country": "中国大陆",
+        "origin_country_codes": [
+          "CN"
+        ],
+        "original_language": "zh",
+        "total_episodes": 1,
+        "status": "Returning Series",
+        "last_air_date": null,
+        "last_ep_num": 0,
+        "last_ep_date": "",
+        "next_ep_date": "2026-12-23",
+        "is_variety": false,
+        "kind": "cn",
+        "is_new": true
+      }
+    },
     "tmdb:297430": {
       "first_air_date": "2026-12-24",
       "detail": {
@@ -497,14 +559,14 @@
         ],
         "original_language": "zh",
         "total_episodes": 1,
-        "status": "Planned",
+        "status": "Returning Series",
         "last_air_date": null,
         "last_ep_num": 0,
         "last_ep_date": "",
         "next_ep_date": "2026-12-25",
         "is_variety": false,
         "kind": "cn",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:333482": {
@@ -535,6 +597,39 @@
         "last_ep_num": 0,
         "last_ep_date": "",
         "next_ep_date": "2026-12-25",
+        "is_variety": false,
+        "kind": "cn",
+        "is_new": false
+      }
+    },
+    "tmdb:300256": {
+      "first_air_date": "2026-12-25",
+      "detail": {
+        "tmdb_id": 300256,
+        "name": "He Ping Jing Ying: Jia You Te Zhong Bing",
+        "release_date": "2026-12-25",
+        "cast": [
+          "Huang Junjie",
+          "Jenny Zeng",
+          "Erfan Aziz",
+          "Ma Daming"
+        ],
+        "summary": "Four teammates—Captain, Ji Li, Da Xiong, and Professor—join a live-action tournament. Through teamwork and determination, they win the championship and thwart a villainous organization’s scheme.",
+        "poster_path": "",
+        "platform_logo_path": "/6Lfll43wYG2eyereOBjpYFRSGs4.png",
+        "source_url": "https://www.themoviedb.org/tv/300256?language=zh-CN",
+        "platform": "腾讯视频",
+        "country": "中国大陆",
+        "origin_country_codes": [
+          "CN"
+        ],
+        "original_language": "zh",
+        "total_episodes": 1,
+        "status": "In Production",
+        "last_air_date": null,
+        "last_ep_num": 0,
+        "last_ep_date": "",
+        "next_ep_date": "",
         "is_variety": false,
         "kind": "cn",
         "is_new": true
