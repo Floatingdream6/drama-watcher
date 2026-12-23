@@ -9,7 +9,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT1H
 X-PUBLISHED-TTL:PT1H
 BEGIN:VEVENT
 UID:tmdb:341097-20261225@drama-watcher
-DTSTAMP:20261222T195134Z
+DTSTAMP:20261223T084212Z
 DTSTART;TZID=Asia/Shanghai:20261225T200000
 DTEND;TZID=Asia/Shanghai:20261225T220000
 SUMMARY:[韩剧] 你读给我听的谎言 首播
@@ -29,7 +29,7 @@ DESCRIPTION:📺 平台：StellaJean\n📚 集数：全 1 集\n🎭 演员
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:302986-20261225@drama-watcher
-DTSTAMP:20261222T195134Z
+DTSTAMP:20261223T084212Z
 DTSTART;TZID=Asia/Shanghai:20261225T200000
 DTEND;TZID=Asia/Shanghai:20261225T220000
 SUMMARY:[韩剧] 重返你的球场 首播
@@ -43,7 +43,7 @@ DESCRIPTION:📺 平台：MBC\n📚 集数：全 10 集\n🎭 演员：韩
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:322407-20261230@drama-watcher
-DTSTAMP:20261222T195134Z
+DTSTAMP:20261223T084212Z
 DTSTART;TZID=Asia/Shanghai:20261230T200000
 DTEND;TZID=Asia/Shanghai:20261230T220000
 SUMMARY:[韩剧] 朴汉浩的助理 首播
@@ -58,7 +58,7 @@ DESCRIPTION:📺 平台：wavve\n📚 集数：全 10 集\n🎭 演员：
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:338603-20261231@drama-watcher
-DTSTAMP:20261222T195134Z
+DTSTAMP:20261223T084212Z
 DTSTART;TZID=Asia/Shanghai:20261231T200000
 DTEND;TZID=Asia/Shanghai:20261231T220000
 SUMMARY:[韩剧] Muhan Company: HAWASOO Never Die 首播
@@ -69,7 +69,7 @@ DESCRIPTION:📺 平台：wavve\n📚 集数：全 1 集\n🎭 演员：Pa
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:326902-20270104@drama-watcher
-DTSTAMP:20261222T195134Z
+DTSTAMP:20261223T084212Z
 DTSTART;TZID=Asia/Shanghai:20270104T200000
 DTEND;TZID=Asia/Shanghai:20270104T220000
 SUMMARY:[韩剧] 乡村恋曲 首播
@@ -85,7 +85,7 @@ DESCRIPTION:📺 平台：TV Chosun\n📚 集数：全 12 集\n🎭 演员
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:314941-20270104@drama-watcher
-DTSTAMP:20261222T195134Z
+DTSTAMP:20261223T084212Z
 DTSTART;TZID=Asia/Shanghai:20270104T200000
 DTEND;TZID=Asia/Shanghai:20270104T220000
 SUMMARY:[韩剧] R.P.M.特务重启 首播
@@ -98,7 +98,7 @@ DESCRIPTION:📺 平台：tvN\n📚 集数：全 12 集\n🎭 演员：车
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:248334-20270106@drama-watcher
-DTSTAMP:20261222T195134Z
+DTSTAMP:20261223T084212Z
 DTSTART;TZID=Asia/Shanghai:20270106T200000
 DTEND;TZID=Asia/Shanghai:20270106T220000
 SUMMARY:[韩剧] 魅惑 首播
@@ -111,7 +111,7 @@ DESCRIPTION:📺 平台：Disney+\n📚 集数：全 9 集\n🎭 演员：
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:344271-20270107@drama-watcher
-DTSTAMP:20261222T195134Z
+DTSTAMP:20261223T084212Z
 DTSTART;TZID=Asia/Shanghai:20270107T200000
 DTEND;TZID=Asia/Shanghai:20270107T220000
 SUMMARY:[韩剧] 터치 미 낫 首播
@@ -124,7 +124,7 @@ DESCRIPTION:📺 平台：Channel A\n📚 集数：全 1 集\n🎭 演员
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:343156-20270113@drama-watcher
-DTSTAMP:20261222T195134Z
+DTSTAMP:20261223T084212Z
 DTSTART;TZID=Asia/Shanghai:20270113T200000
 DTEND;TZID=Asia/Shanghai:20270113T220000
 SUMMARY:[韩剧] Shinbi House 首播
@@ -135,8 +135,25 @@ DESCRIPTION:📺 平台：暂无数据\n📚 集数：全 1 集\n🎭 演
  接：https://www.themoviedb.org/tv/343156?language=zh-CN
 END:VEVENT
 BEGIN:VEVENT
+UID:tmdb:322377-20270114@drama-watcher
+DTSTAMP:20261223T084212Z
+DTSTART;TZID=Asia/Shanghai:20270114T200000
+DTEND;TZID=Asia/Shanghai:20270114T220000
+SUMMARY:[韩剧] 无法行走的腿 首播
+DESCRIPTION:📺 平台：Lezhin Snack\n📚 集数：全 1 集\n🎭 演
+ 员：徐理韩\, 李时安\, 孙成民\, 李相华\, 李清延\, 沈宇
+ 道\n\n📝 简介：\n前拳击手权秀英因腿伤和父亲留下的
+ 债务，与高利贷组织首领朴泰胜产生了交集。原本彼此
+ 戒备、互相憎恨的两人，在经历了种种事件后，逐渐对
+ 彼此产生了特殊的感情。然而，随着组织间的矛盾以及
+ 过往秘密的揭开，两人的关系陷入了危机。这是一部描
+ 绘两个男人在暴力、执念与背叛中逐渐领悟真爱的BL爱
+ 情剧。\n\n🔗 详情链接：https://www.themoviedb.org/tv/322377?lan
+ guage=zh-CN
+END:VEVENT
+BEGIN:VEVENT
 UID:tmdb:293611-20270115@drama-watcher
-DTSTAMP:20261222T195134Z
+DTSTAMP:20261223T084212Z
 DTSTART;TZID=Asia/Shanghai:20270115T200000
 DTEND;TZID=Asia/Shanghai:20270115T220000
 SUMMARY:[韩剧] 觉醒 首播
@@ -153,7 +170,7 @@ DESCRIPTION:📺 平台：SBS\n📚 集数：全 12 集\n🎭 演员：李
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:303655-20270116@drama-watcher
-DTSTAMP:20261222T195134Z
+DTSTAMP:20261223T084212Z
 DTSTART;TZID=Asia/Shanghai:20270116T200000
 DTEND;TZID=Asia/Shanghai:20270116T220000
 SUMMARY:[韩剧] 在议员的保佑之下 首播
@@ -168,7 +185,7 @@ DESCRIPTION:📺 平台：tvN\n📚 集数：全 1 集\n🎭 演员：金
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:345035-20270118@drama-watcher
-DTSTAMP:20261222T195134Z
+DTSTAMP:20261223T084212Z
 DTSTART;TZID=Asia/Shanghai:20270118T200000
 DTEND;TZID=Asia/Shanghai:20270118T220000
 SUMMARY:[韩剧] The Uninvited 首播
@@ -180,8 +197,35 @@ DESCRIPTION:📺 平台：KBS2\n📚 集数：全 1 集\n🎭 演员：Oh
  ps://www.themoviedb.org/tv/345035?language=zh-CN
 END:VEVENT
 BEGIN:VEVENT
+UID:tmdb:346567-20261224@drama-watcher
+DTSTAMP:20261223T084212Z
+DTSTART;TZID=Asia/Shanghai:20261224T200000
+DTEND;TZID=Asia/Shanghai:20261224T220000
+SUMMARY:[国产剧] 帝心难藏 首播
+DESCRIPTION:📺 平台：腾讯视频\n📚 集数：全 1 集\n🎭 演
+ 员：方逸伦\, 何蓝逗\n\n📝 简介：\n妖妃苏清清意外听
+ 见暴君萧祁的心声，却没想到自己的心声也被萧祁听见
+ ！一个表面乖巧、内心疯狂吐槽，一个表面冷酷、心里
+ 另有盘算。两人凭借双向读心斗后宫、破阴谋，携手改
+ 写注定的结局，玩转荒诞后宫。\n\n🔗 详情链接：https:/
+ /www.themoviedb.org/tv/346567?language=zh-CN
+END:VEVENT
+BEGIN:VEVENT
+UID:tmdb:346519-20261224@drama-watcher
+DTSTAMP:20261223T084212Z
+DTSTART;TZID=Asia/Shanghai:20261224T200000
+DTEND;TZID=Asia/Shanghai:20261224T220000
+SUMMARY:[国产剧] 听见你的爱 首播
+DESCRIPTION:📺 平台：爱奇艺\n📚 集数：全 1 集\n🎭 演员
+ ：钟汉良\, 王晓晨\, 冉旭\n\n📝 简介：\n天才音乐家方
+ 浩声因听力隐忧回国，卷入家族企业内斗。他结识了语
+ 言治疗师韩涵与听障女孩艾儿，在帮助艾儿恢复听力的
+ 过程中完成自我救赎。\n\n🔗 详情链接：https://www.themovi
+ edb.org/tv/346519?language=zh-CN
+END:VEVENT
+BEGIN:VEVENT
 UID:tmdb:297430-20261224@drama-watcher
-DTSTAMP:20261222T195134Z
+DTSTAMP:20261223T084212Z
 DTSTART;TZID=Asia/Shanghai:20261224T200000
 DTEND;TZID=Asia/Shanghai:20261224T220000
 SUMMARY:[国产剧] 紫色大丽花 首播
@@ -195,7 +239,7 @@ DESCRIPTION:📺 平台：优酷\n📚 集数：全 1 集\n🎭 演员：
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:294484-20261224@drama-watcher
-DTSTAMP:20261222T195134Z
+DTSTAMP:20261223T084212Z
 DTSTART;TZID=Asia/Shanghai:20261224T200000
 DTEND;TZID=Asia/Shanghai:20261224T220000
 SUMMARY:[国产剧] Us in Wonderland 首播
@@ -209,7 +253,7 @@ DESCRIPTION:📺 平台：腾讯视频\n📚 集数：全 1 集\n🎭 演
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:346450-20261225@drama-watcher
-DTSTAMP:20261222T195134Z
+DTSTAMP:20261223T084212Z
 DTSTART;TZID=Asia/Shanghai:20261225T200000
 DTEND;TZID=Asia/Shanghai:20261225T220000
 SUMMARY:[国产剧] 巴啦啦小魔仙全新续作 首播
@@ -220,7 +264,7 @@ DESCRIPTION:📺 平台：暂无数据\n📚 集数：全 1 集\n🎭 演
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:333482-20261225@drama-watcher
-DTSTAMP:20261222T195134Z
+DTSTAMP:20261223T084212Z
 DTSTART;TZID=Asia/Shanghai:20261225T200000
 DTEND;TZID=Asia/Shanghai:20261225T220000
 SUMMARY:[国产剧] 恋战 首播
@@ -232,7 +276,7 @@ DESCRIPTION:📺 平台：暂无数据\n📚 集数：全 12 集\n🎭 演
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:300256-20261225@drama-watcher
-DTSTAMP:20261222T195134Z
+DTSTAMP:20261223T084212Z
 DTSTART;TZID=Asia/Shanghai:20261225T200000
 DTEND;TZID=Asia/Shanghai:20261225T220000
 SUMMARY:[国产剧] He Ping Jing Ying: Jia You Te Zhong Bing 首播
@@ -244,8 +288,18 @@ DESCRIPTION:📺 平台：腾讯视频\n📚 集数：全 1 集\n🎭 演
  详情链接：https://www.themoviedb.org/tv/300256?language=zh-CN
 END:VEVENT
 BEGIN:VEVENT
+UID:tmdb:346623-20261226@drama-watcher
+DTSTAMP:20261223T084212Z
+DTSTART;TZID=Asia/Shanghai:20261226T200000
+DTEND;TZID=Asia/Shanghai:20261226T220000
+SUMMARY:[国产剧] 向野的我们 首播
+DESCRIPTION:📺 平台：暂无数据\n📚 集数：全 1 集\n🎭 演
+ 员：\n\n📝 简介：\n\n\n🔗 详情链接：https://www.themoviedb.
+ org/tv/346623?language=zh-CN
+END:VEVENT
+BEGIN:VEVENT
 UID:tmdb:337989-20261227@drama-watcher
-DTSTAMP:20261222T195134Z
+DTSTAMP:20261223T084212Z
 DTSTART;TZID=Asia/Shanghai:20261227T200000
 DTEND;TZID=Asia/Shanghai:20261227T220000
 SUMMARY:[国产剧] 万相之王 首播
@@ -262,7 +316,7 @@ DESCRIPTION:📺 平台：爱奇艺\n📚 集数：全 2 集\n🎭 演员
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:286160-20261228@drama-watcher
-DTSTAMP:20261222T195134Z
+DTSTAMP:20261223T084212Z
 DTSTART;TZID=Asia/Shanghai:20261228T200000
 DTEND;TZID=Asia/Shanghai:20261228T220000
 SUMMARY:[国产剧] Whispers of Time 首播
@@ -275,8 +329,31 @@ DESCRIPTION:📺 平台：芒果TV\n📚 集数：全 1 集\n🎭 演员
  b.org/tv/286160?language=zh-CN
 END:VEVENT
 BEGIN:VEVENT
+UID:tmdb:294442-20270101@drama-watcher
+DTSTAMP:20261223T084212Z
+DTSTART;TZID=Asia/Shanghai:20270101T200000
+DTEND;TZID=Asia/Shanghai:20270101T220000
+SUMMARY:[国产剧] 芳名三九 首播
+DESCRIPTION:📺 平台：腾讯视频\n📚 集数：全 1 集\n🎭 演
+ 员：宋佳\, 高伟光\, 任彬\, 张瑶\, 范帅琦\, 吕星辰\n\n
+ 📝 简介：\n　　陈三九出身贫寒、性情刚烈，为改变命
+ 运，二十岁时从贫瘠的塬头村出走，扒火车南下结果被
+ 梁志成抓捕。后与商贩高大林结婚，两人共同经营鞭炮
+ 作坊，一场爆炸事故让她成了寡妇。但她不认命，带着
+ 婆婆改嫁周家辉，对他的两个儿子视同己出。周家辉酗
+ 酒病故，走投无路的陈三九重操旧业做花炮，很快成为
+ 当地的“花炮西施”，却也得罪了对她惦记的黄自力。
+ 后来她只身前往广州，通过倒卖服装小赚一笔，回乡开
+ 服装店，却又屡遭生活打击。改革开放后她重办花炮厂
+ ，在梁志成等人的帮助下一次次击破黄自力的商业阴谋
+ ，最终建立涵盖制造、物流、酒店的商贸集团，陈三九
+ 在时代沉浮中蜕变为有温度的女企业家。在共同经历了
+ 风风雨雨后，她与梁志成终于走在一起。\n\n🔗 详情链
+ 接：https://www.themoviedb.org/tv/294442?language=zh-CN
+END:VEVENT
+BEGIN:VEVENT
 UID:tmdb:345905-20270109@drama-watcher
-DTSTAMP:20261222T195134Z
+DTSTAMP:20261223T084212Z
 DTSTART;TZID=Asia/Shanghai:20270109T200000
 DTEND;TZID=Asia/Shanghai:20270109T220000
 SUMMARY:[国产剧] 演讲与口才 S3-B寒假班 首播
@@ -284,14 +361,5 @@ DESCRIPTION:📺 平台：暂无数据\n📚 集数：全 54 集\n🎭 演
  员：\n\n📝 简介：\n新东方演讲与口才，S3-B 寒假班，202
  7年。\n\n🔗 详情链接：https://www.themoviedb.org/tv/345905?langu
  age=zh-CN
-END:VEVENT
-BEGIN:VEVENT
-UID:tmdb:346470-20261223@drama-watcher
-DTSTAMP:20261222T195134Z
-SEQUENCE:2
-STATUS:CANCELLED
-DTSTART;TZID=Asia/Shanghai:19700101T200000
-DTEND;TZID=Asia/Shanghai:19700101T220000
-SUMMARY:[国产剧] 八尾 (已开播)
 END:VEVENT
 END:VCALENDAR

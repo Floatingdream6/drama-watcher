@@ -102,7 +102,7 @@
         ],
         "original_language": "ko",
         "total_episodes": 10,
-        "status": "In Production",
+        "status": "Returning Series",
         "last_air_date": null,
         "last_ep_num": 0,
         "last_ep_date": "",
@@ -204,7 +204,7 @@
           "朴正表"
         ],
         "summary": "本剧是一部讲述X世代退休特工和Z世代超级王牌联手追捕一名潜伏在犯罪组织幕后超过25年的内线的欢喜冤家剧。",
-        "poster_path": "/35Z5juExxGCC3Bi2dPDOmyAGgsr.jpg",
+        "poster_path": "/89npyKeTZctNmFegfMEa1JXUROO.jpg",
         "platform_logo_path": "/4iJILrndsUAvriueBVHe8u0nVqo.png",
         "source_url": "https://www.themoviedb.org/tv/314941?language=zh-CN",
         "platform": "tvN",
@@ -329,6 +329,41 @@
         "is_new": false
       }
     },
+    "tmdb:322377": {
+      "first_air_date": "2027-01-14",
+      "detail": {
+        "tmdb_id": 322377,
+        "name": "无法行走的腿",
+        "release_date": "2027-01-14",
+        "cast": [
+          "徐理韩",
+          "李时安",
+          "孙成民",
+          "李相华",
+          "李清延",
+          "沈宇道"
+        ],
+        "summary": "前拳击手权秀英因腿伤和父亲留下的债务，与高利贷组织首领朴泰胜产生了交集。原本彼此戒备、互相憎恨的两人，在经历了种种事件后，逐渐对彼此产生了特殊的感情。然而，随着组织间的矛盾以及过往秘密的揭开，两人的关系陷入了危机。这是一部描绘两个男人在暴力、执念与背叛中逐渐领悟真爱的BL爱情剧。",
+        "poster_path": "",
+        "platform_logo_path": "/3k0z229Qw7yp7CHhMHltpAJMezf.png",
+        "source_url": "https://www.themoviedb.org/tv/322377?language=zh-CN",
+        "platform": "Lezhin Snack",
+        "country": "韩国",
+        "origin_country_codes": [
+          "KR"
+        ],
+        "original_language": "ko",
+        "total_episodes": 1,
+        "status": "In Production",
+        "last_air_date": null,
+        "last_ep_num": 0,
+        "last_ep_date": "",
+        "next_ep_date": "2027-01-14",
+        "is_variety": false,
+        "kind": "kr",
+        "is_new": true
+      }
+    },
     "tmdb:293611": {
       "first_air_date": "2027-01-15",
       "detail": {
@@ -431,6 +466,69 @@
         "is_variety": false,
         "kind": "kr",
         "is_new": false
+      }
+    },
+    "tmdb:346567": {
+      "first_air_date": "2026-12-24",
+      "detail": {
+        "tmdb_id": 346567,
+        "name": "帝心难藏",
+        "release_date": "2026-12-24",
+        "cast": [
+          "方逸伦",
+          "何蓝逗"
+        ],
+        "summary": "妖妃苏清清意外听见暴君萧祁的心声，却没想到自己的心声也被萧祁听见！一个表面乖巧、内心疯狂吐槽，一个表面冷酷、心里另有盘算。两人凭借双向读心斗后宫、破阴谋，携手改写注定的结局，玩转荒诞后宫。",
+        "poster_path": "/fOzrxUUfcng8E4qG1TN8B1lleaa.jpg",
+        "platform_logo_path": "/6Lfll43wYG2eyereOBjpYFRSGs4.png",
+        "source_url": "https://www.themoviedb.org/tv/346567?language=zh-CN",
+        "platform": "腾讯视频",
+        "country": "中国大陆",
+        "origin_country_codes": [
+          "CN"
+        ],
+        "original_language": "zh",
+        "total_episodes": 1,
+        "status": "Returning Series",
+        "last_air_date": null,
+        "last_ep_num": 0,
+        "last_ep_date": "",
+        "next_ep_date": "2026-12-24",
+        "is_variety": false,
+        "kind": "cn",
+        "is_new": true
+      }
+    },
+    "tmdb:346519": {
+      "first_air_date": "2026-12-24",
+      "detail": {
+        "tmdb_id": 346519,
+        "name": "听见你的爱",
+        "release_date": "2026-12-24",
+        "cast": [
+          "钟汉良",
+          "王晓晨",
+          "冉旭"
+        ],
+        "summary": "天才音乐家方浩声因听力隐忧回国，卷入家族企业内斗。他结识了语言治疗师韩涵与听障女孩艾儿，在帮助艾儿恢复听力的过程中完成自我救赎。",
+        "poster_path": "/7KiZDjBHRVprYudVlrvtFbOqd9s.jpg",
+        "platform_logo_path": "/fNxBFqWr7eWEgNeBDvvCxsSItXx.png",
+        "source_url": "https://www.themoviedb.org/tv/346519?language=zh-CN",
+        "platform": "爱奇艺",
+        "country": "中国大陆",
+        "origin_country_codes": [
+          "CN"
+        ],
+        "original_language": "zh",
+        "total_episodes": 1,
+        "status": "In Production",
+        "last_air_date": null,
+        "last_ep_num": 0,
+        "last_ep_date": "",
+        "next_ep_date": "",
+        "is_variety": false,
+        "kind": "cn",
+        "is_new": true
       }
     },
     "tmdb:297430": {
@@ -604,6 +702,34 @@
         "is_new": false
       }
     },
+    "tmdb:346623": {
+      "first_air_date": "2026-12-26",
+      "detail": {
+        "tmdb_id": 346623,
+        "name": "向野的我们",
+        "release_date": "2026-12-26",
+        "cast": [],
+        "summary": "",
+        "poster_path": "",
+        "platform_logo_path": "",
+        "source_url": "https://www.themoviedb.org/tv/346623?language=zh-CN",
+        "platform": "暂无数据",
+        "country": "中国大陆",
+        "origin_country_codes": [
+          "CN"
+        ],
+        "original_language": "zh",
+        "total_episodes": 1,
+        "status": "Returning Series",
+        "last_air_date": null,
+        "last_ep_num": 0,
+        "last_ep_date": "",
+        "next_ep_date": "2026-12-26",
+        "is_variety": false,
+        "kind": "cn",
+        "is_new": true
+      }
+    },
     "tmdb:337989": {
       "first_air_date": "2026-12-27",
       "detail": {
@@ -665,6 +791,41 @@
         "is_variety": false,
         "kind": "cn",
         "is_new": false
+      }
+    },
+    "tmdb:294442": {
+      "first_air_date": "2027-01-01",
+      "detail": {
+        "tmdb_id": 294442,
+        "name": "芳名三九",
+        "release_date": "2027-01-01",
+        "cast": [
+          "宋佳",
+          "高伟光",
+          "任彬",
+          "张瑶",
+          "范帅琦",
+          "吕星辰"
+        ],
+        "summary": "　　陈三九出身贫寒、性情刚烈，为改变命运，二十岁时从贫瘠的塬头村出走，扒火车南下结果被梁志成抓捕。后与商贩高大林结婚，两人共同经营鞭炮作坊，一场爆炸事故让她成了寡妇。但她不认命，带着婆婆改嫁周家辉，对他的两个儿子视同己出。周家辉酗酒病故，走投无路的陈三九重操旧业做花炮，很快成为当地的“花炮西施”，却也得罪了对她惦记的黄自力。后来她只身前往广州，通过倒卖服装小赚一笔，回乡开服装店，却又屡遭生活打击。改革开放后她重办花炮厂，在梁志成等人的帮助下一次次击破黄自力的商业阴谋，最终建立涵盖制造、物流、酒店的商贸集团，陈三九在时代沉浮中蜕变为有温度的女企业家。在共同经历了风风雨雨后，她与梁志成终于走在一起。",
+        "poster_path": "/23j7rSOcdecWHFBVbNlYvuaVjZ9.jpg",
+        "platform_logo_path": "/6Lfll43wYG2eyereOBjpYFRSGs4.png",
+        "source_url": "https://www.themoviedb.org/tv/294442?language=zh-CN",
+        "platform": "腾讯视频",
+        "country": "中国大陆",
+        "origin_country_codes": [
+          "CN"
+        ],
+        "original_language": "zh",
+        "total_episodes": 1,
+        "status": "In Production",
+        "last_air_date": null,
+        "last_ep_num": 0,
+        "last_ep_date": "",
+        "next_ep_date": "2027-01-01",
+        "is_variety": false,
+        "kind": "cn",
+        "is_new": true
       }
     },
     "tmdb:345905": {
