@@ -91,8 +91,8 @@
           "尹灿",
           "尹德基"
         ],
-        "summary": "孤儿灿率是出了名的疯子。他与同为被排挤者的边缘人汉浩变得亲近，第一次交到了同龄朋友。灿率虽然对汉浩说会一直陪在身边，但因某个事件而下落不明。汉浩对没有遵守约定便消失的灿率感到极其愤怒，并开始磨刀霍霍准备复仇……",
-        "poster_path": "/ir4LMtj53zqIDsQx0a9ZmQlChBH.jpg",
+        "summary": "7年前连环杀手“August”所制造的孤儿院惨案的唯一幸存者白灿率，为了寻找“August”，伪装成UM武器公司理事韩UM的助理入职。冷酷且难以捉摸的UM对灿率表现出异乎寻常的执着，而灿率也在这样的UM身上感受到一种无法解释的熟悉感。随着对灿率产生兴趣的国民演员Popular也随之登场，三人的关系开始变得错综复杂。伴随着失去的记忆而浮出水面的两个男人的过去，以及围绕着“August”的巨大秘密。为了复仇而活的男人，与想要让这样的男人活下去的男人。始于不同目的的危险关系，不知不觉间变成了非守护彼此不可的爱情。",
+        "poster_path": "/jJoibRcMEDfRiPlwmSmSVCtu5Bf.jpg",
         "platform_logo_path": "/13a2E9fbpRtQrQgfb9UCNWZcM2O.png",
         "source_url": "https://www.themoviedb.org/tv/322407?language=zh-CN",
         "platform": "wavve",
@@ -361,7 +361,7 @@
         "next_ep_date": "2027-01-14",
         "is_variety": false,
         "kind": "kr",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:293611": {
@@ -423,7 +423,7 @@
           "KR"
         ],
         "original_language": "ko",
-        "total_episodes": 1,
+        "total_episodes": 16,
         "status": "In Production",
         "last_air_date": null,
         "last_ep_num": 0,
@@ -432,6 +432,48 @@
         "is_variety": false,
         "kind": "kr",
         "is_new": false
+      }
+    },
+    "tmdb:346620": {
+      "first_air_date": "2027-01-18",
+      "detail": {
+        "tmdb_id": 346620,
+        "name": "孝女九福",
+        "release_date": "2027-01-18",
+        "cast": [
+          "金施恩",
+          "徐俊英",
+          "沈惠真",
+          "윤아정",
+          "이선호",
+          "池秀媛",
+          "安内相",
+          "박도하",
+          "박영린",
+          "Lee Chang-wook",
+          "申宇谦",
+          "金兰熙",
+          "崔范浩"
+        ],
+        "summary": "故事讲述了家中最小的女儿、爱惹麻烦的郑九福，如何通过展现孝道，挽救了家业。",
+        "poster_path": "/auiYMzG6PW8t1oMNPkRoJa0ECcT.jpg",
+        "platform_logo_path": "/pOSCKaZhndUFYtxHXjQOV6xJi1s.png",
+        "source_url": "https://www.themoviedb.org/tv/346620?language=zh-CN",
+        "platform": "MBC",
+        "country": "韩国",
+        "origin_country_codes": [
+          "KR"
+        ],
+        "original_language": "ko",
+        "total_episodes": 1,
+        "status": "In Production",
+        "last_air_date": null,
+        "last_ep_num": 0,
+        "last_ep_date": "",
+        "next_ep_date": "2027-01-18",
+        "is_variety": false,
+        "kind": "kr",
+        "is_new": true
       }
     },
     "tmdb:345035": {
@@ -468,144 +510,38 @@
         "is_new": false
       }
     },
-    "tmdb:346567": {
-      "first_air_date": "2026-12-24",
+    "tmdb:311714": {
+      "first_air_date": "2027-01-23",
       "detail": {
-        "tmdb_id": 346567,
-        "name": "帝心难藏",
-        "release_date": "2026-12-24",
+        "tmdb_id": 311714,
+        "name": "金真情迷",
+        "release_date": "2027-01-23",
         "cast": [
-          "方逸伦",
-          "何蓝逗"
+          "金喜爱",
+          "鲁常泫",
+          "金智恩",
+          "车学沇 (N)",
+          "朴秀吾"
         ],
-        "summary": "妖妃苏清清意外听见暴君萧祁的心声，却没想到自己的心声也被萧祁听见！一个表面乖巧、内心疯狂吐槽，一个表面冷酷、心里另有盘算。两人凭借双向读心斗后宫、破阴谋，携手改写注定的结局，玩转荒诞后宫。",
-        "poster_path": "/fOzrxUUfcng8E4qG1TN8B1lleaa.jpg",
-        "platform_logo_path": "/6Lfll43wYG2eyereOBjpYFRSGs4.png",
-        "source_url": "https://www.themoviedb.org/tv/346567?language=zh-CN",
-        "platform": "腾讯视频",
-        "country": "中国大陆",
+        "summary": "本剧是一部悬疑爱情剧，改编自BBC同名剧集，讲述了一位事业有成的中年女性被一位极具魅力的年轻男子接近的故事。该剧描绘了两人最终对彼此真诚的怀疑和误解，并探讨了这究竟是爱情还是骗局。",
+        "poster_path": "/ajZ9hz1ctliuOywJjWMnLf75U7b.jpg",
+        "platform_logo_path": "/44I4aVlasm8Blb8WPGXTkMYuZJF.png",
+        "source_url": "https://www.themoviedb.org/tv/311714?language=zh-CN",
+        "platform": "JTBC",
+        "country": "韩国",
         "origin_country_codes": [
-          "CN"
+          "KR"
         ],
-        "original_language": "zh",
-        "total_episodes": 1,
-        "status": "Returning Series",
-        "last_air_date": null,
-        "last_ep_num": 0,
-        "last_ep_date": "",
-        "next_ep_date": "2026-12-24",
-        "is_variety": false,
-        "kind": "cn",
-        "is_new": true
-      }
-    },
-    "tmdb:346519": {
-      "first_air_date": "2026-12-24",
-      "detail": {
-        "tmdb_id": 346519,
-        "name": "听见你的爱",
-        "release_date": "2026-12-24",
-        "cast": [
-          "钟汉良",
-          "王晓晨",
-          "冉旭"
-        ],
-        "summary": "天才音乐家方浩声因听力隐忧回国，卷入家族企业内斗。他结识了语言治疗师韩涵与听障女孩艾儿，在帮助艾儿恢复听力的过程中完成自我救赎。",
-        "poster_path": "/7KiZDjBHRVprYudVlrvtFbOqd9s.jpg",
-        "platform_logo_path": "/fNxBFqWr7eWEgNeBDvvCxsSItXx.png",
-        "source_url": "https://www.themoviedb.org/tv/346519?language=zh-CN",
-        "platform": "爱奇艺",
-        "country": "中国大陆",
-        "origin_country_codes": [
-          "CN"
-        ],
-        "original_language": "zh",
-        "total_episodes": 1,
+        "original_language": "ko",
+        "total_episodes": 12,
         "status": "In Production",
         "last_air_date": null,
         "last_ep_num": 0,
         "last_ep_date": "",
-        "next_ep_date": "",
+        "next_ep_date": "2027-01-23",
         "is_variety": false,
-        "kind": "cn",
+        "kind": "kr",
         "is_new": true
-      }
-    },
-    "tmdb:297430": {
-      "first_air_date": "2026-12-24",
-      "detail": {
-        "tmdb_id": 297430,
-        "name": "紫色大丽花",
-        "release_date": "2026-12-24",
-        "cast": [
-          "贾静雯",
-          "陈靖可",
-          "赵志伟",
-          "刘家祎",
-          "姜嫄",
-          "胡嘉欣",
-          "屠芷莹",
-          "孙晶晶",
-          "杨博潇"
-        ],
-        "summary": "中年美丽富婆辛丽花，在婚姻破裂与家庭阴谋中，与背负秘密的年下捞男邱越陷入情感与利益的纠葛，历经欺骗、背叛与重建，最终互相救赎，收获一场爱情美梦。",
-        "poster_path": "/bOzjWa3iM2F5qygFnu0Zad92Lub.jpg",
-        "platform_logo_path": "/w2TeR3fvPZ9a617tNIF1oOfyPtk.png",
-        "source_url": "https://www.themoviedb.org/tv/297430?language=zh-CN",
-        "platform": "优酷",
-        "country": "中国大陆",
-        "origin_country_codes": [
-          "CN"
-        ],
-        "original_language": "zh",
-        "total_episodes": 1,
-        "status": "Returning Series",
-        "last_air_date": null,
-        "last_ep_num": 0,
-        "last_ep_date": "",
-        "next_ep_date": "2026-12-24",
-        "is_variety": false,
-        "kind": "cn",
-        "is_new": false
-      }
-    },
-    "tmdb:294484": {
-      "first_air_date": "2026-12-24",
-      "detail": {
-        "tmdb_id": 294484,
-        "name": "Us in Wonderland",
-        "release_date": "2026-12-24",
-        "cast": [
-          "Zhong Chuxi",
-          "Yin Fang",
-          "Ao Ziyi",
-          "Huang Xiaoming",
-          "Zhang Yaqin",
-          "Zheng Yunlong",
-          "Louise Wong Tan-nei",
-          "Rao Jiadi",
-          "Wang Runze",
-          "Ye Liu"
-        ],
-        "summary": "\"Super-powered 'evolvers,' led by Lin Sanjiu, traverse various dimensions (known as 'copies' or 'instances') to uncover the truth behind an ongoing crisis and ultimately save humanity.\"",
-        "poster_path": "/qfM24RlTzPEbnmCI7NULnEx4rj.jpg",
-        "platform_logo_path": "/6Lfll43wYG2eyereOBjpYFRSGs4.png",
-        "source_url": "https://www.themoviedb.org/tv/294484?language=zh-CN",
-        "platform": "腾讯视频",
-        "country": "中国大陆",
-        "origin_country_codes": [
-          "CN"
-        ],
-        "original_language": "zh",
-        "total_episodes": 1,
-        "status": "Returning Series",
-        "last_air_date": null,
-        "last_ep_num": 0,
-        "last_ep_date": "",
-        "next_ep_date": "2026-12-24",
-        "is_variety": false,
-        "kind": "cn",
-        "is_new": false
       }
     },
     "tmdb:346450": {
@@ -634,6 +570,37 @@
         "is_variety": false,
         "kind": "cn",
         "is_new": false
+      }
+    },
+    "tmdb:346103": {
+      "first_air_date": "2026-12-25",
+      "detail": {
+        "tmdb_id": 346103,
+        "name": "两个她",
+        "release_date": "2026-12-25",
+        "cast": [
+          "王艺瑾",
+          "张睿婷"
+        ],
+        "summary": "郊外一起无头女尸案，撕开了星光夜总会罪恶的一面，方美茵是一名专业舞蹈学院的学生，在家庭变故后被迫成为星光夜的舞娘，上演一场舞娘争夺大战，曾经善良纯真的女孩，在名利场的漩涡中越陷越深，逐渐偏离了正确的人生轨迹，坠入深不见底的罪恶泥潭，演绎了一段令人唏嘘不已的故事。",
+        "poster_path": "/4sn9WjqtX2o39kCT3anXOGzabnQ.jpg",
+        "platform_logo_path": "/fNxBFqWr7eWEgNeBDvvCxsSItXx.png",
+        "source_url": "https://www.themoviedb.org/tv/346103?language=zh-CN",
+        "platform": "爱奇艺",
+        "country": "中国大陆",
+        "origin_country_codes": [
+          "CN"
+        ],
+        "original_language": "zh",
+        "total_episodes": 1,
+        "status": "Returning Series",
+        "last_air_date": null,
+        "last_ep_num": 0,
+        "last_ep_date": "",
+        "next_ep_date": "2026-12-25",
+        "is_variety": false,
+        "kind": "cn",
+        "is_new": true
       }
     },
     "tmdb:333482": {
@@ -702,17 +669,17 @@
         "is_new": false
       }
     },
-    "tmdb:346623": {
-      "first_air_date": "2026-12-26",
+    "tmdb:346678": {
+      "first_air_date": "2026-12-27",
       "detail": {
-        "tmdb_id": 346623,
-        "name": "向野的我们",
-        "release_date": "2026-12-26",
+        "tmdb_id": 346678,
+        "name": "守护大三巴",
+        "release_date": "2026-12-27",
         "cast": [],
         "summary": "",
         "poster_path": "",
         "platform_logo_path": "",
-        "source_url": "https://www.themoviedb.org/tv/346623?language=zh-CN",
+        "source_url": "https://www.themoviedb.org/tv/346678?language=zh-CN",
         "platform": "暂无数据",
         "country": "中国大陆",
         "origin_country_codes": [
@@ -724,7 +691,7 @@
         "last_air_date": null,
         "last_ep_num": 0,
         "last_ep_date": "",
-        "next_ep_date": "2026-12-26",
+        "next_ep_date": "2026-12-27",
         "is_variety": false,
         "kind": "cn",
         "is_new": true
@@ -793,6 +760,41 @@
         "is_new": false
       }
     },
+    "tmdb:282894": {
+      "first_air_date": "2026-12-29",
+      "detail": {
+        "tmdb_id": 282894,
+        "name": "士兵荣耀",
+        "release_date": "2026-12-29",
+        "cast": [
+          "陈永胜",
+          "李昀锐",
+          "周皓崎",
+          "鹿骐",
+          "冯满",
+          "周政杰"
+        ],
+        "summary": "本剧讲述了在陆军军事改革后，坦克兵韩甲亮和陆航飞行员陆一航，带领合成战斗群，浴火奋战，砥砺前行，成就新质战斗力的故事。",
+        "poster_path": "/thMYiJCtJQW4gEmDczV2p35gx9n.jpg",
+        "platform_logo_path": "/6Lfll43wYG2eyereOBjpYFRSGs4.png",
+        "source_url": "https://www.themoviedb.org/tv/282894?language=zh-CN",
+        "platform": "腾讯视频",
+        "country": "中国大陆",
+        "origin_country_codes": [
+          "CN"
+        ],
+        "original_language": "zh",
+        "total_episodes": 1,
+        "status": "Returning Series",
+        "last_air_date": null,
+        "last_ep_num": 0,
+        "last_ep_date": "",
+        "next_ep_date": "2026-12-29",
+        "is_variety": false,
+        "kind": "cn",
+        "is_new": true
+      }
+    },
     "tmdb:294442": {
       "first_air_date": "2027-01-01",
       "detail": {
@@ -825,7 +827,7 @@
         "next_ep_date": "2027-01-01",
         "is_variety": false,
         "kind": "cn",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:345905": {
@@ -858,5 +860,5 @@
     }
   },
   "tracking": {},
-  "premiere_check_date": "2026-12-23"
+  "premiere_check_date": "2026-12-24"
 }
