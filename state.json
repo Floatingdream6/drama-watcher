@@ -1,80 +1,6 @@
 {
   "_initialized": true,
   "notified": {
-    "tmdb:341097": {
-      "first_air_date": "2026-12-25",
-      "detail": {
-        "tmdb_id": 341097,
-        "name": "你读给我听的谎言",
-        "release_date": "2026-12-25",
-        "cast": [
-          "高信源",
-          "赵秀彬",
-          "李贤俊"
-        ],
-        "summary": "深陷巨额债务的男公关姜俊秀，接受了酒店集团董事崔时赫的秘密委托：给其失明的妻子郑维夏读书并诱惑她，以此制造出轨丑闻。然而，俊秀在相处中真心爱上了维夏，维夏更反过来委托他刺杀丈夫。在两难中，俊秀震惊地发现自己竟是10年前夺走维夏视力的车祸肇事者。背负罪恶感的俊秀最终选择揭发崔时赫的阴谋，并在生死关头为了保护维夏，与崔时赫一同坠楼。一年后，继承酒店的维夏在乡村医院偶遇因坠楼而彻底失明的俊秀。这一次，维夏主动为他读书，两人在隐约恢复的视线中深情拥吻，达成救赎与和解。",
-        "poster_path": "/5KVZrFxhYPsqWHZGnPijTo6YY9U.jpg",
-        "platform_logo_path": "/aHXnA036bIXXz1GYwOEyEq033ll.png",
-        "source_url": "https://www.themoviedb.org/tv/341097?language=zh-CN",
-        "platform": "StellaJean",
-        "country": "韩国",
-        "origin_country_codes": [
-          "KR"
-        ],
-        "original_language": "ko",
-        "total_episodes": 1,
-        "status": "Returning Series",
-        "last_air_date": null,
-        "last_ep_num": 0,
-        "last_ep_date": "",
-        "next_ep_date": "2026-12-25",
-        "is_variety": false,
-        "kind": "kr",
-        "is_new": false
-      }
-    },
-    "tmdb:302986": {
-      "first_air_date": "2026-12-25",
-      "detail": {
-        "tmdb_id": 302986,
-        "name": "重返你的球场",
-        "release_date": "2026-12-25",
-        "cast": [
-          "韩孝周",
-          "孔明",
-          "金信禄",
-          "方成俊",
-          "刘志勋",
-          "全昭映",
-          "천주안",
-          "郑舜元",
-          "赵汉哲",
-          "洪宇禛",
-          "李济延",
-          "吴庆柱",
-          "吴裕珍"
-        ],
-        "summary": "本剧讲述因一次挫折而停下脚步的棒球选手，在遇见律师出身的经纪人后，重新开启回归赛场旅程的故事。",
-        "poster_path": "/bpB6Mui3NGdbWBRryQJDwxU5mXz.jpg",
-        "platform_logo_path": "/pOSCKaZhndUFYtxHXjQOV6xJi1s.png",
-        "source_url": "https://www.themoviedb.org/tv/302986?language=zh-CN",
-        "platform": "MBC",
-        "country": "韩国",
-        "origin_country_codes": [
-          "KR"
-        ],
-        "original_language": "ko",
-        "total_episodes": 10,
-        "status": "Returning Series",
-        "last_air_date": null,
-        "last_ep_num": 0,
-        "last_ep_date": "",
-        "next_ep_date": "2026-12-25",
-        "is_variety": false,
-        "kind": "kr",
-        "is_new": false
-      }
-    },
     "tmdb:322407": {
       "first_air_date": "2026-12-30",
       "detail": {
@@ -84,6 +10,8 @@
         "cast": [
           "李京元",
           "朴相河",
+          "曺瓒铉",
+          "崔民规",
           "朴冠宇",
           "韩宗奎",
           "金南镇",
@@ -92,7 +20,7 @@
           "尹德基"
         ],
         "summary": "7年前，连环杀手“August”所制造的孤儿院惨案的唯一幸存者白灿率，为了寻找“August”，伪装成UM武器公司理事朴汉浩的助理入职。冷酷且难以捉摸的UM对灿率表现出异乎寻常的执着，而灿率也在这样的汉浩身上感受到一种无法解释的熟悉感。随着对灿率产生兴趣的国民演员Popular也随之登场，三人的关系开始变得错综复杂。伴随着失去的记忆而浮出水面的两个男人的过去，以及围绕着“August”的巨大秘密。为了复仇而活的男人，与想要让这样的男人活下去的男人。始于不同目的的危险关系，不知不觉间变成了非守护彼此不可的爱情。",
-        "poster_path": "/jJoibRcMEDfRiPlwmSmSVCtu5Bf.jpg",
+        "poster_path": "/faDUdylqBnxUnrrB0oyofPhubqw.jpg",
         "platform_logo_path": "/13a2E9fbpRtQrQgfb9UCNWZcM2O.png",
         "source_url": "https://www.themoviedb.org/tv/322407?language=zh-CN",
         "platform": "wavve",
@@ -110,6 +38,37 @@
         "is_variety": false,
         "kind": "kr",
         "is_new": false
+      }
+    },
+    "tmdb:346632": {
+      "first_air_date": "2026-12-31",
+      "detail": {
+        "tmdb_id": 346632,
+        "name": "同居守则",
+        "release_date": "2026-12-31",
+        "cast": [
+          "郑财赟",
+          "李多率"
+        ],
+        "summary": "爱不是用言语表达的，而是以另一种方式传递的。",
+        "poster_path": "/z2HD0r13hZsfegCt1rXfBVsFhy1.jpg",
+        "platform_logo_path": "/eCvUMNT0NdrJmzHvB8B6apw8mms.png",
+        "source_url": "https://www.themoviedb.org/tv/346632?language=zh-CN",
+        "platform": "True Film",
+        "country": "韩国",
+        "origin_country_codes": [
+          "KR"
+        ],
+        "original_language": "ko",
+        "total_episodes": 1,
+        "status": "In Production",
+        "last_air_date": null,
+        "last_ep_num": 0,
+        "last_ep_date": "",
+        "next_ep_date": "2026-12-31",
+        "is_variety": false,
+        "kind": "kr",
+        "is_new": true
       }
     },
     "tmdb:338603": {
@@ -541,7 +500,7 @@
         "next_ep_date": "2027-01-21",
         "is_variety": false,
         "kind": "kr",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:311714": {
@@ -575,131 +534,6 @@
         "next_ep_date": "2027-01-23",
         "is_variety": false,
         "kind": "kr",
-        "is_new": false
-      }
-    },
-    "tmdb:346450": {
-      "first_air_date": "2026-12-25",
-      "detail": {
-        "tmdb_id": 346450,
-        "name": "巴啦啦小魔仙全新续作",
-        "release_date": "2026-12-25",
-        "cast": [],
-        "summary": "2026年12月25日首支PV即将发布  凌美琪、凌美雪、严莉莉将回归",
-        "poster_path": "/cbI12tKFUhsz0besiV89RZ24ERZ.jpg",
-        "platform_logo_path": "",
-        "source_url": "https://www.themoviedb.org/tv/346450?language=zh-CN",
-        "platform": "暂无数据",
-        "country": "中国大陆",
-        "origin_country_codes": [
-          "CN"
-        ],
-        "original_language": "zh",
-        "total_episodes": 1,
-        "status": "Returning Series",
-        "last_air_date": null,
-        "last_ep_num": 0,
-        "last_ep_date": "",
-        "next_ep_date": "2026-12-25",
-        "is_variety": false,
-        "kind": "cn",
-        "is_new": false
-      }
-    },
-    "tmdb:346103": {
-      "first_air_date": "2026-12-25",
-      "detail": {
-        "tmdb_id": 346103,
-        "name": "两个她",
-        "release_date": "2026-12-25",
-        "cast": [
-          "王艺瑾",
-          "张睿婷"
-        ],
-        "summary": "郊外一起无头女尸案，撕开了星光夜总会罪恶的一面，方美茵是一名专业舞蹈学院的学生，在家庭变故后被迫成为星光夜的舞娘，上演一场舞娘争夺大战，曾经善良纯真的女孩，在名利场的漩涡中越陷越深，逐渐偏离了正确的人生轨迹，坠入深不见底的罪恶泥潭，演绎了一段令人唏嘘不已的故事。",
-        "poster_path": "/4sn9WjqtX2o39kCT3anXOGzabnQ.jpg",
-        "platform_logo_path": "/fNxBFqWr7eWEgNeBDvvCxsSItXx.png",
-        "source_url": "https://www.themoviedb.org/tv/346103?language=zh-CN",
-        "platform": "爱奇艺",
-        "country": "中国大陆",
-        "origin_country_codes": [
-          "CN"
-        ],
-        "original_language": "zh",
-        "total_episodes": 1,
-        "status": "Returning Series",
-        "last_air_date": null,
-        "last_ep_num": 0,
-        "last_ep_date": "",
-        "next_ep_date": "2026-12-25",
-        "is_variety": false,
-        "kind": "cn",
-        "is_new": false
-      }
-    },
-    "tmdb:333482": {
-      "first_air_date": "2026-12-25",
-      "detail": {
-        "tmdb_id": 333482,
-        "name": "恋战",
-        "release_date": "2026-12-25",
-        "cast": [
-          "戴奥淇",
-          "余烨辰",
-          "张腾",
-          "章言辰"
-        ],
-        "summary": "激情不断！情场如商场。台前较量，台后肉欲纠缠，热情似火，剪不断理还乱！",
-        "poster_path": "/5x9XjwXRQsbW1LlSER3mcjlNrQv.jpg",
-        "platform_logo_path": "",
-        "source_url": "https://www.themoviedb.org/tv/333482?language=zh-CN",
-        "platform": "暂无数据",
-        "country": "中国大陆",
-        "origin_country_codes": [
-          "CN"
-        ],
-        "original_language": "zh",
-        "total_episodes": 12,
-        "status": "Returning Series",
-        "last_air_date": null,
-        "last_ep_num": 0,
-        "last_ep_date": "",
-        "next_ep_date": "2026-12-25",
-        "is_variety": false,
-        "kind": "cn",
-        "is_new": false
-      }
-    },
-    "tmdb:300256": {
-      "first_air_date": "2026-12-25",
-      "detail": {
-        "tmdb_id": 300256,
-        "name": "He Ping Jing Ying: Jia You Te Zhong Bing",
-        "release_date": "2026-12-25",
-        "cast": [
-          "Huang Junjie",
-          "Jenny Zeng",
-          "Erfan Aziz",
-          "Ma Daming"
-        ],
-        "summary": "Four teammates—Captain, Ji Li, Da Xiong, and Professor—join a live-action tournament. Through teamwork and determination, they win the championship and thwart a villainous organization’s scheme.",
-        "poster_path": "/vVWsbgisqiAt7ORqqX6wICxdh10.jpg",
-        "platform_logo_path": "/6Lfll43wYG2eyereOBjpYFRSGs4.png",
-        "source_url": "https://www.themoviedb.org/tv/300256?language=zh-CN",
-        "platform": "腾讯视频",
-        "country": "中国大陆",
-        "origin_country_codes": [
-          "CN"
-        ],
-        "original_language": "zh",
-        "total_episodes": 1,
-        "status": "Returning Series",
-        "last_air_date": null,
-        "last_ep_num": 0,
-        "last_ep_date": "",
-        "next_ep_date": "2026-12-25",
-        "is_variety": false,
-        "kind": "cn",
         "is_new": false
       }
     },
@@ -763,17 +597,17 @@
       "first_air_date": "2026-12-28",
       "detail": {
         "tmdb_id": 286160,
-        "name": "Whispers of Time",
+        "name": "美顺与长生",
         "release_date": "2026-12-28",
         "cast": [
-          "Huang Xuan",
-          "Liu Haocun",
-          "Lin Xiaojie",
-          "Yang Lixin",
-          "Wang Ou",
-          "Luo Haiqiong"
+          "黄轩",
+          "刘浩存",
+          "林晓杰",
+          "杨立新",
+          "王鸥",
+          "罗海琼"
         ],
-        "summary": "In 1978 China, a boy struck by a rusted sickle, leaving him mentally impaired, grows up to share a decades-long journey with a compassionate woman, defying hardships and inspiring others to rediscover life’s meaning.",
+        "summary": "　　1978年夏，北大荒知青点，一个名叫赵长生（黄轩 饰）的男孩奔跑在无边无际的麦田上，他的命运因为一把生锈的镰刀发生巨变。长生受伤感染，虽然挽回了生命，心智却永远停留在了孩童时代，只有一颗纯净的心伴随他继续生活。成年后，他与一名善良的农村姑娘刘美顺（刘浩存 饰）相识相知相守，共同走过了人生数十载。所谓傻人有傻福，美顺和长生在现实生活的百般锤炼下，相濡以沫努力经营着自己的小家，他们也一度痛失工作、家产、挚爱，历经着人生的大起大落，但他们却始终以不抱怨的态度面对人生，鲜少计较失去，珍惜现在拥有。二人的温暖和善良，也影响了在变故中走散的家人们，以及误入迷途的朋友们重新找回人生的真谛。",
         "poster_path": "/sMYSDPQ4WAnXBA0lGMAGFGmwLQ.jpg",
         "platform_logo_path": "/iE3rtBcUfWGiJosaZv2TroBxEZz.png",
         "source_url": "https://www.themoviedb.org/tv/286160?language=zh-CN",
@@ -827,36 +661,6 @@
         "is_variety": false,
         "kind": "cn",
         "is_new": false
-      }
-    },
-    "tmdb:317311": {
-      "first_air_date": "2026-12-30",
-      "detail": {
-        "tmdb_id": 317311,
-        "name": "暗河长明",
-        "release_date": "2026-12-30",
-        "cast": [
-          "窦锦郴"
-        ],
-        "summary": "讲述了因急需钱为小舅子治病的李琰化名接近当红明星陆溓宁，两人陷入误会、囚禁与虐恋，最终经历了波折后在一起。剧情涉及因爱生恨、强制爱、破镜重圆等元素，通过激烈的感情冲突和反转来展现两人关系的纠缠。",
-        "poster_path": "",
-        "platform_logo_path": "",
-        "source_url": "https://www.themoviedb.org/tv/317311?language=zh-CN",
-        "platform": "暂无数据",
-        "country": "中国大陆",
-        "origin_country_codes": [
-          "CN"
-        ],
-        "original_language": "zh",
-        "total_episodes": 1,
-        "status": "In Production",
-        "last_air_date": null,
-        "last_ep_num": 0,
-        "last_ep_date": "",
-        "next_ep_date": "",
-        "is_variety": false,
-        "kind": "cn",
-        "is_new": true
       }
     },
     "tmdb:294442": {
@@ -924,5 +728,5 @@
     }
   },
   "tracking": {},
-  "premiere_check_date": "2026-12-24"
+  "premiere_check_date": "2026-12-25"
 }
