@@ -91,7 +91,7 @@
           "尹灿",
           "尹德基"
         ],
-        "summary": "7年前连环杀手“August”所制造的孤儿院惨案的唯一幸存者白灿率，为了寻找“August”，伪装成UM武器公司理事韩UM的助理入职。冷酷且难以捉摸的UM对灿率表现出异乎寻常的执着，而灿率也在这样的UM身上感受到一种无法解释的熟悉感。随着对灿率产生兴趣的国民演员Popular也随之登场，三人的关系开始变得错综复杂。伴随着失去的记忆而浮出水面的两个男人的过去，以及围绕着“August”的巨大秘密。为了复仇而活的男人，与想要让这样的男人活下去的男人。始于不同目的的危险关系，不知不觉间变成了非守护彼此不可的爱情。",
+        "summary": "7年前，连环杀手“August”所制造的孤儿院惨案的唯一幸存者白灿率，为了寻找“August”，伪装成UM武器公司理事朴汉浩的助理入职。冷酷且难以捉摸的UM对灿率表现出异乎寻常的执着，而灿率也在这样的汉浩身上感受到一种无法解释的熟悉感。随着对灿率产生兴趣的国民演员Popular也随之登场，三人的关系开始变得错综复杂。伴随着失去的记忆而浮出水面的两个男人的过去，以及围绕着“August”的巨大秘密。为了复仇而活的男人，与想要让这样的男人活下去的男人。始于不同目的的危险关系，不知不觉间变成了非守护彼此不可的爱情。",
         "poster_path": "/jJoibRcMEDfRiPlwmSmSVCtu5Bf.jpg",
         "platform_logo_path": "/13a2E9fbpRtQrQgfb9UCNWZcM2O.png",
         "source_url": "https://www.themoviedb.org/tv/322407?language=zh-CN",
@@ -473,24 +473,24 @@
         "next_ep_date": "2027-01-18",
         "is_variety": false,
         "kind": "kr",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:345035": {
       "first_air_date": "2027-01-18",
       "detail": {
         "tmdb_id": 345035,
-        "name": "The Uninvited",
+        "name": "被禁止的女人",
         "release_date": "2027-01-18",
         "cast": [
-          "Oh Yoon-ah",
-          "Ahn Sol-bin",
-          "Shin Yong-seok",
-          "Jung Sun-kyung",
-          "Lee Hwa-Kyum"
+          "吴允儿",
+          "率滨",
+          "申容锡",
+          "郑善京",
+          "李花兼"
         ],
-        "summary": "A woman who enters a wealthy chaebol family under a false identity and the daughter determined to destroy everything she has built become locked in a fierce battle of revenge.",
-        "poster_path": "",
+        "summary": "讲述以假身份成为财阀家儿媳的母亲与为复仇试图击垮她世界的女儿之间交织的家庭复仇故事。",
+        "poster_path": "/sPn4krI2aziARH9us0cZQixwt28.jpg",
         "platform_logo_path": "/nFmWwUAf2D3iAtizUcmkxufaM0q.png",
         "source_url": "https://www.themoviedb.org/tv/345035?language=zh-CN",
         "platform": "KBS2",
@@ -508,6 +508,40 @@
         "is_variety": false,
         "kind": "kr",
         "is_new": false
+      }
+    },
+    "tmdb:317576": {
+      "first_air_date": "2027-01-21",
+      "detail": {
+        "tmdb_id": 317576,
+        "name": "你受到过不公平对待吗？",
+        "release_date": "2027-01-21",
+        "cast": [
+          "奇炫佑",
+          "尹汝敏",
+          "姜英勋",
+          "南亨在",
+          "金允燮"
+        ],
+        "summary": "倒霉透顶的电视剧 PD 白承俊，在职场危机中被迫与绰号“狗血剧教父”的天才导演南伊元共同执导。性格截然不同的两人在拍摄现场针锋相对，却在一次次碰撞中擦出火花。这是一段在混乱的演艺圈拍摄现场中，关于成长、治愈与心动的职场罗曼史。",
+        "poster_path": "/wAT4Ul8dw93XzDmXDL6gzdFajrF.jpg",
+        "platform_logo_path": "/6NmTSC7h3OwkNJt4zvscm9rZjeD.png",
+        "source_url": "https://www.themoviedb.org/tv/317576?language=zh-CN",
+        "platform": "Heavenly",
+        "country": "韩国",
+        "origin_country_codes": [
+          "KR"
+        ],
+        "original_language": "ko",
+        "total_episodes": 1,
+        "status": "In Production",
+        "last_air_date": null,
+        "last_ep_num": 0,
+        "last_ep_date": "",
+        "next_ep_date": "2027-01-21",
+        "is_variety": false,
+        "kind": "kr",
+        "is_new": true
       }
     },
     "tmdb:311714": {
@@ -541,7 +575,7 @@
         "next_ep_date": "2027-01-23",
         "is_variety": false,
         "kind": "kr",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:346450": {
@@ -600,7 +634,7 @@
         "next_ep_date": "2026-12-25",
         "is_variety": false,
         "kind": "cn",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:333482": {
@@ -676,8 +710,8 @@
         "name": "守护大三巴",
         "release_date": "2026-12-27",
         "cast": [],
-        "summary": "",
-        "poster_path": "",
+        "summary": "在澳门回归祖国27周年之际，由哔哩哔哩和中广天择出品，中共长沙市委宣传部和长沙广播电视台（集团）联合出品，澳门特别行政区保安司司长办公室、澳门特别行政区海关、澳门特别行政区治安警察局、澳门特别行政区司法警察局、澳门特别行政区消防局全程指导的首档中国澳门全景式警务纪实节目《守护大三巴》，以多维角度，多线故事展现守护新故事。  节目将深入各大守护场景，驻守大三巴、金光大道等地标场地，用守护者的视角讲述澳门特色风情，大都市的文化碰撞，回归二十七载的时代变迁，记录真实而生动的守护日常，呈现多元化的澳门故事。节目延续IP纪实底色和鲜活表达，沉浸式跟警拍摄，第一视角展现不同职务、不同年龄、不同经历的澳门警察、关员、消防员，为守护繁荣和平安奔赴向前！",
+        "poster_path": "/noHvkW98bMZMhciiiE1I4DKamLl.jpg",
         "platform_logo_path": "",
         "source_url": "https://www.themoviedb.org/tv/346678?language=zh-CN",
         "platform": "暂无数据",
@@ -694,7 +728,7 @@
         "next_ep_date": "2026-12-27",
         "is_variety": false,
         "kind": "cn",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:337989": {
@@ -790,6 +824,36 @@
         "last_ep_num": 0,
         "last_ep_date": "",
         "next_ep_date": "2026-12-29",
+        "is_variety": false,
+        "kind": "cn",
+        "is_new": false
+      }
+    },
+    "tmdb:317311": {
+      "first_air_date": "2026-12-30",
+      "detail": {
+        "tmdb_id": 317311,
+        "name": "暗河长明",
+        "release_date": "2026-12-30",
+        "cast": [
+          "窦锦郴"
+        ],
+        "summary": "讲述了因急需钱为小舅子治病的李琰化名接近当红明星陆溓宁，两人陷入误会、囚禁与虐恋，最终经历了波折后在一起。剧情涉及因爱生恨、强制爱、破镜重圆等元素，通过激烈的感情冲突和反转来展现两人关系的纠缠。",
+        "poster_path": "",
+        "platform_logo_path": "",
+        "source_url": "https://www.themoviedb.org/tv/317311?language=zh-CN",
+        "platform": "暂无数据",
+        "country": "中国大陆",
+        "origin_country_codes": [
+          "CN"
+        ],
+        "original_language": "zh",
+        "total_episodes": 1,
+        "status": "In Production",
+        "last_air_date": null,
+        "last_ep_num": 0,
+        "last_ep_date": "",
+        "next_ep_date": "",
         "is_variety": false,
         "kind": "cn",
         "is_new": true
