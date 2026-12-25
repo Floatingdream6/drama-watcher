@@ -537,6 +537,39 @@
         "is_new": false
       }
     },
+    "tmdb:315779": {
+      "first_air_date": "2027-01-25",
+      "detail": {
+        "tmdb_id": 315779,
+        "name": "诱惑的罗曼史",
+        "release_date": "2027-01-25",
+        "cast": [
+          "郑敬淏",
+          "全汝彬",
+          "崔代勋",
+          "姜末今"
+        ],
+        "summary": "明星主播罗义俊因更年期早期症状引起的潮热和哽咽，在播报新闻时哭泣，导致他精神崩溃。四十多岁时，他遇到了绰号“三麦”的粗俗作家徐海允，两人开始了爱情故事。",
+        "poster_path": "/lHDYcFHKEPJtLEWYMzexUuk835c.jpg",
+        "platform_logo_path": "/mZf3Om1VVr2hyKbDEfdVM5Dgvh6.png",
+        "source_url": "https://www.themoviedb.org/tv/315779?language=zh-CN",
+        "platform": "ENA",
+        "country": "韩国",
+        "origin_country_codes": [
+          "KR"
+        ],
+        "original_language": "ko",
+        "total_episodes": 1,
+        "status": "Returning Series",
+        "last_air_date": null,
+        "last_ep_num": 0,
+        "last_ep_date": "",
+        "next_ep_date": "2027-01-25",
+        "is_variety": false,
+        "kind": "kr",
+        "is_new": true
+      }
+    },
     "tmdb:346678": {
       "first_air_date": "2026-12-27",
       "detail": {
@@ -728,5 +761,5 @@
     }
   },
   "tracking": {},
-  "premiere_check_date": "2026-12-25"
+  "premiere_check_date": "2026-12-26"
 }
