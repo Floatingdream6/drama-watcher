@@ -60,15 +60,15 @@
           "KR"
         ],
         "original_language": "ko",
-        "total_episodes": 1,
-        "status": "In Production",
+        "total_episodes": 2,
+        "status": "Returning Series",
         "last_air_date": null,
         "last_ep_num": 0,
         "last_ep_date": "",
         "next_ep_date": "2026-12-31",
         "is_variety": false,
         "kind": "kr",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:338603": {
@@ -228,7 +228,7 @@
           "徐河正"
         ],
         "summary": "一对男女因一段奇特的命运联系在一起——他们之间的身体接触会让他们离死亡更近一步——他们试图将这段持续了500年的苦涩而不幸的缘分转化为爱情。",
-        "poster_path": "",
+        "poster_path": "/qFAuhtm2tGCFuXKbN3goGaqqSl.jpg",
         "platform_logo_path": "/dxkyUIWLx35BEp6TElOWs8WAPeU.png",
         "source_url": "https://www.themoviedb.org/tv/344271?language=zh-CN",
         "platform": "Channel A",
@@ -238,7 +238,7 @@
         ],
         "original_language": "ko",
         "total_episodes": 1,
-        "status": "In Production",
+        "status": "Returning Series",
         "last_air_date": null,
         "last_ep_num": 0,
         "last_ep_date": "",
@@ -688,7 +688,7 @@
         ],
         "original_language": "zh",
         "total_episodes": 1,
-        "status": "In Production",
+        "status": "Returning Series",
         "last_air_date": null,
         "last_ep_num": 0,
         "last_ep_date": "",
