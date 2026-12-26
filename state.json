@@ -570,62 +570,6 @@
         "is_new": false
       }
     },
-    "tmdb:346678": {
-      "first_air_date": "2026-12-27",
-      "detail": {
-        "tmdb_id": 346678,
-        "name": "守护大三巴",
-        "release_date": "2026-12-27",
-        "cast": [],
-        "summary": "在澳门回归祖国27周年之际，由哔哩哔哩和中广天择出品，中共长沙市委宣传部和长沙广播电视台（集团）联合出品，澳门特别行政区保安司司长办公室、澳门特别行政区海关、澳门特别行政区治安警察局、澳门特别行政区司法警察局、澳门特别行政区消防局全程指导的首档中国澳门全景式警务纪实节目《守护大三巴》，以多维角度，多线故事展现守护新故事。  节目将深入各大守护场景，驻守大三巴、金光大道等地标场地，用守护者的视角讲述澳门特色风情，大都市的文化碰撞，回归二十七载的时代变迁，记录真实而生动的守护日常，呈现多元化的澳门故事。节目延续IP纪实底色和鲜活表达，沉浸式跟警拍摄，第一视角展现不同职务、不同年龄、不同经历的澳门警察、关员、消防员，为守护繁荣和平安奔赴向前！",
-        "poster_path": "/noHvkW98bMZMhciiiE1I4DKamLl.jpg",
-        "platform_logo_path": "",
-        "source_url": "https://www.themoviedb.org/tv/346678?language=zh-CN",
-        "platform": "暂无数据",
-        "country": "中国大陆",
-        "origin_country_codes": [
-          "CN"
-        ],
-        "original_language": "zh",
-        "total_episodes": 1,
-        "status": "Returning Series",
-        "last_air_date": null,
-        "last_ep_num": 0,
-        "last_ep_date": "",
-        "next_ep_date": "2026-12-27",
-        "is_variety": false,
-        "kind": "cn",
-        "is_new": false
-      }
-    },
-    "tmdb:337989": {
-      "first_air_date": "2026-12-27",
-      "detail": {
-        "tmdb_id": 337989,
-        "name": "万相之王",
-        "release_date": "2026-12-27",
-        "cast": [],
-        "summary": "神州大陆大夏国五大府之一的洛岚府，因两位府主离奇失踪走向衰落。少府主李洛虽然天赋超绝，生来便有三个相宫，却因天生空相性，修行举步维艰。而他从小定下婚约的姜青娥身具九品光明相，天资卓绝。意识到彼此的差距，李洛本想解约退婚，却遭到姜青娥拒绝。十七岁生日当天，李洛取走父母留下的秘宝，获得水光相，代价是一夜白头透支寿命，若想延寿，需在五年内达到封侯境……",
-        "poster_path": "/4H7El1JjoEaLY3YfmZI2BLcd3eW.jpg",
-        "platform_logo_path": "/fNxBFqWr7eWEgNeBDvvCxsSItXx.png",
-        "source_url": "https://www.themoviedb.org/tv/337989?language=zh-CN",
-        "platform": "爱奇艺",
-        "country": "中国大陆",
-        "origin_country_codes": [
-          "CN"
-        ],
-        "original_language": "zh",
-        "total_episodes": 2,
-        "status": "Returning Series",
-        "last_air_date": null,
-        "last_ep_num": 0,
-        "last_ep_date": "",
-        "next_ep_date": "2026-12-27",
-        "is_variety": false,
-        "kind": "cn",
-        "is_new": false
-      }
-    },
     "tmdb:286160": {
       "first_air_date": "2026-12-28",
       "detail": {
@@ -696,6 +640,44 @@
         "is_new": false
       }
     },
+    "tmdb:290897": {
+      "first_air_date": "2026-12-31",
+      "detail": {
+        "tmdb_id": 290897,
+        "name": "我们生活在南京",
+        "release_date": "2026-12-31",
+        "cast": [
+          "张子枫",
+          "马嘉祺",
+          "冯绍峰",
+          "曹炳琨",
+          "吴施乐",
+          "李思博",
+          "尹文萱",
+          "刘增宇",
+          "周奇奇"
+        ],
+        "summary": "普通南京高中生白杨通过一部电台连接到了二十年后人类已经灭绝的末日世界，与整个南京城最后一个存活着的人类——孤独少女半夏相识，通过这场跨越时空的交流，因为信念，因为相信，从一个人连接成一群人的力量，少年少女获知了人类灭亡的真相，携手完成了一场壮烈浪漫的人类自救行动。",
+        "poster_path": "/mR9YC2veEm8Gckm0UJDeMuqhh7g.jpg",
+        "platform_logo_path": "/w2TeR3fvPZ9a617tNIF1oOfyPtk.png",
+        "source_url": "https://www.themoviedb.org/tv/290897?language=zh-CN",
+        "platform": "优酷",
+        "country": "中国大陆",
+        "origin_country_codes": [
+          "CN"
+        ],
+        "original_language": "zh",
+        "total_episodes": 1,
+        "status": "Returning Series",
+        "last_air_date": null,
+        "last_ep_num": 0,
+        "last_ep_date": "",
+        "next_ep_date": "2026-12-31",
+        "is_variety": false,
+        "kind": "cn",
+        "is_new": true
+      }
+    },
     "tmdb:294442": {
       "first_air_date": "2027-01-01",
       "detail": {
@@ -761,5 +743,5 @@
     }
   },
   "tracking": {},
-  "premiere_check_date": "2026-12-26"
+  "premiere_check_date": "2026-12-27"
 }
