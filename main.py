@@ -106,13 +106,73 @@ def search_tmdb_by_name(name):
     return None
 
 
-def generate_ics(notified: dict, old_notified: dict):
+def make_uid(key: str, date_str: str) -> str:
+    return f"{key}-{date_str}@drama-watcher"
+
+
+def build_calendar_meta(calendar_entries: dict) -> dict:
+    meta = {}
+    for key, data in calendar_entries.items():
+        detail = data.get("detail") or {}
+        date_str = (detail.get("release_date") or "").replace("-", "")
+        if not date_str:
+            continue
+        meta[key] = {
+            "date_str": date_str,
+            "name": detail.get("name", "未知剧集"),
+            "kind": detail.get("kind", "cn"),
+        }
+    return meta
+
+
+def build_cancelled_state(old_calendar: dict, calendar_meta: dict, old_cancelled: dict) -> dict:
+    now_ts = int(datetime.now(timezone.utc).timestamp())
+    keep_seconds = 14 * 86400
+
+    cancelled = {}
+    for uid, info in (old_cancelled or {}).items():
+        if now_ts - int(info.get("ts", 0)) <= keep_seconds:
+            cancelled[uid] = info
+
+    current_uids = {
+        make_uid(key, info["date_str"])
+        for key, info in calendar_meta.items()
+        if info.get("date_str")
+    }
+
+    for key, old_info in (old_calendar or {}).items():
+        old_date = old_info.get("date_str", "")
+        if not old_date:
+            continue
+        old_uid = make_uid(key, old_date)
+        new_info = calendar_meta.get(key)
+
+        # 旧事件已被移除，或改档成新日期，则取消旧 UID
+        if new_info is None or new_info.get("date_str") != old_date:
+            if old_uid not in current_uids:
+                cancelled[old_uid] = {
+                    "date_str": old_date,
+                    "name": old_info.get("name", "未知剧集"),
+                    "kind": old_info.get("kind", "cn"),
+                    "ts": now_ts,
+                }
+
+    # 当前仍存在的 UID，不要再发取消
+    for uid in list(cancelled.keys()):
+        if uid in current_uids:
+            cancelled.pop(uid, None)
+
+    return cancelled
+
+
+def generate_ics(calendar_entries: dict, cancelled: dict):
     lines = [
         "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Drama Watcher//CN",
         "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "X-WR-CALNAME:新剧定档追踪",
         "X-WR-TIMEZONE:Asia/Shanghai", "REFRESH-INTERVAL;VALUE=DURATION:PT1H", "X-PUBLISHED-TTL:PT1H"
     ]
-    for key, data in notified.items():
+
+    for key, data in calendar_entries.items():
         detail = data.get("detail")
         if not detail or not detail.get("release_date"):
             continue
@@ -132,7 +192,8 @@ def generate_ics(notified: dict, old_notified: dict):
             desc_parts.append(f"\n🔗 详情链接：{source_url}")
 
         lines.extend([
-            "BEGIN:VEVENT", f"UID:{key}-{date_str}@drama-watcher",
+            "BEGIN:VEVENT",
+            f"UID:{make_uid(key, date_str)}",
             f"DTSTAMP:{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}",
             f"DTSTART;TZID=Asia/Shanghai:{date_str}T200000",
             f"DTEND;TZID=Asia/Shanghai:{date_str}T220000",
@@ -141,23 +202,21 @@ def generate_ics(notified: dict, old_notified: dict):
             "END:VEVENT"
         ])
 
-    for key, data in old_notified.items():
-        if key not in notified:
-            detail = data.get("detail")
-            if not detail or not detail.get("release_date"):
-                continue
-            kind_label = "韩剧" if detail.get("kind") == "kr" else "国产剧"
-            drama_name = detail.get("name", "未知剧集")
-            lines.extend([
-                "BEGIN:VEVENT",
-                f"UID:{key}-{detail['release_date'].replace('-','')}@drama-watcher",
-                f"DTSTAMP:{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}",
-                "SEQUENCE:2", "STATUS:CANCELLED",
-                "DTSTART;TZID=Asia/Shanghai:19700101T200000",
-                "DTEND;TZID=Asia/Shanghai:19700101T220000",
-                fold_line(f"SUMMARY:{escape_ical_text(f'[{kind_label}] {drama_name} (已开播)')}"),
-                "END:VEVENT"
-            ])
+    # 对已移除 / 已开播旧事件持续发送取消信号
+    for uid, info in (cancelled or {}).items():
+        kind_label = "韩剧" if info.get("kind") == "kr" else "国产剧"
+        name = info.get("name", "未知剧集")
+        lines.extend([
+            "BEGIN:VEVENT",
+            f"UID:{uid}",
+            f"DTSTAMP:{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}",
+            "SEQUENCE:3",
+            "STATUS:CANCELLED",
+            "DTSTART;TZID=Asia/Shanghai:19700101T200000",
+            "DTEND;TZID=Asia/Shanghai:19700101T220000",
+            fold_line(f"SUMMARY:{escape_ical_text(f'[{kind_label}] {name} (已开播)')}"),
+            "END:VEVENT"
+        ])
 
     lines.append("END:VCALENDAR")
     with open(ICS_FILE, "w", encoding="utf-8", newline="") as f:
@@ -179,6 +238,8 @@ def main():
     old_state = load_state()
     old_notified = old_state.get("notified", {})
     old_tracking = old_state.get("tracking", {})
+    old_calendar = old_state.get("calendar", {})
+    old_cancelled = old_state.get("cancelled", {})
 
     premiere_check_date = old_state.get("premiere_check_date", "")
     should_check_premiere = (premiere_check_date != today_str)
@@ -291,7 +352,9 @@ def main():
                 platform = detail.get("platform", "")
 
                 if lang == "zh":
-                    is_chinese = (detail.get("original_language") == "zh") or any(c in origin_codes for c in ["CN", "TW", "HK"])
+                    is_chinese = (detail.get("original_language") == "zh") or any(
+                        c in origin_codes for c in ["CN", "TW", "HK"]
+                    )
                     if not is_chinese:
                         continue
                     if "中国台湾" in detail.get("country", "") or "中国香港" in detail.get("country", ""):
@@ -310,7 +373,10 @@ def main():
 
                 detail["kind"] = "kr" if lang == "ko" else "cn"
                 key = f"tmdb:{tv_id}"
-                detail["is_new"] = not old_notified.get(key) or old_notified.get(key, {}).get("first_air_date") != first_air
+                detail["is_new"] = (
+                    not old_notified.get(key)
+                    or old_notified.get(key, {}).get("first_air_date") != first_air
+                )
 
                 ensure_local_image(detail.get("poster_path"), is_logo=False)
                 ensure_local_image(detail.get("platform_logo_path"), is_logo=True)
@@ -361,16 +427,38 @@ def main():
         except Exception:
             continue
 
-    # 5. 定档池只保留“明天及以后”的剧
+    # 5. 日历保留今天及以后；定档通知只保留明天及以后
+    calendar_entries = {
+        k: v for k, v in current_entries.items()
+        if v["first_air_date"] >= today_str
+    }
     final_entries = {
         k: v for k, v in current_entries.items()
         if v["first_air_date"] > today_str
     }
 
-    # 6. 清理不再需要的小海报
+    # 6. 计算日历元数据与取消队列
+    calendar_meta = build_calendar_meta(calendar_entries)
+
+    # 兼容旧 state 没有 calendar 字段的情况
+    if not old_calendar:
+        old_calendar = {}
+        for key, item in old_notified.items():
+            detail = item.get("detail") or {}
+            date_str = (detail.get("release_date") or "").replace("-", "")
+            if date_str:
+                old_calendar[key] = {
+                    "date_str": date_str,
+                    "name": detail.get("name", "未知剧集"),
+                    "kind": detail.get("kind", "cn"),
+                }
+
+    cancelled = build_cancelled_state(old_calendar, calendar_meta, old_cancelled)
+
+    # 7. 清理不再需要的海报
     if os.path.exists(POSTER_DIR):
         valid_p = set()
-        for v in final_entries.values():
+        for v in calendar_entries.values():
             p = v["detail"].get("poster_path", "")
             if p:
                 valid_p.add(p.lstrip("/"))
@@ -390,16 +478,18 @@ def main():
                 except Exception:
                     pass
 
-    # 7. 保存干净状态
-    generate_ics(final_entries, old_notified)
+    # 8. 生成日历并保存状态
+    generate_ics(calendar_entries, cancelled)
     save_state({
         "_initialized": True,
         "notified": final_entries,
         "tracking": current_tracking,
-        "premiere_check_date": today_str if should_check_premiere else premiere_check_date
+        "premiere_check_date": today_str if should_check_premiere else premiere_check_date,
+        "calendar": calendar_meta,
+        "cancelled": cancelled,
     })
 
-    # 8. 推送顺序：今日开播 -> 国产剧/韩剧定档 -> 完结提醒
+    # 9. 推送顺序：今日开播 -> 国产剧/韩剧定档 -> 完结提醒
     if should_check_premiere and today_premiere_entries:
         send_today_airing_notification(today_premiere_entries)
         print(f"[notify] 触发今日开播合并推送（{len(today_premiere_entries)} 部）")
@@ -407,7 +497,7 @@ def main():
         print("[today] 今日首次核查：无待播剧今日开播")
 
     if final_entries:
-        send_notification([v["detail"] for k, v in final_entries.items()])
+        send_notification([v["detail"] for v in final_entries.values()])
 
     if finished_entries:
         send_finish_notification(finished_entries)
