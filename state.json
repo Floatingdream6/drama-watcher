@@ -125,7 +125,7 @@
           "朴俊勉",
           "车华妍"
         ],
-        "summary": "以韩国传统市场为背景，讲述一群各自带著伤痛的人们相遇后，逐渐成为比家人更像家人的存在。只为生存和金钱向前冲的现实主义债权催收律师，在与市场居民相处的过程中，重新体会爱情、家庭与人情的真正意义",
+        "summary": "以韩国传统市场为背景，讲述一群各自带著伤痛的人们相遇后，逐渐成为比家人更像家人的存在。只为生存和金钱向前冲的现实主义债权催收律师，在与市场居民相处的过程中，重新体会爱情、家庭与人情的真正意义。",
         "poster_path": "/bj1k5KK6xZPkrNTAyFYy9RV5Cly.jpg",
         "platform_logo_path": "/7KzMozIYj58zKLMAaybYxWUWjdg.png",
         "source_url": "https://www.themoviedb.org/tv/326902?language=zh-CN",
@@ -541,7 +541,7 @@
       "first_air_date": "2027-01-25",
       "detail": {
         "tmdb_id": 315779,
-        "name": "诱惑的罗曼史",
+        "name": "不惑的罗曼史",
         "release_date": "2027-01-25",
         "cast": [
           "郑敬淏",
@@ -559,7 +559,7 @@
           "KR"
         ],
         "original_language": "ko",
-        "total_episodes": 1,
+        "total_episodes": 12,
         "status": "Returning Series",
         "last_air_date": null,
         "last_ep_num": 0,
@@ -640,6 +640,37 @@
         "is_new": false
       }
     },
+    "tmdb:324290": {
+      "first_air_date": "2026-12-30",
+      "detail": {
+        "tmdb_id": 324290,
+        "name": "听银",
+        "release_date": "2026-12-30",
+        "cast": [
+          "官鸿",
+          "赵晴"
+        ],
+        "summary": "该剧以女主楚听银的成长逆袭为主线，讲述她为结束乱世、重塑世道，从菜人一步步登上帝位的传奇人生，而男主沈念璋始终守护左右，甘为她手中最沉默的利刃，在权谋与杀伐中互为后盾。",
+        "poster_path": "",
+        "platform_logo_path": "/iE3rtBcUfWGiJosaZv2TroBxEZz.png",
+        "source_url": "https://www.themoviedb.org/tv/324290?language=zh-CN",
+        "platform": "芒果TV",
+        "country": "中国大陆",
+        "origin_country_codes": [
+          "CN"
+        ],
+        "original_language": "zh",
+        "total_episodes": 1,
+        "status": "In Production",
+        "last_air_date": null,
+        "last_ep_num": 0,
+        "last_ep_date": "",
+        "next_ep_date": "",
+        "is_variety": false,
+        "kind": "cn",
+        "is_new": true
+      }
+    },
     "tmdb:290897": {
       "first_air_date": "2026-12-31",
       "detail": {
@@ -675,7 +706,7 @@
         "next_ep_date": "2026-12-31",
         "is_variety": false,
         "kind": "cn",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:294442": {
