@@ -8,62 +8,12 @@ X-WR-TIMEZONE:Asia/Shanghai
 REFRESH-INTERVAL;VALUE=DURATION:PT1H
 X-PUBLISHED-TTL:PT1H
 BEGIN:VEVENT
-UID:tmdb:337989-20261227@drama-watcher
-DTSTAMP:20261227T084240Z
-DTSTART;TZID=Asia/Shanghai:20261227T200000
-DTEND;TZID=Asia/Shanghai:20261227T220000
-SUMMARY:[国产剧] 万相之王 首播
-DESCRIPTION:📺 平台：爱奇艺\n📚 集数：全 36 集\n🎭 演员
- ：\n\n📝 简介：\n神州大陆大夏国五大府之一的洛岚府
- ，因两位府主离奇失踪走向衰落。少府主李洛虽然天赋
- 超绝，生来便有三个相宫，却因天生空相性，修行举步
- 维艰。而他从小定下婚约的姜青娥身具九品光明相，天
- 资卓绝。意识到彼此的差距，李洛本想解约退婚，却遭
- 到姜青娥拒绝。十七岁生日当天，李洛取走父母留下的
- 秘宝，获得水光相，代价是一夜白头透支寿命，若想延
- 寿，需在五年内达到封侯境……\n\n🔗 详情链接：https:/
- /www.themoviedb.org/tv/337989?language=zh-CN
-END:VEVENT
-BEGIN:VEVENT
-UID:tmdb:346678-20261227@drama-watcher
-DTSTAMP:20261227T084240Z
-DTSTART;TZID=Asia/Shanghai:20261227T200000
-DTEND;TZID=Asia/Shanghai:20261227T220000
-SUMMARY:[国产剧] 守护大三巴 首播
-DESCRIPTION:📺 平台：暂无数据\n📚 集数：全 1 集\n🎭 演
- 员：\n\n📝 简介：\n在澳门回归祖国27周年之际，由哔哩
- 哔哩和中广天择出品，中共长沙市委宣传部和长沙广播
- 电视台（集团）联合出品，澳门特别行政区保安司司长
- 办公室、澳门特别行政区海关、澳门特别行政区治安警
- 察局、澳门特别行政区司法警察局、澳门特别行政区消
- 防局全程指导的首档中国澳门全景式警务纪实节目《守
- 护大三巴》，以多维角度，多线故事展现守护新故事。 
-  节目将深入各大守护场景，驻守大三巴、金光大道等地
- 标场地，用守护者的视角讲述澳门特色风情，大都市的
- 文化碰撞，回归二十七载的时代变迁，记录真实而生动
- 的守护日常，呈现多元化的澳门故事。节目延续IP纪实
- 底色和鲜活表达，沉浸式跟警拍摄，第一视角展现不同
- 职务、不同年龄、不同经历的澳门警察、关员、消防员
- ，为守护繁荣和平安奔赴向前！\n\n🔗 详情链接：https:/
- /www.themoviedb.org/tv/346678?language=zh-CN
-END:VEVENT
-BEGIN:VEVENT
-UID:tmdb:347124-20261227@drama-watcher
-DTSTAMP:20261227T084240Z
-DTSTART;TZID=Asia/Shanghai:20261227T200000
-DTEND;TZID=Asia/Shanghai:20261227T220000
-SUMMARY:[国产剧] 请原地结婚 首播
-DESCRIPTION:📺 平台：暂无数据\n📚 集数：全 1 集\n🎭 演
- 员：\n\n📝 简介：\n\n\n🔗 详情链接：https://www.themoviedb.
- org/tv/347124?language=zh-CN
-END:VEVENT
-BEGIN:VEVENT
 UID:tmdb:286160-20261228@drama-watcher
-DTSTAMP:20261227T084240Z
+DTSTAMP:20261227T182412Z
 DTSTART;TZID=Asia/Shanghai:20261228T200000
 DTEND;TZID=Asia/Shanghai:20261228T220000
 SUMMARY:[国产剧] 美顺与长生 首播
-DESCRIPTION:📺 平台：芒果TV\n📚 集数：全 1 集\n🎭 演员
+DESCRIPTION:📺 平台：芒果TV\n📚 集数：全 20 集\n🎭 演员
  ：黄轩\, 刘浩存\, 林晓杰\, 杨立新\, 王鸥\, 罗海琼\n\n
  📝 简介：\n　　1978年夏，北大荒知青点，一个名叫赵
  长生（黄轩 饰）的男孩奔跑在无边无际的麦田上，他的
@@ -82,7 +32,7 @@ DESCRIPTION:📺 平台：芒果TV\n📚 集数：全 1 集\n🎭 演员
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:282894-20261229@drama-watcher
-DTSTAMP:20261227T084240Z
+DTSTAMP:20261227T182412Z
 DTSTART;TZID=Asia/Shanghai:20261229T200000
 DTEND;TZID=Asia/Shanghai:20261229T220000
 SUMMARY:[国产剧] 士兵荣耀 首播
@@ -95,7 +45,7 @@ DESCRIPTION:📺 平台：腾讯视频\n📚 集数：全 1 集\n🎭 演
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:322407-20261230@drama-watcher
-DTSTAMP:20261227T084240Z
+DTSTAMP:20261227T182412Z
 DTSTART;TZID=Asia/Shanghai:20261230T200000
 DTEND;TZID=Asia/Shanghai:20261230T220000
 SUMMARY:[韩剧] 朴汉浩的助理 首播
@@ -116,11 +66,11 @@ DESCRIPTION:📺 平台：wavve\n📚 集数：全 10 集\n🎭 演员：
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:324290-20261230@drama-watcher
-DTSTAMP:20261227T084240Z
+DTSTAMP:20261227T182412Z
 DTSTART;TZID=Asia/Shanghai:20261230T200000
 DTEND;TZID=Asia/Shanghai:20261230T220000
 SUMMARY:[国产剧] 听银 首播
-DESCRIPTION:📺 平台：芒果TV\n📚 集数：全 1 集\n🎭 演员
+DESCRIPTION:📺 平台：芒果TV\n📚 集数：全 3 集\n🎭 演员
  ：官鸿\, 赵晴\n\n📝 简介：\n该剧以女主楚听银的成长
  逆袭为主线，讲述她为结束乱世、重塑世道，从菜人一
  步步登上帝位的传奇人生，而男主沈念璋始终守护左右
@@ -130,7 +80,7 @@ DESCRIPTION:📺 平台：芒果TV\n📚 集数：全 1 集\n🎭 演员
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:290897-20261231@drama-watcher
-DTSTAMP:20261227T084240Z
+DTSTAMP:20261227T182412Z
 DTSTART;TZID=Asia/Shanghai:20261231T200000
 DTEND;TZID=Asia/Shanghai:20261231T220000
 SUMMARY:[国产剧] 我们生活在南京 首播
@@ -147,7 +97,7 @@ DESCRIPTION:📺 平台：优酷\n📚 集数：全 1 集\n🎭 演员：
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:338603-20261231@drama-watcher
-DTSTAMP:20261227T084240Z
+DTSTAMP:20261227T182412Z
 DTSTART;TZID=Asia/Shanghai:20261231T200000
 DTEND;TZID=Asia/Shanghai:20261231T220000
 SUMMARY:[韩剧] Muhan Company: HAWASOO Never Die 首播
@@ -158,7 +108,7 @@ DESCRIPTION:📺 平台：wavve\n📚 集数：全 1 集\n🎭 演员：Pa
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:346632-20261231@drama-watcher
-DTSTAMP:20261227T084240Z
+DTSTAMP:20261227T182412Z
 DTSTART;TZID=Asia/Shanghai:20261231T200000
 DTEND;TZID=Asia/Shanghai:20261231T220000
 SUMMARY:[韩剧] 同居守则 首播
@@ -168,8 +118,24 @@ DESCRIPTION:📺 平台：True Film\n📚 集数：全 2 集\n🎭 演员
  w.themoviedb.org/tv/346632?language=zh-CN
 END:VEVENT
 BEGIN:VEVENT
+UID:tmdb:347120-20261231@drama-watcher
+DTSTAMP:20261227T182412Z
+DTSTART;TZID=Asia/Shanghai:20261231T200000
+DTEND;TZID=Asia/Shanghai:20261231T220000
+SUMMARY:[国产剧] Immortals Over Mortal Love 首播
+DESCRIPTION:📺 平台：暂无数据\n📚 集数：全 1 集\n🎭 演
+ 员：Shen Yujie\, Chen Heyi\, Qin Tianyu\n\n📝 简介：\nLu Yang is k
+ illed after fighting the ancient demoness Huang Doudou\, only to wake up 
+ and find himself time-traveled back to the year he took the immortal exam
+ . Relying on his fragmented memories\, he tries to avoid the exam to chan
+ ge his tragic fate\, but accidentally summons the ancient demoness Huang 
+ Doudou and is forced to form a symbiotic bond with her\, linking their fa
+ tes ever since.\n\n🔗 详情链接：https://www.themoviedb.org/tv/3471
+ 20?language=zh-CN
+END:VEVENT
+BEGIN:VEVENT
 UID:tmdb:294442-20270101@drama-watcher
-DTSTAMP:20261227T084240Z
+DTSTAMP:20261227T182412Z
 DTSTART;TZID=Asia/Shanghai:20270101T200000
 DTEND;TZID=Asia/Shanghai:20270101T220000
 SUMMARY:[国产剧] 芳名三九 首播
@@ -192,7 +158,7 @@ DESCRIPTION:📺 平台：腾讯视频\n📚 集数：全 1 集\n🎭 演
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:314941-20270104@drama-watcher
-DTSTAMP:20261227T084240Z
+DTSTAMP:20261227T182412Z
 DTSTART;TZID=Asia/Shanghai:20270104T200000
 DTEND;TZID=Asia/Shanghai:20270104T220000
 SUMMARY:[韩剧] R.P.M.特务重启 首播
@@ -205,7 +171,7 @@ DESCRIPTION:📺 平台：tvN\n📚 集数：全 12 集\n🎭 演员：车
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:326902-20270104@drama-watcher
-DTSTAMP:20261227T084240Z
+DTSTAMP:20261227T182412Z
 DTSTART;TZID=Asia/Shanghai:20270104T200000
 DTEND;TZID=Asia/Shanghai:20270104T220000
 SUMMARY:[韩剧] 乡村恋曲 首播
@@ -221,7 +187,7 @@ DESCRIPTION:📺 平台：TV Chosun\n📚 集数：全 12 集\n🎭 演员
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:248334-20270106@drama-watcher
-DTSTAMP:20261227T084240Z
+DTSTAMP:20261227T182412Z
 DTSTART;TZID=Asia/Shanghai:20270106T200000
 DTEND;TZID=Asia/Shanghai:20270106T220000
 SUMMARY:[韩剧] 魅惑 首播
@@ -234,7 +200,7 @@ DESCRIPTION:📺 平台：Disney+\n📚 集数：全 9 集\n🎭 演员：
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:344271-20270107@drama-watcher
-DTSTAMP:20261227T084240Z
+DTSTAMP:20261227T182412Z
 DTSTART;TZID=Asia/Shanghai:20270107T200000
 DTEND;TZID=Asia/Shanghai:20270107T220000
 SUMMARY:[韩剧] 터치 미 낫 首播
@@ -247,7 +213,7 @@ DESCRIPTION:📺 平台：Channel A\n📚 集数：全 1 集\n🎭 演员
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:345905-20270109@drama-watcher
-DTSTAMP:20261227T084240Z
+DTSTAMP:20261227T182412Z
 DTSTART;TZID=Asia/Shanghai:20270109T200000
 DTEND;TZID=Asia/Shanghai:20270109T220000
 SUMMARY:[国产剧] 演讲与口才 S3-B寒假班 首播
@@ -258,7 +224,7 @@ DESCRIPTION:📺 平台：暂无数据\n📚 集数：全 54 集\n🎭 演
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:343156-20270113@drama-watcher
-DTSTAMP:20261227T084240Z
+DTSTAMP:20261227T182412Z
 DTSTART;TZID=Asia/Shanghai:20270113T200000
 DTEND;TZID=Asia/Shanghai:20270113T220000
 SUMMARY:[韩剧] Shinbi House 首播
@@ -270,7 +236,7 @@ DESCRIPTION:📺 平台：暂无数据\n📚 集数：全 1 集\n🎭 演
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:322377-20270114@drama-watcher
-DTSTAMP:20261227T084240Z
+DTSTAMP:20261227T182412Z
 DTSTART;TZID=Asia/Shanghai:20270114T200000
 DTEND;TZID=Asia/Shanghai:20270114T220000
 SUMMARY:[韩剧] 无法行走的腿 首播
@@ -287,7 +253,7 @@ DESCRIPTION:📺 平台：Lezhin Snack\n📚 集数：全 1 集\n🎭 演
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:293611-20270115@drama-watcher
-DTSTAMP:20261227T084240Z
+DTSTAMP:20261227T182412Z
 DTSTART;TZID=Asia/Shanghai:20270115T200000
 DTEND;TZID=Asia/Shanghai:20270115T220000
 SUMMARY:[韩剧] 觉醒 首播
@@ -304,7 +270,7 @@ DESCRIPTION:📺 平台：SBS\n📚 集数：全 12 集\n🎭 演员：李
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:303655-20270116@drama-watcher
-DTSTAMP:20261227T084240Z
+DTSTAMP:20261227T182412Z
 DTSTART;TZID=Asia/Shanghai:20270116T200000
 DTEND;TZID=Asia/Shanghai:20270116T220000
 SUMMARY:[韩剧] 在议员的保佑之下 首播
@@ -319,7 +285,7 @@ DESCRIPTION:📺 平台：tvN\n📚 集数：全 16 集\n🎭 演员：金
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:345035-20270118@drama-watcher
-DTSTAMP:20261227T084240Z
+DTSTAMP:20261227T182412Z
 DTSTART;TZID=Asia/Shanghai:20270118T200000
 DTEND;TZID=Asia/Shanghai:20270118T220000
 SUMMARY:[韩剧] 被禁止的女人 首播
@@ -331,7 +297,7 @@ DESCRIPTION:📺 平台：KBS2\n📚 集数：全 1 集\n🎭 演员：吴
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:346620-20270118@drama-watcher
-DTSTAMP:20261227T084240Z
+DTSTAMP:20261227T182412Z
 DTSTART;TZID=Asia/Shanghai:20270118T200000
 DTEND;TZID=Asia/Shanghai:20270118T220000
 SUMMARY:[韩剧] 孝女九福 首播
@@ -344,7 +310,7 @@ DESCRIPTION:📺 平台：MBC\n📚 集数：全 1 集\n🎭 演员：金
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:317576-20270121@drama-watcher
-DTSTAMP:20261227T084240Z
+DTSTAMP:20261227T182412Z
 DTSTART;TZID=Asia/Shanghai:20270121T200000
 DTEND;TZID=Asia/Shanghai:20270121T220000
 SUMMARY:[韩剧] 你受到过不公平对待吗？ 首播
@@ -359,7 +325,7 @@ DESCRIPTION:📺 平台：Heavenly\n📚 集数：全 1 集\n🎭 演员
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:311714-20270123@drama-watcher
-DTSTAMP:20261227T084240Z
+DTSTAMP:20261227T182412Z
 DTSTART;TZID=Asia/Shanghai:20270123T200000
 DTEND;TZID=Asia/Shanghai:20270123T220000
 SUMMARY:[韩剧] 金真情迷 首播
@@ -373,7 +339,7 @@ DESCRIPTION:📺 平台：JTBC\n📚 集数：全 12 集\n🎭 演员：
 END:VEVENT
 BEGIN:VEVENT
 UID:tmdb:315779-20270125@drama-watcher
-DTSTAMP:20261227T084240Z
+DTSTAMP:20261227T182412Z
 DTSTART;TZID=Asia/Shanghai:20270125T200000
 DTEND;TZID=Asia/Shanghai:20270125T220000
 SUMMARY:[韩剧] 不惑的罗曼史 首播

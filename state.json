@@ -570,41 +570,6 @@
         "is_new": false
       }
     },
-    "tmdb:286160": {
-      "first_air_date": "2026-12-28",
-      "detail": {
-        "tmdb_id": 286160,
-        "name": "美顺与长生",
-        "release_date": "2026-12-28",
-        "cast": [
-          "黄轩",
-          "刘浩存",
-          "林晓杰",
-          "杨立新",
-          "王鸥",
-          "罗海琼"
-        ],
-        "summary": "　　1978年夏，北大荒知青点，一个名叫赵长生（黄轩 饰）的男孩奔跑在无边无际的麦田上，他的命运因为一把生锈的镰刀发生巨变。长生受伤感染，虽然挽回了生命，心智却永远停留在了孩童时代，只有一颗纯净的心伴随他继续生活。成年后，他与一名善良的农村姑娘刘美顺（刘浩存 饰）相识相知相守，共同走过了人生数十载。所谓傻人有傻福，美顺和长生在现实生活的百般锤炼下，相濡以沫努力经营着自己的小家，他们也一度痛失工作、家产、挚爱，历经着人生的大起大落，但他们却始终以不抱怨的态度面对人生，鲜少计较失去，珍惜现在拥有。二人的温暖和善良，也影响了在变故中走散的家人们，以及误入迷途的朋友们重新找回人生的真谛。",
-        "poster_path": "/sMYSDPQ4WAnXBA0lGMAGFGmwLQ.jpg",
-        "platform_logo_path": "/iE3rtBcUfWGiJosaZv2TroBxEZz.png",
-        "source_url": "https://www.themoviedb.org/tv/286160?language=zh-CN",
-        "platform": "芒果TV",
-        "country": "中国大陆",
-        "origin_country_codes": [
-          "CN"
-        ],
-        "original_language": "zh",
-        "total_episodes": 1,
-        "status": "Returning Series",
-        "last_air_date": null,
-        "last_ep_num": 0,
-        "last_ep_date": "",
-        "next_ep_date": "2026-12-28",
-        "is_variety": false,
-        "kind": "cn",
-        "is_new": false
-      }
-    },
     "tmdb:282894": {
       "first_air_date": "2026-12-29",
       "detail": {
@@ -660,12 +625,44 @@
           "CN"
         ],
         "original_language": "zh",
-        "total_episodes": 1,
+        "total_episodes": 3,
         "status": "In Production",
         "last_air_date": null,
         "last_ep_num": 0,
         "last_ep_date": "",
-        "next_ep_date": "",
+        "next_ep_date": "2026-12-30",
+        "is_variety": false,
+        "kind": "cn",
+        "is_new": false
+      }
+    },
+    "tmdb:347120": {
+      "first_air_date": "2026-12-31",
+      "detail": {
+        "tmdb_id": 347120,
+        "name": "Immortals Over Mortal Love",
+        "release_date": "2026-12-31",
+        "cast": [
+          "Shen Yujie",
+          "Chen Heyi",
+          "Qin Tianyu"
+        ],
+        "summary": "Lu Yang is killed after fighting the ancient demoness Huang Doudou, only to wake up and find himself time-traveled back to the year he took the immortal exam. Relying on his fragmented memories, he tries to avoid the exam to change his tragic fate, but accidentally summons the ancient demoness Huang Doudou and is forced to form a symbiotic bond with her, linking their fates ever since.",
+        "poster_path": "",
+        "platform_logo_path": "",
+        "source_url": "https://www.themoviedb.org/tv/347120?language=zh-CN",
+        "platform": "暂无数据",
+        "country": "中国大陆",
+        "origin_country_codes": [
+          "CN"
+        ],
+        "original_language": "zh",
+        "total_episodes": 1,
+        "status": "Returning Series",
+        "last_air_date": null,
+        "last_ep_num": 0,
+        "last_ep_date": "",
+        "next_ep_date": "2026-12-31",
         "is_variety": false,
         "kind": "cn",
         "is_new": true
@@ -774,5 +771,5 @@
     }
   },
   "tracking": {},
-  "premiere_check_date": "2026-12-27"
+  "premiere_check_date": "2026-12-28"
 }
