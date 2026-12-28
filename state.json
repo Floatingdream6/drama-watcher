@@ -20,7 +20,7 @@
           "尹德基"
         ],
         "summary": "7年前，连环杀手“August”所制造的孤儿院惨案的唯一幸存者白灿率，为了寻找“August”，伪装成UM武器公司理事朴汉浩的助理入职。冷酷且难以捉摸的UM对灿率表现出异乎寻常的执着，而灿率也在这样的汉浩身上感受到一种无法解释的熟悉感。随着对灿率产生兴趣的国民演员Popular也随之登场，三人的关系开始变得错综复杂。伴随着失去的记忆而浮出水面的两个男人的过去，以及围绕着“August”的巨大秘密。为了复仇而活的男人，与想要让这样的男人活下去的男人。始于不同目的的危险关系，不知不觉间变成了非守护彼此不可的爱情。",
-        "poster_path": "/faDUdylqBnxUnrrB0oyofPhubqw.jpg",
+        "poster_path": "/9yGB0RTaOukE6Y3dynKwuYAiBJw.jpg",
         "platform_logo_path": "/13a2E9fbpRtQrQgfb9UCNWZcM2O.png",
         "source_url": "https://www.themoviedb.org/tv/322407?language=zh-CN",
         "platform": "wavve",
@@ -173,7 +173,7 @@
         ],
         "original_language": "ko",
         "total_episodes": 12,
-        "status": "In Production",
+        "status": "Returning Series",
         "last_air_date": null,
         "last_ep_num": 0,
         "last_ep_date": "",
@@ -228,7 +228,7 @@
           "徐河正"
         ],
         "summary": "一对男女因一段奇特的命运联系在一起——他们之间的身体接触会让他们离死亡更近一步——他们试图将这段持续了500年的苦涩而不幸的缘分转化为爱情。",
-        "poster_path": "/qFAuhtm2tGCFuXKbN3goGaqqSl.jpg",
+        "poster_path": "/61fDeT2LCPe6eOfGtr6HZ6xu98i.jpg",
         "platform_logo_path": "/dxkyUIWLx35BEp6TElOWs8WAPeU.png",
         "source_url": "https://www.themoviedb.org/tv/344271?language=zh-CN",
         "platform": "Channel A",
@@ -446,7 +446,12 @@
           "率滨",
           "申容锡",
           "郑善京",
-          "李花兼"
+          "李花兼",
+          "李现瞋",
+          "朴正哲",
+          "文喜京",
+          "정소영",
+          "李妍度"
         ],
         "summary": "讲述以假身份成为财阀家儿媳的母亲与为复仇试图击垮她世界的女儿之间交织的家庭复仇故事。",
         "poster_path": "/sPn4krI2aziARH9us0cZQixwt28.jpg",
@@ -570,6 +575,39 @@
         "is_new": false
       }
     },
+    "tmdb:347218": {
+      "first_air_date": "2026-12-29",
+      "detail": {
+        "tmdb_id": 347218,
+        "name": "孤勇者",
+        "release_date": "2026-12-29",
+        "cast": [
+          "张铎",
+          "谢甜甜",
+          "王玲玲",
+          "李炎峰"
+        ],
+        "summary": "湘江战役后，红军钟海樵头部负伤失忆，持红绳钥匙潜入岱县寻找接头人“三妹”，护送西药。他潜伏济世堂，与韩娟相依，周旋多方敌人，在连环圈套里博弈，无名英雄以命护药，用牺牲完成任务。",
+        "poster_path": "/vaLjj5zeKM73yHBVsKPRhsddPuG.jpg",
+        "platform_logo_path": "/fNxBFqWr7eWEgNeBDvvCxsSItXx.png",
+        "source_url": "https://www.themoviedb.org/tv/347218?language=zh-CN",
+        "platform": "爱奇艺",
+        "country": "中国大陆",
+        "origin_country_codes": [
+          "CN"
+        ],
+        "original_language": "zh",
+        "total_episodes": 1,
+        "status": "Returning Series",
+        "last_air_date": null,
+        "last_ep_num": 0,
+        "last_ep_date": "",
+        "next_ep_date": "2026-12-29",
+        "is_variety": false,
+        "kind": "cn",
+        "is_new": true
+      }
+    },
     "tmdb:282894": {
       "first_air_date": "2026-12-29",
       "detail": {
@@ -626,7 +664,7 @@
         ],
         "original_language": "zh",
         "total_episodes": 3,
-        "status": "In Production",
+        "status": "Returning Series",
         "last_air_date": null,
         "last_ep_num": 0,
         "last_ep_date": "",
@@ -634,38 +672,6 @@
         "is_variety": false,
         "kind": "cn",
         "is_new": false
-      }
-    },
-    "tmdb:347120": {
-      "first_air_date": "2026-12-31",
-      "detail": {
-        "tmdb_id": 347120,
-        "name": "Immortals Over Mortal Love",
-        "release_date": "2026-12-31",
-        "cast": [
-          "Shen Yujie",
-          "Chen Heyi",
-          "Qin Tianyu"
-        ],
-        "summary": "Lu Yang is killed after fighting the ancient demoness Huang Doudou, only to wake up and find himself time-traveled back to the year he took the immortal exam. Relying on his fragmented memories, he tries to avoid the exam to change his tragic fate, but accidentally summons the ancient demoness Huang Doudou and is forced to form a symbiotic bond with her, linking their fates ever since.",
-        "poster_path": "",
-        "platform_logo_path": "",
-        "source_url": "https://www.themoviedb.org/tv/347120?language=zh-CN",
-        "platform": "暂无数据",
-        "country": "中国大陆",
-        "origin_country_codes": [
-          "CN"
-        ],
-        "original_language": "zh",
-        "total_episodes": 1,
-        "status": "Returning Series",
-        "last_air_date": null,
-        "last_ep_num": 0,
-        "last_ep_date": "",
-        "next_ep_date": "2026-12-31",
-        "is_variety": false,
-        "kind": "cn",
-        "is_new": true
       }
     },
     "tmdb:290897": {
