@@ -50,7 +50,7 @@
           "郑财赟",
           "李多率"
         ],
-        "summary": "爱不是用言语表达的，而是以另一种方式传递的。",
+        "summary": "在同居满100天之际，一对恋人之间却悄然出现了情感裂痕 。面对恋人对在公共场合牵手等亲密举动的回避，以及从未说出口的“我爱你”，受委屈的一方开始感到这段关系难以维持，两人咫尺天涯的距离感也随之浮出水面。",
         "poster_path": "/z2HD0r13hZsfegCt1rXfBVsFhy1.jpg",
         "platform_logo_path": "/eCvUMNT0NdrJmzHvB8B6apw8mms.png",
         "source_url": "https://www.themoviedb.org/tv/346632?language=zh-CN",
@@ -575,72 +575,35 @@
         "is_new": false
       }
     },
-    "tmdb:347218": {
-      "first_air_date": "2026-12-29",
+    "tmdb:346621": {
+      "first_air_date": "2027-01-28",
       "detail": {
-        "tmdb_id": 347218,
-        "name": "孤勇者",
-        "release_date": "2026-12-29",
+        "tmdb_id": 346621,
+        "name": "我克隆了我的丈夫",
+        "release_date": "2027-01-28",
         "cast": [
-          "张铎",
-          "谢甜甜",
-          "王玲玲",
-          "李炎峰"
+          "崔元明",
+          "刘伊花"
         ],
-        "summary": "湘江战役后，红军钟海樵头部负伤失忆，持红绳钥匙潜入岱县寻找接头人“三妹”，护送西药。他潜伏济世堂，与韩娟相依，周旋多方敌人，在连环圈套里博弈，无名英雄以命护药，用牺牲完成任务。",
-        "poster_path": "/vaLjj5zeKM73yHBVsKPRhsddPuG.jpg",
-        "platform_logo_path": "/fNxBFqWr7eWEgNeBDvvCxsSItXx.png",
-        "source_url": "https://www.themoviedb.org/tv/347218?language=zh-CN",
-        "platform": "爱奇艺",
-        "country": "中国大陆",
+        "summary": "韩柱与艺璃是一对外貌、财力与爱情兼具的完美夫妻。然而某天，艺璃却向韩柱坦白，为了满足自己内心无法填补的幻想，她需要“另一个韩柱”。经过一番苦恼，夫妻俩决定将与韩柱长得一模一样的机器人“劳埃德”带回家。就这样，同一屋檐下展开了一段奇妙的三角关系。",
+        "poster_path": "",
+        "platform_logo_path": "/3k0z229Qw7yp7CHhMHltpAJMezf.png",
+        "source_url": "https://www.themoviedb.org/tv/346621?language=zh-CN",
+        "platform": "Lezhin Snack",
+        "country": "韩国",
         "origin_country_codes": [
-          "CN"
+          "KR"
         ],
-        "original_language": "zh",
+        "original_language": "ko",
         "total_episodes": 1,
-        "status": "Returning Series",
+        "status": "In Production",
         "last_air_date": null,
         "last_ep_num": 0,
         "last_ep_date": "",
-        "next_ep_date": "2026-12-29",
+        "next_ep_date": "2027-01-28",
         "is_variety": false,
-        "kind": "cn",
+        "kind": "kr",
         "is_new": true
-      }
-    },
-    "tmdb:282894": {
-      "first_air_date": "2026-12-29",
-      "detail": {
-        "tmdb_id": 282894,
-        "name": "士兵荣耀",
-        "release_date": "2026-12-29",
-        "cast": [
-          "陈永胜",
-          "李昀锐",
-          "周皓崎",
-          "鹿骐",
-          "冯满",
-          "周政杰"
-        ],
-        "summary": "本剧讲述了在陆军军事改革后，坦克兵韩甲亮和陆航飞行员陆一航，带领合成战斗群，浴火奋战，砥砺前行，成就新质战斗力的故事。",
-        "poster_path": "/thMYiJCtJQW4gEmDczV2p35gx9n.jpg",
-        "platform_logo_path": "/6Lfll43wYG2eyereOBjpYFRSGs4.png",
-        "source_url": "https://www.themoviedb.org/tv/282894?language=zh-CN",
-        "platform": "腾讯视频",
-        "country": "中国大陆",
-        "origin_country_codes": [
-          "CN"
-        ],
-        "original_language": "zh",
-        "total_episodes": 1,
-        "status": "Returning Series",
-        "last_air_date": null,
-        "last_ep_num": 0,
-        "last_ep_date": "",
-        "next_ep_date": "2026-12-29",
-        "is_variety": false,
-        "kind": "cn",
-        "is_new": false
       }
     },
     "tmdb:324290": {
@@ -654,10 +617,10 @@
           "赵晴"
         ],
         "summary": "该剧以女主楚听银的成长逆袭为主线，讲述她为结束乱世、重塑世道，从菜人一步步登上帝位的传奇人生，而男主沈念璋始终守护左右，甘为她手中最沉默的利刃，在权谋与杀伐中互为后盾。",
-        "poster_path": "",
-        "platform_logo_path": "/iE3rtBcUfWGiJosaZv2TroBxEZz.png",
+        "poster_path": "/9rmKHQ7XEDJUCJM5hr9VdZbZ2ve.jpg",
+        "platform_logo_path": "/fNxBFqWr7eWEgNeBDvvCxsSItXx.png",
         "source_url": "https://www.themoviedb.org/tv/324290?language=zh-CN",
-        "platform": "芒果TV",
+        "platform": "爱奇艺",
         "country": "中国大陆",
         "origin_country_codes": [
           "CN"
@@ -777,5 +740,5 @@
     }
   },
   "tracking": {},
-  "premiere_check_date": "2026-12-28"
+  "premiere_check_date": "2026-12-29"
 }
