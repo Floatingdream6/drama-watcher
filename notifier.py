@@ -66,11 +66,14 @@ def _single_entry_html(e: dict, show_platform: bool = True) -> str:
     if show_platform:
         l_url = logo_url(e)
         if l_url:
+            # 🌟 恢复强制同行 + 固定高度 18px，防止 Wavve 这类大 Logo 换行
             block += (
-                "<div style='margin-bottom:8px;white-space:nowrap;'>"
-                "📺 <b>平台</b>："
-                f"<img src='{l_url}' style='max-height:18px;max-width:120px;"
-                "vertical-align:middle;margin-left:4px;' referrerpolicy='no-referrer'/></div>"
+                "<div style='margin-bottom:8px;display:flex;align-items:center;white-space:nowrap;line-height:18px;'>"
+                "<span>📺 <b>平台</b>：</span>"
+                f"<img src='{l_url}' height='18' "
+                "style='display:inline-block!important;height:18px!important;width:auto!important;"
+                "max-width:110px!important;max-height:18px!important;object-fit:contain;"
+                "vertical-align:middle;margin-left:4px;margin-bottom:2px;' referrerpolicy='no-referrer'/></div>"
             )
         else:
             block += f"<div style='margin-bottom:8px;'>📺 <b>平台</b>：{get_platform_name(e.get('platform'))}</div>"
@@ -108,7 +111,7 @@ def _platform_header(p_name: str, p_entries: list) -> str:
             "<div style='text-align:left;margin:16px 0 10px 0;"
             "border-bottom:2px solid #eee;padding-bottom:8px;'>"
             f"<img src='{l_url}' width='140' "
-            "style='max-height:40px;object-fit:contain;' referrerpolicy='no-referrer'/></div>"
+            "style='max-height:40px!important;object-fit:contain;' referrerpolicy='no-referrer'/></div>"
         )
     return (
         "<h2 style='text-align:left;margin:16px 0 10px 0;color:#111!important;"
@@ -194,11 +197,9 @@ def send_notification(entries: list):
     kr_new = [e for e in kr_entries if e.get("is_new")]
     kr_waiting = [e for e in kr_entries if not e.get("is_new")]
 
-    # 国产剧：新定档、已定档待播 各自一条
     _send_cn_entries(push_url, cn_new, "国产剧新定档")
     _send_cn_entries(push_url, cn_waiting, "国产剧待播")
 
-    # 韩剧：新定档、已定档待播 各自一条
     _send_kr_entries(push_url, kr_new, "韩剧新定档")
     _send_kr_entries(push_url, kr_waiting, "韩剧待播")
 
@@ -228,10 +229,12 @@ def _single_finish_entry(e: dict) -> str:
     l_url = logo_url(e)
     if l_url:
         block += (
-            "<div style='margin-bottom:8px;white-space:nowrap;'>"
-            "📺 <b>平台</b>："
-            f"<img src='{l_url}' style='max-height:18px;max-width:120px;"
-            "vertical-align:middle;margin-left:4px;' referrerpolicy='no-referrer'/></div>"
+            "<div style='margin-bottom:8px;display:flex;align-items:center;white-space:nowrap;line-height:18px;'>"
+            "<span>📺 <b>平台</b>：</span>"
+            f"<img src='{l_url}' height='18' "
+            "style='display:inline-block!important;height:18px!important;width:auto!important;"
+            "max-width:110px!important;max-height:18px!important;object-fit:contain;"
+            "vertical-align:middle;margin-left:4px;margin-bottom:2px;' referrerpolicy='no-referrer'/></div>"
         )
     elif e.get("platform"):
         block += f"<div style='margin-bottom:8px;'>📺 <b>平台</b>：{get_platform_name(e.get('platform'))}</div>"
