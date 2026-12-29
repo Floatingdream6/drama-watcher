@@ -1,45 +1,6 @@
 {
   "_initialized": true,
   "notified": {
-    "tmdb:322407": {
-      "first_air_date": "2026-12-30",
-      "detail": {
-        "tmdb_id": 322407,
-        "name": "박한후의 매니저",
-        "release_date": "2026-12-30",
-        "cast": [
-          "李京元",
-          "朴相河",
-          "曺瓒铉",
-          "崔民规",
-          "朴冠宇",
-          "韩宗奎",
-          "金南镇",
-          "韩在贤",
-          "尹灿",
-          "尹德基"
-        ],
-        "summary": "7年前，连环杀手“August”所制造的孤儿院惨案的唯一幸存者白灿率，为了寻找“August”，伪装成UM武器公司理事韩UM的助理入职。冷酷且难以捉摸的UM对灿率表现出异乎寻常的执着，而灿率也在这样的UM身上感受到一种无法解释的熟悉感。随着对灿率产生兴趣的国民演员Popular也随之登场，三人的关系开始变得错综复杂。伴随着失去的记忆而浮出水面的两个男人的过去，以及围绕着“August”的巨大秘密。为了复仇而活的男人，与想要让这样的男人活下去的男人。始于不同目的的危险关系，不知不觉间变成了非守护彼此不可的爱情。",
-        "poster_path": "/9yGB0RTaOukE6Y3dynKwuYAiBJw.jpg",
-        "platform_logo_path": "/13a2E9fbpRtQrQgfb9UCNWZcM2O.png",
-        "source_url": "https://www.themoviedb.org/tv/322407?language=zh-CN",
-        "platform": "wavve",
-        "country": "韩国",
-        "origin_country_codes": [
-          "KR"
-        ],
-        "original_language": "ko",
-        "total_episodes": 10,
-        "status": "Returning Series",
-        "last_air_date": null,
-        "last_ep_num": 0,
-        "last_ep_date": "",
-        "next_ep_date": "2026-12-30",
-        "is_variety": false,
-        "kind": "kr",
-        "is_new": false
-      }
-    },
     "tmdb:346632": {
       "first_air_date": "2026-12-31",
       "detail": {
@@ -292,7 +253,7 @@
       "first_air_date": "2027-01-14",
       "detail": {
         "tmdb_id": 322377,
-        "name": "无法行走的腿",
+        "name": "停下脚步的双腿",
         "release_date": "2027-01-14",
         "cast": [
           "徐理韩",
@@ -303,7 +264,7 @@
           "沈宇道"
         ],
         "summary": "前拳击手权秀英因腿伤和父亲留下的债务，与高利贷组织首领朴泰胜产生了交集。原本彼此戒备、互相憎恨的两人，在经历了种种事件后，逐渐对彼此产生了特殊的感情。然而，随着组织间的矛盾以及过往秘密的揭开，两人的关系陷入了危机。这是一部描绘两个男人在暴力、执念与背叛中逐渐领悟真爱的BL爱情剧。",
-        "poster_path": "/f0rfOS4VINEQjIVSt3etcgTSBm4.jpg",
+        "poster_path": "/aBauJxk6lgRIW1dIdPoPgtwX9Io.jpg",
         "platform_logo_path": "/3k0z229Qw7yp7CHhMHltpAJMezf.png",
         "source_url": "https://www.themoviedb.org/tv/322377?language=zh-CN",
         "platform": "Lezhin Snack",
@@ -606,35 +567,86 @@
         "is_new": false
       }
     },
-    "tmdb:324290": {
-      "first_air_date": "2026-12-30",
+    "tmdb:340775": {
+      "first_air_date": "2027-01-29",
       "detail": {
-        "tmdb_id": 324290,
-        "name": "听银",
-        "release_date": "2026-12-30",
+        "tmdb_id": 340775,
+        "name": "Ashfall",
+        "release_date": "2027-01-29",
         "cast": [
-          "官鸿",
-          "赵晴"
+          "Lee Seung-gi",
+          "Ji Chang-wook",
+          "Cho Jin-woong",
+          "Ham Eun-jung",
+          "Uhm Hyun-kyung",
+          "Lee Sang-yi",
+          "Kim Eui-sung",
+          "Ahn Nae-sang",
+          "Kim Sung-kyun",
+          "Cha Seo-won",
+          "Jeon Seong-woo",
+          "Hong Jong-hyun",
+          "Yoo Jin-seok",
+          "Yoon Sun-woo",
+          "Song Ye-bin",
+          "Kim Ji-hoon",
+          "Jung Min-ah",
+          "Byeon Woo-seok",
+          "Hong Ju-won",
+          "Kim Han-sang"
         ],
-        "summary": "该剧以女主楚听银的成长逆袭为主线，讲述她为结束乱世、重塑世道，从菜人一步步登上帝位的传奇人生，而男主沈念璋始终守护左右，甘为她手中最沉默的利刃，在权谋与杀伐中互为后盾。",
-        "poster_path": "/9rmKHQ7XEDJUCJM5hr9VdZbZ2ve.jpg",
-        "platform_logo_path": "/fNxBFqWr7eWEgNeBDvvCxsSItXx.png",
-        "source_url": "https://www.themoviedb.org/tv/324290?language=zh-CN",
-        "platform": "爱奇艺",
-        "country": "中国大陆",
+        "summary": "",
+        "poster_path": "",
+        "platform_logo_path": "",
+        "source_url": "https://www.themoviedb.org/tv/340775?language=zh-CN",
+        "platform": "暂无数据",
+        "country": "韩国",
         "origin_country_codes": [
-          "CN"
+          "KR"
         ],
-        "original_language": "zh",
-        "total_episodes": 3,
-        "status": "Returning Series",
+        "original_language": "ko",
+        "total_episodes": 1,
+        "status": "Planned",
         "last_air_date": null,
         "last_ep_num": 0,
         "last_ep_date": "",
-        "next_ep_date": "2026-12-30",
+        "next_ep_date": "2027-01-29",
         "is_variety": false,
-        "kind": "cn",
-        "is_new": false
+        "kind": "kr",
+        "is_new": true
+      }
+    },
+    "tmdb:316145": {
+      "first_air_date": "2027-01-29",
+      "detail": {
+        "tmdb_id": 316145,
+        "name": "线的法则",
+        "release_date": "2027-01-29",
+        "cast": [
+          "张基龙",
+          "吴正世",
+          "郭时旸",
+          "김민"
+        ],
+        "summary": "既无背景也无靠山，唯有那股神灵附体般的政治嗅觉。凭借这唯一的天赋，他彻底颠覆了职场黑手党的权力游戏，将所谓的‘派系政治’粉碎殆尽。",
+        "poster_path": "",
+        "platform_logo_path": "/pOSCKaZhndUFYtxHXjQOV6xJi1s.png",
+        "source_url": "https://www.themoviedb.org/tv/316145?language=zh-CN",
+        "platform": "MBC",
+        "country": "韩国",
+        "origin_country_codes": [
+          "KR"
+        ],
+        "original_language": "ko",
+        "total_episodes": 1,
+        "status": "In Production",
+        "last_air_date": null,
+        "last_ep_num": 0,
+        "last_ep_date": "",
+        "next_ep_date": "2027-01-29",
+        "is_variety": false,
+        "kind": "kr",
+        "is_new": true
       }
     },
     "tmdb:290897": {
@@ -673,6 +685,34 @@
         "is_variety": false,
         "kind": "cn",
         "is_new": false
+      }
+    },
+    "tmdb:281235": {
+      "first_air_date": "2026-12-31",
+      "detail": {
+        "tmdb_id": 281235,
+        "name": "星门",
+        "release_date": "2026-12-31",
+        "cast": [],
+        "summary": "网络动画《星门》是由腾讯视频，极光TV全网独播的作品， 传说，在那古老的星空深处，伫立着一道血与火侵染的红色之门。复仇之路，武林风骨。",
+        "poster_path": "/97tOjpYL2gyx3aOn3RbzeCYy4He.jpg",
+        "platform_logo_path": "/6Lfll43wYG2eyereOBjpYFRSGs4.png",
+        "source_url": "https://www.themoviedb.org/tv/281235?language=zh-CN",
+        "platform": "腾讯视频",
+        "country": "中国大陆",
+        "origin_country_codes": [
+          "CN"
+        ],
+        "original_language": "zh",
+        "total_episodes": 1,
+        "status": "In Production",
+        "last_air_date": null,
+        "last_ep_num": 0,
+        "last_ep_date": "",
+        "next_ep_date": "",
+        "is_variety": false,
+        "kind": "cn",
+        "is_new": true
       }
     },
     "tmdb:294442": {
@@ -740,5 +780,5 @@
     }
   },
   "tracking": {},
-  "premiere_check_date": "2026-12-29"
+  "premiere_check_date": "2026-12-30"
 }
