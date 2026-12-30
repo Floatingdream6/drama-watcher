@@ -1,72 +1,6 @@
 {
   "_initialized": true,
   "notified": {
-    "tmdb:346632": {
-      "first_air_date": "2026-12-31",
-      "detail": {
-        "tmdb_id": 346632,
-        "name": "同居守则",
-        "release_date": "2026-12-31",
-        "cast": [
-          "郑财赟",
-          "李多率"
-        ],
-        "summary": "在同居满100天之际，一对恋人之间却悄然出现了情感裂痕 。面对恋人对在公共场合牵手等亲密举动的回避，以及从未说出口的“我爱你”，受委屈的一方开始感到这段关系难以维持，两人咫尺天涯的距离感也随之浮出水面。",
-        "poster_path": "/z2HD0r13hZsfegCt1rXfBVsFhy1.jpg",
-        "platform_logo_path": "/eCvUMNT0NdrJmzHvB8B6apw8mms.png",
-        "source_url": "https://www.themoviedb.org/tv/346632?language=zh-CN",
-        "platform": "True Film",
-        "country": "韩国",
-        "origin_country_codes": [
-          "KR"
-        ],
-        "original_language": "ko",
-        "total_episodes": 2,
-        "status": "Returning Series",
-        "last_air_date": null,
-        "last_ep_num": 0,
-        "last_ep_date": "",
-        "next_ep_date": "2026-12-31",
-        "is_variety": false,
-        "kind": "kr",
-        "is_new": false
-      }
-    },
-    "tmdb:338603": {
-      "first_air_date": "2026-12-31",
-      "detail": {
-        "tmdb_id": 338603,
-        "name": "Muhan Company: HAWASOO Never Die",
-        "release_date": "2026-12-31",
-        "cast": [
-          "Park Myung-soo",
-          "Jeong Jun-ha",
-          "Yoon Doo-joon",
-          "Bae Yoon-kyung",
-          "강여정",
-          "Kang Ki-doong"
-        ],
-        "summary": "",
-        "poster_path": "/zTEwG3AuF8tBuIMUyZsEuSeeWrD.jpg",
-        "platform_logo_path": "/13a2E9fbpRtQrQgfb9UCNWZcM2O.png",
-        "source_url": "https://www.themoviedb.org/tv/338603?language=zh-CN",
-        "platform": "wavve",
-        "country": "韩国",
-        "origin_country_codes": [
-          "KR"
-        ],
-        "original_language": "ko",
-        "total_episodes": 1,
-        "status": "Returning Series",
-        "last_air_date": null,
-        "last_ep_num": 0,
-        "last_ep_date": "",
-        "next_ep_date": "2026-12-31",
-        "is_variety": false,
-        "kind": "kr",
-        "is_new": false
-      }
-    },
     "tmdb:347398": {
       "first_air_date": "2027-01-01",
       "detail": {
@@ -95,7 +29,7 @@
         "next_ep_date": "2027-01-01",
         "is_variety": false,
         "kind": "kr",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:326902": {
@@ -365,7 +299,7 @@
           "刘庆秀"
         ],
         "summary": "惨遭暗杀的六选国会议员具英镇化为灵魂，遇上了唯一能听见他声音的九级基层公务员车宰林。为了揭开死亡真相并重回政坛，性格火爆的老牌政客与毫无野心的平凡青年组成奇幻搭档，在尔虞我诈的政治风暴中展开一场幽默犀利的复仇与逆袭。",
-        "poster_path": "/mhbznNyj1tIOKCLtB0cF5P3UnWu.jpg",
+        "poster_path": "/q7wSoKuaVge1ljFAYggN014yS4W.jpg",
         "platform_logo_path": "/4iJILrndsUAvriueBVHe8u0nVqo.png",
         "source_url": "https://www.themoviedb.org/tv/303655?language=zh-CN",
         "platform": "tvN",
@@ -681,56 +615,18 @@
         "is_new": false
       }
     },
-    "tmdb:290897": {
-      "first_air_date": "2026-12-31",
+    "tmdb:347524": {
+      "first_air_date": "2027-01-01",
       "detail": {
-        "tmdb_id": 290897,
-        "name": "我们生活在南京",
-        "release_date": "2026-12-31",
-        "cast": [
-          "张子枫",
-          "马嘉祺",
-          "冯绍峰",
-          "曹炳琨",
-          "吴施乐",
-          "李思博",
-          "尹文萱",
-          "刘增宇",
-          "周奇奇"
-        ],
-        "summary": "普通南京高中生白杨通过一部电台连接到了二十年后人类已经灭绝的末日世界，与整个南京城最后一个存活着的人类——孤独少女半夏相识，通过这场跨越时空的交流，因为信念，因为相信，从一个人连接成一群人的力量，少年少女获知了人类灭亡的真相，携手完成了一场壮烈浪漫的人类自救行动。",
-        "poster_path": "/mR9YC2veEm8Gckm0UJDeMuqhh7g.jpg",
-        "platform_logo_path": "/w2TeR3fvPZ9a617tNIF1oOfyPtk.png",
-        "source_url": "https://www.themoviedb.org/tv/290897?language=zh-CN",
-        "platform": "优酷",
-        "country": "中国大陆",
-        "origin_country_codes": [
-          "CN"
-        ],
-        "original_language": "zh",
-        "total_episodes": 1,
-        "status": "Returning Series",
-        "last_air_date": null,
-        "last_ep_num": 0,
-        "last_ep_date": "",
-        "next_ep_date": "2026-12-31",
-        "is_variety": false,
-        "kind": "cn",
-        "is_new": false
-      }
-    },
-    "tmdb:281235": {
-      "first_air_date": "2026-12-31",
-      "detail": {
-        "tmdb_id": 281235,
-        "name": "星门",
-        "release_date": "2026-12-31",
+        "tmdb_id": 347524,
+        "name": "钱王传奇",
+        "release_date": "2027-01-01",
         "cast": [],
-        "summary": "网络动画《星门》是由腾讯视频，极光TV全网独播的作品， 传说，在那古老的星空深处，伫立着一道血与火侵染的红色之门。复仇之路，武林风骨。",
-        "poster_path": "/97tOjpYL2gyx3aOn3RbzeCYy4He.jpg",
-        "platform_logo_path": "/6Lfll43wYG2eyereOBjpYFRSGs4.png",
-        "source_url": "https://www.themoviedb.org/tv/281235?language=zh-CN",
-        "platform": "腾讯视频",
+        "summary": "出身贫寒的临安盐丁钱镠，凭一身勇武投军起势，在乱世中招贤纳士、平定浙地、造福百姓，却也被迫与野心膨胀的昔日袍泽兵戎相见；面对旧情与家国大义的撕扯，他最终忍痛平叛、守土安民，从草莽英雄成长为一代藩王，亲手拉开吴越王朝的序幕。",
+        "poster_path": "/jYNA6i4YDqTfoJendRaVmwMLsdn.jpg",
+        "platform_logo_path": "",
+        "source_url": "https://www.themoviedb.org/tv/347524?language=zh-CN",
+        "platform": "暂无数据",
         "country": "中国大陆",
         "origin_country_codes": [
           "CN"
@@ -741,10 +637,10 @@
         "last_air_date": null,
         "last_ep_num": 0,
         "last_ep_date": "",
-        "next_ep_date": "2026-12-31",
+        "next_ep_date": "2027-01-01",
         "is_variety": false,
         "kind": "cn",
-        "is_new": false
+        "is_new": true
       }
     },
     "tmdb:294442": {
@@ -812,5 +708,5 @@
     }
   },
   "tracking": {},
-  "premiere_check_date": "2026-12-30"
+  "premiere_check_date": "2026-12-31"
 }
