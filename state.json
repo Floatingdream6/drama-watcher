@@ -67,6 +67,37 @@
         "is_new": false
       }
     },
+    "tmdb:347398": {
+      "first_air_date": "2027-01-01",
+      "detail": {
+        "tmdb_id": 347398,
+        "name": "미션: 당신을 사랑하지 않을 것",
+        "release_date": "2027-01-01",
+        "cast": [
+          "曺瓒铉",
+          "赵妍智"
+        ],
+        "summary": "为了揭开父亲死亡的真相，一名女间谍与奉命刺杀她的秘密特工展开了一场契约婚姻！",
+        "poster_path": "",
+        "platform_logo_path": "/gNTMmGJJTITO8RMFiIitpUPrhjt.png",
+        "source_url": "https://www.themoviedb.org/tv/347398?language=zh-CN",
+        "platform": "SoonShot",
+        "country": "韩国",
+        "origin_country_codes": [
+          "KR"
+        ],
+        "original_language": "ko",
+        "total_episodes": 1,
+        "status": "Returning Series",
+        "last_air_date": null,
+        "last_ep_num": 0,
+        "last_ep_date": "",
+        "next_ep_date": "2027-01-01",
+        "is_variety": false,
+        "kind": "kr",
+        "is_new": true
+      }
+    },
     "tmdb:326902": {
       "first_air_date": "2027-01-04",
       "detail": {
@@ -168,7 +199,7 @@
         ],
         "original_language": "ko",
         "total_episodes": 9,
-        "status": "In Production",
+        "status": "Returning Series",
         "last_air_date": null,
         "last_ep_num": 0,
         "last_ep_date": "",
@@ -264,7 +295,7 @@
           "沈宇道"
         ],
         "summary": "前拳击手权秀英因腿伤和父亲留下的债务，与高利贷组织首领朴泰胜产生了交集。原本彼此戒备、互相憎恨的两人，在经历了种种事件后，逐渐对彼此产生了特殊的感情。然而，随着组织间的矛盾以及过往秘密的揭开，两人的关系陷入了危机。这是一部描绘两个男人在暴力、执念与背叛中逐渐领悟真爱的BL爱情剧。",
-        "poster_path": "/aBauJxk6lgRIW1dIdPoPgtwX9Io.jpg",
+        "poster_path": "/g0h33EGYC0oUMdhalWo2Kjokscz.jpg",
         "platform_logo_path": "/3k0z229Qw7yp7CHhMHltpAJMezf.png",
         "source_url": "https://www.themoviedb.org/tv/322377?language=zh-CN",
         "platform": "Lezhin Snack",
@@ -326,7 +357,7 @@
       "first_air_date": "2027-01-16",
       "detail": {
         "tmdb_id": 303655,
-        "name": "在议员的保佑之下",
+        "name": "议员保佑",
         "release_date": "2027-01-16",
         "cast": [
           "金宣虎",
@@ -376,7 +407,7 @@
           "崔范浩"
         ],
         "summary": "故事讲述了家中最小的女儿、爱惹麻烦的郑九福，如何通过展现孝道，挽救了家业。",
-        "poster_path": "/auiYMzG6PW8t1oMNPkRoJa0ECcT.jpg",
+        "poster_path": "/skGsG7G5wCKc3poiwTQaqwy1ZFX.jpg",
         "platform_logo_path": "/pOSCKaZhndUFYtxHXjQOV6xJi1s.png",
         "source_url": "https://www.themoviedb.org/tv/346620?language=zh-CN",
         "platform": "MBC",
@@ -458,7 +489,7 @@
           "KR"
         ],
         "original_language": "ko",
-        "total_episodes": 1,
+        "total_episodes": 4,
         "status": "In Production",
         "last_air_date": null,
         "last_ep_num": 0,
@@ -480,7 +511,8 @@
           "鲁常泫",
           "金智恩",
           "车学沇 (N)",
-          "朴秀吾"
+          "朴秀吾",
+          "全真㥠"
         ],
         "summary": "本剧是一部悬疑爱情剧，改编自BBC同名剧集，讲述了一位事业有成的中年女性被一位极具魅力的年轻男子接近的故事。该剧描绘了两人最终对彼此真诚的怀疑和误解，并探讨了这究竟是爱情还是骗局。",
         "poster_path": "/ajZ9hz1ctliuOywJjWMnLf75U7b.jpg",
@@ -511,12 +543,12 @@
         "release_date": "2027-01-25",
         "cast": [
           "郑敬淏",
-          "全汝彬",
+          "全余赟",
           "崔代勋",
           "姜末今"
         ],
         "summary": "明星主播罗义俊因更年期早期症状引起的潮热和哽咽，在播报新闻时哭泣，导致他精神崩溃。四十多岁时，他遇到了绰号“三麦”的粗俗作家徐海允，两人开始了爱情故事。",
-        "poster_path": "/lHDYcFHKEPJtLEWYMzexUuk835c.jpg",
+        "poster_path": "/8V9DbQbqDLMubuALj6VFmpJQoCA.jpg",
         "platform_logo_path": "/mZf3Om1VVr2hyKbDEfdVM5Dgvh6.png",
         "source_url": "https://www.themoviedb.org/tv/315779?language=zh-CN",
         "platform": "ENA",
@@ -613,7 +645,7 @@
         "next_ep_date": "2027-01-29",
         "is_variety": false,
         "kind": "kr",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:316145": {
@@ -646,7 +678,7 @@
         "next_ep_date": "2027-01-29",
         "is_variety": false,
         "kind": "kr",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:290897": {
@@ -705,14 +737,14 @@
         ],
         "original_language": "zh",
         "total_episodes": 1,
-        "status": "In Production",
+        "status": "Returning Series",
         "last_air_date": null,
         "last_ep_num": 0,
         "last_ep_date": "",
-        "next_ep_date": "",
+        "next_ep_date": "2026-12-31",
         "is_variety": false,
         "kind": "cn",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:294442": {
