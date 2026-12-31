@@ -1,37 +1,6 @@
 {
   "_initialized": true,
   "notified": {
-    "tmdb:347398": {
-      "first_air_date": "2027-01-01",
-      "detail": {
-        "tmdb_id": 347398,
-        "name": "미션: 당신을 사랑하지 않을 것",
-        "release_date": "2027-01-01",
-        "cast": [
-          "曺瓒铉",
-          "赵妍智"
-        ],
-        "summary": "为了揭开父亲死亡的真相，一名女间谍与奉命刺杀她的秘密特工展开了一场契约婚姻！",
-        "poster_path": "",
-        "platform_logo_path": "/gNTMmGJJTITO8RMFiIitpUPrhjt.png",
-        "source_url": "https://www.themoviedb.org/tv/347398?language=zh-CN",
-        "platform": "SoonShot",
-        "country": "韩国",
-        "origin_country_codes": [
-          "KR"
-        ],
-        "original_language": "ko",
-        "total_episodes": 1,
-        "status": "Returning Series",
-        "last_air_date": null,
-        "last_ep_num": 0,
-        "last_ep_date": "",
-        "next_ep_date": "2027-01-01",
-        "is_variety": false,
-        "kind": "kr",
-        "is_new": false
-      }
-    },
     "tmdb:326902": {
       "first_air_date": "2027-01-04",
       "detail": {
@@ -214,6 +183,37 @@
         "is_new": false
       }
     },
+    "tmdb:340873": {
+      "first_air_date": "2027-01-13",
+      "detail": {
+        "tmdb_id": 340873,
+        "name": "植物人丈夫的双重生活",
+        "release_date": "2027-01-13",
+        "cast": [
+          "赵妍智",
+          "吴承允"
+        ],
+        "summary": "身陷财政危机的SH集团长女敏英，为了筹集母亲的手术费，选择与处于植物人状态的SR集团继承人周浩进行政治联姻。然而婚后，敏英却发现周浩为了揭发觊觎经营权的振哲所设下的阴谋，一直在假装成植物人。为了守护母亲并夺回属于自己的生活，敏英选择与周浩联手。在层出不穷的阴谋与背叛中，她被迫在家族的安全与爱情之间做出抉择。最终，敏英揭露了振哲的阴谋并渡过危机，与周浩一同找到了真正的爱情，开启了全新的人生。",
+        "poster_path": "",
+        "platform_logo_path": "",
+        "source_url": "https://www.themoviedb.org/tv/340873?language=zh-CN",
+        "platform": "暂无数据",
+        "country": "韩国",
+        "origin_country_codes": [
+          "KR"
+        ],
+        "original_language": "ko",
+        "total_episodes": 1,
+        "status": "In Production",
+        "last_air_date": null,
+        "last_ep_num": 0,
+        "last_ep_date": "",
+        "next_ep_date": "",
+        "is_variety": false,
+        "kind": "kr",
+        "is_new": true
+      }
+    },
     "tmdb:322377": {
       "first_air_date": "2027-01-14",
       "detail": {
@@ -295,7 +295,7 @@
         "release_date": "2027-01-16",
         "cast": [
           "金宣虎",
-          "金允锡",
+          "金伦奭",
           "刘庆秀"
         ],
         "summary": "惨遭暗杀的六选国会议员具英镇化为灵魂，遇上了唯一能听见他声音的九级基层公务员车宰林。为了揭开死亡真相并重回政坛，性格火爆的老牌政客与毫无野心的平凡青年组成奇幻搭档，在尔虞我诈的政治风暴中展开一场幽默犀利的复仇与逆袭。",
@@ -533,6 +533,42 @@
         "is_new": false
       }
     },
+    "tmdb:326318": {
+      "first_air_date": "2027-01-28",
+      "detail": {
+        "tmdb_id": 326318,
+        "name": "连带保证罗曼史",
+        "release_date": "2027-01-28",
+        "cast": [
+          "金明洙",
+          "表艺珍",
+          "马𪉂娗",
+          "成升嘏",
+          "金基邦",
+          "权雅凛",
+          "金允书"
+        ],
+        "summary": "本剧是一部浪漫爱情剧，讲述了背负不同生活重担的青春男女，因意想不到的缘分纠缠在一起，彼此相爱并共同成长的故事。",
+        "poster_path": "/s1revqKGGFMwpVprMoHfqfIZFiL.jpg",
+        "platform_logo_path": "/13a2E9fbpRtQrQgfb9UCNWZcM2O.png",
+        "source_url": "https://www.themoviedb.org/tv/326318?language=zh-CN",
+        "platform": "wavve",
+        "country": "韩国",
+        "origin_country_codes": [
+          "KR"
+        ],
+        "original_language": "ko",
+        "total_episodes": 1,
+        "status": "In Production",
+        "last_air_date": null,
+        "last_ep_num": 0,
+        "last_ep_date": "",
+        "next_ep_date": "2027-01-28",
+        "is_variety": false,
+        "kind": "kr",
+        "is_new": true
+      }
+    },
     "tmdb:340775": {
       "first_air_date": "2027-01-29",
       "detail": {
@@ -592,7 +628,7 @@
           "张基龙",
           "吴正世",
           "郭时旸",
-          "김민"
+          "金敏"
         ],
         "summary": "既无背景也无靠山，唯有那股神灵附体般的政治嗅觉。凭借这唯一的天赋，他彻底颠覆了职场黑手党的权力游戏，将所谓的‘派系政治’粉碎殆尽。",
         "poster_path": "",
@@ -640,7 +676,7 @@
         "next_ep_date": "2027-01-01",
         "is_variety": false,
         "kind": "cn",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:294442": {
@@ -676,6 +712,34 @@
         "is_variety": false,
         "kind": "cn",
         "is_new": false
+      }
+    },
+    "tmdb:347612": {
+      "first_air_date": "2027-01-02",
+      "detail": {
+        "tmdb_id": 347612,
+        "name": "414",
+        "release_date": "2027-01-02",
+        "cast": [],
+        "summary": "When fourteen-year-old Rong Yufei wanders into a rundown billiards hall, its struggling owner, Xiao Ganxia, recognizes the boy's exceptional talent. The unlikely pair join forces, changing each other's lives through billiards and an unexpected bond.",
+        "poster_path": "/8W4FQ6Kt65w0noUdsHckU4V9mmj.jpg",
+        "platform_logo_path": "/6Lfll43wYG2eyereOBjpYFRSGs4.png",
+        "source_url": "https://www.themoviedb.org/tv/347612?language=zh-CN",
+        "platform": "腾讯视频",
+        "country": "中国大陆",
+        "origin_country_codes": [
+          "CN"
+        ],
+        "original_language": "zh",
+        "total_episodes": 1,
+        "status": "Returning Series",
+        "last_air_date": null,
+        "last_ep_num": 0,
+        "last_ep_date": "",
+        "next_ep_date": "2027-01-02",
+        "is_variety": false,
+        "kind": "cn",
+        "is_new": true
       }
     },
     "tmdb:345905": {
