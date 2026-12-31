@@ -194,24 +194,24 @@
           "吴承允"
         ],
         "summary": "身陷财政危机的SH集团长女敏英，为了筹集母亲的手术费，选择与处于植物人状态的SR集团继承人周浩进行政治联姻。然而婚后，敏英却发现周浩为了揭发觊觎经营权的振哲所设下的阴谋，一直在假装成植物人。为了守护母亲并夺回属于自己的生活，敏英选择与周浩联手。在层出不穷的阴谋与背叛中，她被迫在家族的安全与爱情之间做出抉择。最终，敏英揭露了振哲的阴谋并渡过危机，与周浩一同找到了真正的爱情，开启了全新的人生。",
-        "poster_path": "",
-        "platform_logo_path": "",
+        "poster_path": "/gdOCMNz87dCmaosZoeT6QLdFyPs.jpg",
+        "platform_logo_path": "/azs99KTWYZA2zpsclh4jc457SSQ.png",
         "source_url": "https://www.themoviedb.org/tv/340873?language=zh-CN",
-        "platform": "暂无数据",
+        "platform": "ONE store",
         "country": "韩国",
         "origin_country_codes": [
           "KR"
         ],
         "original_language": "ko",
         "total_episodes": 1,
-        "status": "In Production",
+        "status": "Returning Series",
         "last_air_date": null,
         "last_ep_num": 0,
         "last_ep_date": "",
-        "next_ep_date": "",
+        "next_ep_date": "2027-01-13",
         "is_variety": false,
         "kind": "kr",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:322377": {
@@ -566,7 +566,7 @@
         "next_ep_date": "2027-01-28",
         "is_variety": false,
         "kind": "kr",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:340775": {
@@ -651,77 +651,18 @@
         "is_new": false
       }
     },
-    "tmdb:347524": {
-      "first_air_date": "2027-01-01",
-      "detail": {
-        "tmdb_id": 347524,
-        "name": "钱王传奇",
-        "release_date": "2027-01-01",
-        "cast": [],
-        "summary": "出身贫寒的临安盐丁钱镠，凭一身勇武投军起势，在乱世中招贤纳士、平定浙地、造福百姓，却也被迫与野心膨胀的昔日袍泽兵戎相见；面对旧情与家国大义的撕扯，他最终忍痛平叛、守土安民，从草莽英雄成长为一代藩王，亲手拉开吴越王朝的序幕。",
-        "poster_path": "/jYNA6i4YDqTfoJendRaVmwMLsdn.jpg",
-        "platform_logo_path": "",
-        "source_url": "https://www.themoviedb.org/tv/347524?language=zh-CN",
-        "platform": "暂无数据",
-        "country": "中国大陆",
-        "origin_country_codes": [
-          "CN"
-        ],
-        "original_language": "zh",
-        "total_episodes": 1,
-        "status": "Returning Series",
-        "last_air_date": null,
-        "last_ep_num": 0,
-        "last_ep_date": "",
-        "next_ep_date": "2027-01-01",
-        "is_variety": false,
-        "kind": "cn",
-        "is_new": false
-      }
-    },
-    "tmdb:294442": {
-      "first_air_date": "2027-01-01",
-      "detail": {
-        "tmdb_id": 294442,
-        "name": "芳名三九",
-        "release_date": "2027-01-01",
-        "cast": [
-          "宋佳",
-          "高伟光",
-          "任彬",
-          "张瑶",
-          "范帅琦",
-          "吕星辰"
-        ],
-        "summary": "　　陈三九出身贫寒、性情刚烈，为改变命运，二十岁时从贫瘠的塬头村出走，扒火车南下结果被梁志成抓捕。后与商贩高大林结婚，两人共同经营鞭炮作坊，一场爆炸事故让她成了寡妇。但她不认命，带着婆婆改嫁周家辉，对他的两个儿子视同己出。周家辉酗酒病故，走投无路的陈三九重操旧业做花炮，很快成为当地的“花炮西施”，却也得罪了对她惦记的黄自力。后来她只身前往广州，通过倒卖服装小赚一笔，回乡开服装店，却又屡遭生活打击。改革开放后她重办花炮厂，在梁志成等人的帮助下一次次击破黄自力的商业阴谋，最终建立涵盖制造、物流、酒店的商贸集团，陈三九在时代沉浮中蜕变为有温度的女企业家。在共同经历了风风雨雨后，她与梁志成终于走在一起。",
-        "poster_path": "/23j7rSOcdecWHFBVbNlYvuaVjZ9.jpg",
-        "platform_logo_path": "/6Lfll43wYG2eyereOBjpYFRSGs4.png",
-        "source_url": "https://www.themoviedb.org/tv/294442?language=zh-CN",
-        "platform": "腾讯视频",
-        "country": "中国大陆",
-        "origin_country_codes": [
-          "CN"
-        ],
-        "original_language": "zh",
-        "total_episodes": 1,
-        "status": "Returning Series",
-        "last_air_date": null,
-        "last_ep_num": 0,
-        "last_ep_date": "",
-        "next_ep_date": "2027-01-01",
-        "is_variety": false,
-        "kind": "cn",
-        "is_new": false
-      }
-    },
     "tmdb:347612": {
       "first_air_date": "2027-01-02",
       "detail": {
         "tmdb_id": 347612,
         "name": "414",
         "release_date": "2027-01-02",
-        "cast": [],
-        "summary": "When fourteen-year-old Rong Yufei wanders into a rundown billiards hall, its struggling owner, Xiao Ganxia, recognizes the boy's exceptional talent. The unlikely pair join forces, changing each other's lives through billiards and an unexpected bond.",
+        "cast": [
+          "肖维",
+          "余颖超",
+          "罗梓承"
+        ],
+        "summary": "夏夜燥热的西南小镇，十四岁少年荣羽飞翻出豪宅铁窗，闯入破败台球厅。四十一岁潦倒老板肖干虾困于人生低谷，却在少年凌厉的球杆里窥见转机。两人联手掀起风暴，在台球与烟火气中完成相互救赎。",
         "poster_path": "/8W4FQ6Kt65w0noUdsHckU4V9mmj.jpg",
         "platform_logo_path": "/6Lfll43wYG2eyereOBjpYFRSGs4.png",
         "source_url": "https://www.themoviedb.org/tv/347612?language=zh-CN",
@@ -739,7 +680,7 @@
         "next_ep_date": "2027-01-02",
         "is_variety": false,
         "kind": "cn",
-        "is_new": true
+        "is_new": false
       }
     },
     "tmdb:345905": {
@@ -772,5 +713,5 @@
     }
   },
   "tracking": {},
-  "premiere_check_date": "2026-12-31"
+  "premiere_check_date": "2027-01-01"
 }
