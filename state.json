@@ -712,6 +712,129 @@
       }
     }
   },
-  "tracking": {},
-  "premiere_check_date": "2027-01-01"
+  "tracking": {
+    "tmdb:347524": {
+      "tmdb_id": 347524,
+      "name": "钱王传奇"
+    },
+    "tmdb:294442": {
+      "tmdb_id": 294442,
+      "name": "芳名三九"
+    }
+  },
+  "premiere_check_date": "2027-01-01",
+  "calendar": {
+    "tmdb:326902": {
+      "date_str": "20270104",
+      "name": "乡村恋曲",
+      "kind": "kr"
+    },
+    "tmdb:314941": {
+      "date_str": "20270104",
+      "name": "R.P.M.特务重启",
+      "kind": "kr"
+    },
+    "tmdb:248334": {
+      "date_str": "20270106",
+      "name": "魅惑",
+      "kind": "kr"
+    },
+    "tmdb:344271": {
+      "date_str": "20270107",
+      "name": "터치 미 낫",
+      "kind": "kr"
+    },
+    "tmdb:343156": {
+      "date_str": "20270113",
+      "name": "Shinbi House",
+      "kind": "kr"
+    },
+    "tmdb:340873": {
+      "date_str": "20270113",
+      "name": "植物人丈夫的双重生活",
+      "kind": "kr"
+    },
+    "tmdb:322377": {
+      "date_str": "20270114",
+      "name": "停下脚步的双腿",
+      "kind": "kr"
+    },
+    "tmdb:293611": {
+      "date_str": "20270115",
+      "name": "觉醒",
+      "kind": "kr"
+    },
+    "tmdb:303655": {
+      "date_str": "20270116",
+      "name": "议员保佑",
+      "kind": "kr"
+    },
+    "tmdb:346620": {
+      "date_str": "20270118",
+      "name": "孝女九福",
+      "kind": "kr"
+    },
+    "tmdb:345035": {
+      "date_str": "20270118",
+      "name": "被禁止的女人",
+      "kind": "kr"
+    },
+    "tmdb:317576": {
+      "date_str": "20270121",
+      "name": "你受到过不公平对待吗？",
+      "kind": "kr"
+    },
+    "tmdb:311714": {
+      "date_str": "20270123",
+      "name": "金真情迷",
+      "kind": "kr"
+    },
+    "tmdb:315779": {
+      "date_str": "20270125",
+      "name": "不惑的罗曼史",
+      "kind": "kr"
+    },
+    "tmdb:346621": {
+      "date_str": "20270128",
+      "name": "我克隆了我的丈夫",
+      "kind": "kr"
+    },
+    "tmdb:326318": {
+      "date_str": "20270128",
+      "name": "连带保证罗曼史",
+      "kind": "kr"
+    },
+    "tmdb:340775": {
+      "date_str": "20270129",
+      "name": "Ashfall",
+      "kind": "kr"
+    },
+    "tmdb:316145": {
+      "date_str": "20270129",
+      "name": "线的法则",
+      "kind": "kr"
+    },
+    "tmdb:347524": {
+      "date_str": "20270101",
+      "name": "钱王传奇",
+      "kind": "cn"
+    },
+    "tmdb:294442": {
+      "date_str": "20270101",
+      "name": "芳名三九",
+      "kind": "cn"
+    },
+    "tmdb:347612": {
+      "date_str": "20270102",
+      "name": "414",
+      "kind": "cn"
+    },
+    "tmdb:345905": {
+      "date_str": "20270109",
+      "name": "演讲与口才 S3-B寒假班",
+      "kind": "cn"
+    }
+  },
+  "cancelled": {},
+  "finished_notified": {}
 }
