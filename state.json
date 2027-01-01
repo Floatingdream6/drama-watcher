@@ -132,7 +132,7 @@
           "KR"
         ],
         "original_language": "ko",
-        "total_episodes": 1,
+        "total_episodes": 2,
         "status": "Returning Series",
         "last_air_date": null,
         "last_ep_num": 0,
@@ -506,14 +506,14 @@
       "first_air_date": "2027-01-28",
       "detail": {
         "tmdb_id": 346621,
-        "name": "我克隆了我的丈夫",
+        "name": "我复制了我丈夫",
         "release_date": "2027-01-28",
         "cast": [
           "崔元明",
           "刘伊花"
         ],
         "summary": "韩柱与艺璃是一对外貌、财力与爱情兼具的完美夫妻。然而某天，艺璃却向韩柱坦白，为了满足自己内心无法填补的幻想，她需要“另一个韩柱”。经过一番苦恼，夫妻俩决定将与韩柱长得一模一样的机器人“劳埃德”带回家。就这样，同一屋檐下展开了一段奇妙的三角关系。",
-        "poster_path": "",
+        "poster_path": "/73KFnuJNch9qiwFJWkfAMKKxWQL.jpg",
         "platform_logo_path": "/3k0z229Qw7yp7CHhMHltpAJMezf.png",
         "source_url": "https://www.themoviedb.org/tv/346621?language=zh-CN",
         "platform": "Lezhin Snack",
@@ -651,38 +651,6 @@
         "is_new": false
       }
     },
-    "tmdb:347612": {
-      "first_air_date": "2027-01-02",
-      "detail": {
-        "tmdb_id": 347612,
-        "name": "414",
-        "release_date": "2027-01-02",
-        "cast": [
-          "肖维",
-          "余颖超",
-          "罗梓承"
-        ],
-        "summary": "夏夜燥热的西南小镇，十四岁少年荣羽飞翻出豪宅铁窗，闯入破败台球厅。四十一岁潦倒老板肖干虾困于人生低谷，却在少年凌厉的球杆里窥见转机。两人联手掀起风暴，在台球与烟火气中完成相互救赎。",
-        "poster_path": "/8W4FQ6Kt65w0noUdsHckU4V9mmj.jpg",
-        "platform_logo_path": "/6Lfll43wYG2eyereOBjpYFRSGs4.png",
-        "source_url": "https://www.themoviedb.org/tv/347612?language=zh-CN",
-        "platform": "腾讯视频",
-        "country": "中国大陆",
-        "origin_country_codes": [
-          "CN"
-        ],
-        "original_language": "zh",
-        "total_episodes": 1,
-        "status": "Returning Series",
-        "last_air_date": null,
-        "last_ep_num": 0,
-        "last_ep_date": "",
-        "next_ep_date": "2027-01-02",
-        "is_variety": false,
-        "kind": "cn",
-        "is_new": false
-      }
-    },
     "tmdb:345905": {
       "first_air_date": "2027-01-09",
       "detail": {
@@ -720,9 +688,13 @@
     "tmdb:294442": {
       "tmdb_id": 294442,
       "name": "芳名三九"
+    },
+    "tmdb:347612": {
+      "tmdb_id": 347612,
+      "name": "414"
     }
   },
-  "premiere_check_date": "2027-01-01",
+  "premiere_check_date": "2027-01-02",
   "calendar": {
     "tmdb:326902": {
       "date_str": "20270104",
@@ -796,7 +768,7 @@
     },
     "tmdb:346621": {
       "date_str": "20270128",
-      "name": "我克隆了我的丈夫",
+      "name": "我复制了我丈夫",
       "kind": "kr"
     },
     "tmdb:326318": {
@@ -814,16 +786,6 @@
       "name": "线的法则",
       "kind": "kr"
     },
-    "tmdb:347524": {
-      "date_str": "20270101",
-      "name": "钱王传奇",
-      "kind": "cn"
-    },
-    "tmdb:294442": {
-      "date_str": "20270101",
-      "name": "芳名三九",
-      "kind": "cn"
-    },
     "tmdb:347612": {
       "date_str": "20270102",
       "name": "414",
@@ -835,6 +797,19 @@
       "kind": "cn"
     }
   },
-  "cancelled": {},
+  "cancelled": {
+    "tmdb:347524-20270101@drama-watcher": {
+      "date_str": "20270101",
+      "name": "钱王传奇",
+      "kind": "cn",
+      "ts": 1798836262
+    },
+    "tmdb:294442-20270101@drama-watcher": {
+      "date_str": "20270101",
+      "name": "芳名三九",
+      "kind": "cn",
+      "ts": 1798836262
+    }
+  },
   "finished_notified": {}
 }
